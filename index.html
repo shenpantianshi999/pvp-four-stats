@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10141c">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="输入双方破甲、护甲、控强与控抗，实时比较配装前后的平均伤害与负面状态时长。">
+<title>圣迹战歌四维计算器</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2310151e'/%3E%3Cpath fill='%23e9c58c' d='M20 1l5 14 13 5-13 5-5 14-5-14-13-5 13-5z'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#0d1017;--panel:#151b25;--muted:#a5afc1;--main:#f5f2ed;--line:#303848;--gold:#f2cf96;--aqua:#87d6d7;--good:#8be2bf;--loss:#ffa494;--s:clamp(13px,2.2vw,26px)}
+*{box-sizing:border-box}body,h1,h2,p,dl,dd{margin:0}body{background:radial-gradient(ellipse 70% 600px at 50% 0,#1d2634,transparent 95%),var(--bg);color:var(--main);font:1rem/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;min-height:100vh;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+button,select,input{font:inherit;color:inherit}button,select,a,summary{cursor:pointer;touch-action:manipulation}button{border:0;background:none;padding:0}button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:active{transform:translateY(1px)}a{color:var(--gold);text-decoration:none}svg{display:block;flex-shrink:0}svg.icon{height:20px;width:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}button svg{pointer-events:none}[hidden]{display:none!important}
+main{max-width:1110px;padding:max(24px,env(safe-area-inset-top)) 28px max(42px,env(safe-area-inset-bottom));margin:auto}
+header,.brand,.actions,button,.button,.line,.switch,.notice,.panelHead,.hero,.dialogTop,.metric .name,summary{display:flex;align-items:center}
+header,.panelHead,.line,.dialogTop,summary{justify-content:space-between}
+header{gap:10px;margin-bottom:22px}.brand{gap:14px}.emblem{width:52px;height:58px;color:var(--gold)}
+h1{font:700 clamp(1.4rem,2.2vw,1.86rem)/1.2 "Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;letter-spacing:.045em}.kicker{font-weight:500;font-size:.79rem;letter-spacing:.18em;color:var(--gold);margin-bottom:4px}
+.actions{gap:12px}.button,button{gap:7px;justify-content:center;min-height:44px;border-radius:9px;padding:0 16px;font-size:.925rem;font-weight:550;white-space:nowrap}
+.quiet{color:#c4cdde;background:transparent;border:1px solid #3b4558}.quiet:hover{background:#202938}.primary{background:var(--gold);color:#282117}.primary:hover{background:#ffe3b8}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:17px;border:1px solid #454952;background:linear-gradient(113deg,#212938,#161e2a 57%,#1a2735);padding:22px var(--s);gap:22px}
+.orb{position:absolute;right:-34px;top:50%;width:336px;transform:translateY(-50%);z-index:-1;pointer-events:none;color:#b7ceec;opacity:.125}
+.switch{background:#0e141f;padding:4px;border:1px solid #3c485a;border-radius:11px;gap:4px}
+.switch button{font-size:.94rem;padding:0 14px;color:#b6bfcd;flex:1;min-height:44px;border-radius:7px}.switch button[aria-pressed=true]{background:#f1d4a5;color:#2b2319;box-shadow:0 2px 6px #0003}
+.metrics{flex:1;display:grid;grid-template-columns:1fr 1fr;min-width:0}.metric{padding-left:clamp(18px,3vw,46px);border-left:1px solid #465061;min-width:0}.metric .name{gap:8px;font-size:.9rem;color:#e0e5ef}.metric b{display:block;color:var(--main);font:600 clamp(1.8rem,3vw,2.3rem)/1.35 ui-rounded,"SF Pro Display",system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric b[data-effect=good]{color:var(--good)}.metric b[data-effect=bad]{color:var(--loss)}.metric small{display:block;color:#bdc9d9;font-size:.85rem}
+.line{gap:12px;font-size:.88rem;color:var(--muted);padding:15px 2px 14px}.line span{display:flex;align-items:center;gap:7px}.line svg.icon{width:17px;height:17px}.line #mode{color:#c8d1de;font-size:.82rem}
+#fs-pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.panel{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--panel);--hue:var(--gold);--tint:#242329;min-width:0;box-shadow:0 10px 30px #0001}.panel.time{--hue:var(--aqua);--tint:#16272e}
+.panelHead{height:64px;background:linear-gradient(105deg,var(--tint),var(--panel));border-bottom:1px solid var(--line);padding:0 var(--s);gap:8px}
+.panelHead h2{display:flex;gap:10px;align-items:center;font-size:1.125rem;letter-spacing:.04em;font-weight:600}.panelHead h2 .icon{color:var(--hue);height:23px;width:23px}
+.gap{font-size:.88rem;color:var(--hue);font-weight:500}.panel table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:right}.panel .wrap{padding:0 var(--s) 15px}
+th,td{padding:0;font-weight:400;vertical-align:middle}.panel thead th{font-size:.855rem;height:40px;color:var(--muted);text-align:center}.panel thead th:first-child,.panel tbody th{text-align:left;width:36%}.panel thead th:last-child{color:var(--hue)}
+.panel tbody th{font-size:.92rem;color:#d0d8e5}.panel td,.panel thead th:not(:first-child){padding-left:10px}
+.field td,.field th{height:53px;padding-bottom:8px}input.num{display:block;color:#f3f4fb;font-size:1.035rem;text-align:center;font-weight:500;min-width:0;width:100%;background:#0e131d;border:1px solid #344052;border-radius:8px;height:45px;padding:5px 3px;outline:none;font-variant-numeric:tabular-nums}input.num.alt{color:var(--hue);background:var(--tint);border-color:#47464b}.time input.num.alt{border-color:#2d4b52}input.num:focus{border-color:var(--hue);box-shadow:0 0 0 2px #cedcfa20}input.num::placeholder{font-weight:400;opacity:1;color:#97a0b2}input.num[aria-invalid=true]{border-color:var(--loss)}
+.pick{position:relative;display:inline-flex;align-items:center;max-width:100%;color:var(--main)}.pick .icon{position:absolute;right:3px;width:16px;height:16px;color:var(--hue);pointer-events:none}select{appearance:none;-webkit-appearance:none;border:0;background:none;line-height:1.3;padding:0 24px 0 0;min-height:44px;border-radius:4px;font-weight:550;max-width:100%;font-size:1rem}select option{background:#151b25;color:#eef3fa}
+.panel .results tr{border-top:1px solid #29313e}.panel .results th{font-size:.88rem;color:#aeb9ca}.results td{font-size:.94rem;padding-left:10px;height:38px;text-align:center}.panel .final td,.panel .final th{font-weight:600;color:var(--main);padding-top:5px;height:44px}.panel .final td:last-child{color:var(--hue)}.panel .results tr:first-child{border-top:none}.panel .results tr:first-child td,.panel .results tr:first-child th{padding-top:4px}.warn{font-size:.86rem;color:var(--loss);margin:0 0 12px}.fine{font-size:.82rem;color:#a3b0c4}
+.help{margin:16px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0 3px}summary{list-style:none;min-height:52px;color:#c5cede;gap:10px;font-size:.92rem}summary::-webkit-details-marker{display:none}summary .icon{width:18px;height:18px}summary span{margin-left:auto;color:#a5afc1;font-size:.8rem}.help[open] summary .icon{transform:rotate(180deg)}
+.help article{max-width:860px;padding-bottom:14px}.help p{font-size:.91rem;color:#c0c9da;margin:7px 0 11px}.help strong{color:var(--main)}footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:16px 3px 0}footer a{color:#cdd4df;text-decoration:underline;text-underline-offset:3px}
+dialog{background:#191f2b;border:1px solid #445065;color:var(--main);border-radius:18px;width:min(408px,calc(100% - 24px));max-height:90dvh;padding:20px 22px 24px;box-shadow:0 18px 80px #0009}dialog::backdrop{background:#04070dcc}dialog h2{font-size:1.18rem}.dialogTop{margin-bottom:9px}.dialogTop button{padding:0;width:44px;margin-right:-8px;color:#d5dceb}dialog p{font-size:.92rem;color:#c3cbda;margin:10px 0}dialog .actions{margin-top:14px;gap:10px}dialog .actions>*{flex:1}#qrBox{text-align:center}#qrBox img{display:block;width:178px;height:178px;margin:4px auto 10px;border-radius:8px}#qrBox a{font-size:.88rem;text-decoration:underline;text-underline-offset:4px}.choice{display:flex;align-items:center;gap:10px;font-size:.975rem;min-height:48px;margin-top:8px}.choice input{width:20px;height:20px;accent-color:#e7c184;margin:0}#link{display:block;background:#10151e;color:#d2dded;border-radius:7px;border:1px solid var(--line);font-size:1rem;width:100%;padding:10px}#toast{position:fixed;bottom:max(28px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:90vw;background:#edf1f8;color:#161e2a;font-size:.95rem;border-radius:9px;padding:10px 18px;box-shadow:0 5px 24px #0004;z-index:4;pointer-events:none}
+@media(max-width:920px){.hero{gap:13px}.switch button{padding:0 11px}main{padding-inline:18px}.panel td,.panel thead th:not(:first-child){padding-left:6px}.panel .wrap{padding-inline:14px}.metric{padding-left:16px}}
+@media(max-width:770px){main{max-width:570px;padding: max(16px,env(safe-area-inset-top)) 14px max(32px,env(safe-area-inset-bottom))}header{margin-bottom:16px}.brand{gap:9px}.emblem{width:35px;height:44px}.kicker{font-size:.75rem;letter-spacing:.12em}h1{font-size:1.37rem}.actions{gap:8px}.actions button{padding:0 11px;gap:6px}.actions .quiet span{display:none}.actions .quiet{min-width:44px}.hero{display:block;padding:12px 13px 14px}.metrics{margin-top:14px;gap:6px}.metric{padding:0 0 0 12px}.metric:first-child{padding-left:4px;border:0}.metric b{font-size:1.72rem}.metric small{font-size:.8rem}.metric .name{font-size:.88rem}.orb{width:248px;right:-54px}.line{font-size:.82rem;gap:5px;flex-wrap:wrap;padding:12px 1px}.line span{gap:5px}.line #mode{font-size:.8rem}#fs-pairs{grid-template-columns:minmax(0,1fr);gap:14px}.panelHead{height:53px;padding-inline:15px}.panel .wrap{padding-inline:14px;padding-bottom:10px}.panel .results td{height:36px}.panel thead th{height:37px}.panelHead h2{font-size:1.06rem}.gap{font-size:.85rem}dialog .actions .quiet span{display:initial}footer{gap:5px}}
+@media(max-width:375px){main{padding-inline:9px}.brand{gap:6px}.emblem{width:31px}h1{font-size:1.18rem}.actions button{padding-inline:9px}.hero{padding:10px}.metric small{font-size:.76rem}.metric b{font-size:1.45rem}.panel .wrap{padding-inline:10px}.panel td,.panel thead th:not(:first-child){padding-left:5px}.panel .results th{font-size:.85rem}.panelHead{padding-inline:11px}.field th{font-size:.875rem}.line #mode{font-size:.75rem}.line{font-size:.8rem}.line svg{display:none}.panel .results td{font-size:.87rem}.pick .icon{right:0}.pick select{padding-right:17px}.metric{padding-left:10px}.actions{gap:6px}.actions .primary .icon{display:none}}
+@media(max-width:375px){.panel tbody .field th{font-size:.87rem}}
+@media(min-width:771px){.panel.time .wrap:after{content:"基准时长按双方控强与控抗相等时计算。实际时长还受免控、解控等机制影响。";display:block;margin-top:19px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:.87rem;line-height:1.7}}
+dialog:not([open]){display:none}dialog[open]{max-height:88vh;overflow:auto;position:fixed;inset:0;z-index:3;margin:auto}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="sword" viewBox="0 0 24 24"><path d="M8 13 18 3l4-1-1 4-10 10M4 12l8 8M8 16l-5 5m-1-2 3 3"/></symbol>
+ <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 9 4v5c0 5-5 10-9 11-4-1-9-6-9-11V6zM12 6v11"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><path d="M5 3h14M5 21h14M7 3v4c0 3 3 3.5 5 5-2 1.5-5 2-5 5v4M17 3v4c0 3-3 3.5-5 5 2 1.5 5 2 5 5v4M9 18l3-2 3 2"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="out" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-3M9 14l6 3"/></symbol>
+ <symbol id="undo" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+ <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.1"/></symbol>
+</svg>
+<main id="pvp-four-stats">
+ <header>
+  <div class="brand">
+   <svg class="emblem" viewBox="0 0 56 64" fill="none" aria-hidden="true">
+    <path stroke="currentColor" d="M28 1 54 31 28 63 2 31Z M28 8l18 23-18 24L10 31Z M4 16l24 9 24-9-10 15 10 15-24-9-24 9 10-15Z"/>
+    <path fill="currentColor" d="M28 4 34 25 52 31 34 37 28 60 22 37 4 31 22 25Z"/>
+    <path fill="#141b27" d="M28 15 31 28 41 31 31 34 28 48 25 34 15 31 25 28Z"/><path fill="currentColor" d="m28 25 4 6-4 6-4-6Z"/>
+   </svg>
+   <div><div class="kicker">暗黑破坏神：不朽</div><h1>战歌四维计算器</h1></div>
+  </div>
+  <div class="actions">
+   <button class="quiet" id="reset" aria-label="重置示例"><svg class="icon"><use href="#undo"/></svg><span>重置</span></button>
+   <button class="primary" id="share"><svg class="icon"><use href="#out"/></svg>分享</button>
+  </div>
+ </header>
+ <section class="hero" aria-label="对比方案相较当前方案的变化">
+  <svg class="orb" viewBox="0 0 340 340" fill="none" stroke="currentColor" aria-hidden="true">
+   <circle cx="170" cy="170" r="155"/><circle cx="170" cy="170" r="145" stroke-width="7" stroke-dasharray="1 6.59"/><circle cx="170" cy="170" r="136"/><circle cx="170" cy="170" r="90"/><path d="M170 3 332 170 170 337 8 170Z M170 26 310 170 170 314 30 170Z M64 64h212v212H64Z M170 0l22 123 95-70-70 95 123 22-123 22 70 95-95-70-22 123-22-123-95 70 70-95L0 170l123-22-70-95 95 70Z"/>
+  </svg>
+  <div class="switch" role="group" aria-label="攻防方向">
+   <button id="attack" aria-pressed="true"><svg class="icon"><use href="#sword"/></svg>我打对手</button>
+   <button id="defend" aria-pressed="false"><svg class="icon"><use href="#shield"/></svg>对手打我</button>
+  </div>
+  <div class="metrics" aria-live="polite" aria-atomic="true">
+   <div class="metric"><div class="name" id="damageName">平均输出变化</div><b id="fs-dmg">—</b><small id="damageInfo"></small></div>
+   <div class="metric"><div class="name" id="timeName">负面时长变化</div><b id="fs-time">—</b><small id="timeInfo"></small></div>
+  </div>
+ </section>
+ <div class="line"><span><svg class="icon"><use href="#info"/></svg>对比栏留空时沿用当前值</span><span id="mode">示例数据</span></div>
+ <div id="fs-error" role="alert" class="warn" hidden></div>
+ <div id="fs-pairs"></div>
+ <noscript>请在支持 JavaScript 的浏览器中打开此页面。</noscript>
+ <details class="help"><summary>怎么算的？<span>社区估算，供配装参考</span><svg class="icon"><use href="#down"/></svg></summary>
+  <article>
+   <p><strong>先选攻防方向。</strong> 点属性名可以切换对应的比较项。把当前配装填在左栏，只在右栏填写想调整的数值。上方显示换装后的相对变化，绿色表示这一项对你更有利。</p>
+   <p><strong>破甲与护甲。</strong> 攻击方破甲减去防守方护甲，差值低于零时按零计算。额外暴击倍率为 0.6 × 差值 ÷（差值 + 160）。按有效暴击率对普通命中和暴击加权得到均伤倍率。只估算可暴击的伤害，未计入格挡、额外减伤或暴伤上限。</p>
+   <p><strong>控强与控抗。</strong> 施加方控强领先 D 点，负面时长增加 50% × D ÷（D + 800）。承受方控抗领先 D 点，时长缩短 35% × D ÷（D + 600）。</p>
+   <p><strong>基准时长</strong> 指控强与控抗相等时，负面状态在战歌里的持续秒数。计算只适用于受四维影响的效果。免控、解控和保护机制会改变实际时长。</p>
+   <p>上述曲线取自<a href="https://diablo.tv/pvp-attributes/graph" target="_blank" rel="noopener noreferrer">社区属性计算图</a>，国服具体系数尚未核实。差值超过 6,000 点的部分按曲线外推。</p>
+  </article>
+ </details>
+ <footer class="fine"><span id="persistence">数据仅保存在当前浏览器</span><a href="offline.html" id="download" download="战歌四维计算器-离线分享版.html">保存离线版</a></footer>
+</main>
+<dialog id="shareBox" aria-labelledby="shareTitle">
+ <div class="dialogTop"><h2 id="shareTitle">分享计算器</h2><button class="dismiss" aria-label="关闭分享"><svg class="icon"><use href="#close"/></svg></button></div>
+ <div id="qrBox"><img src="data:image/png;base64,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" alt="战歌四维计算器网址二维码"><a href="#" id="saveQR" download="战歌四维计算器-新网址二维码.png">保存二维码</a></div>
+ <label class="choice"><input id="withValues" type="checkbox">附带当前数值</label>
+ <p id="privacy">只分享工具，链接和二维码不含你填写的数值。</p>
+ <input id="link" readonly aria-label="分享链接">
+ <div class="actions"><button class="quiet" id="copy">复制链接</button><button class="primary" id="nativeShare">系统分享</button></div>
+ <p class="fine">可将复制的链接粘贴到微信。若打不开，可在页尾保存离线版并转发文件。</p>
+ <p id="shareMsg" class="fine" role="status" hidden></p>
+</dialog>
+<dialog id="resetBox" aria-labelledby="resetTitle">
+ <div class="dialogTop"><h2 id="resetTitle">恢复示例数据？</h2><button class="dismiss" aria-label="关闭重置"><svg class="icon"><use href="#close"/></svg></button></div>
+ <p>将重置进攻和防守两组数值。</p><div class="actions"><button class="quiet dismiss">取消</button><button class="primary" id="confirmReset">恢复示例</button></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+
+(()=>{
+  const root=document.getElementById('pvp-four-stats');
+  const el=k=>root.querySelector('#fs-'+k);
+  const make=(tag,cls='',txt='')=>{const x=document.createElement(tag);x.className=cls;x.textContent=txt;return x};
+  const pair={pen:'armor',armor:'pen',pot:'res',res:'pot'};
+
+  const init=()=>({
+    focus:'pen',
+    attack:{pen:['10000','10800'],armor:['9800',''],pot:['9600','9000'],res:['9000',''],rate:['40',''],base:['2',''],seconds:['2','']},
+    defend:{pen:['10000',''],armor:['9200','10000'],pot:['10000',''],res:['10000','10600'],rate:['40',''],base:['2',''],seconds:['2','']}
+  });
+  let state=init();
+  const attack=()=>state.focus==='pen'||state.focus==='pot';
+  const side=()=>attack()?'attack':'defend';
+  const isTime=()=>state.focus==='pot'||state.focus==='res';
+  const specs={
+    pen:['破甲',0,999999,true],armor:['护甲',0,999999,true],
+    pot:['控强',0,999999,true],res:['控抗',0,999999,true],
+    rate:['暴击率 (%)',0,100,false],base:['基础暴击倍率',1,100,false],
+    seconds:['基准时长（秒）',0,9999,false]
+  };
+  const groupKeys=()=>attack()?{dmg:['pen','armor','rate','base'],time:['pot','res','seconds']}:{dmg:['armor','pen','rate','base'],time:['res','pot','seconds']};
+  function label(key){
+    const own=attack()?'我的':'对手';
+    const target=attack()?'对手':'我的';
+    if(key==='rate')return (attack()?'我的':'对手')+'暴击率%';if(key==='base'||key==='seconds')return specs[key][0];
+    return (key==='armor'||key==='res'?target:own)+specs[key][0];
+  }
+  const names=['当前','对比'];
+  function signed(value,digits=0){
+    const mag=Math.abs(value);
+    const abs=mag.toLocaleString('zh-CN',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+    if(mag<1e-10)return abs;
+    if(digits===2&&mag<0.005)return value>0?'微增':'微降';
+    return (value>0?'+':'−')+abs;
+  }
+  const percent=x=>Math.abs(x)<.00005&&Math.abs(x)>1e-12?(x>0?'微增':'微降'):signed(x*100,2)+'%';
+  const rows={
+    dmg:[
+      ['破甲差',r=>signed(r.gap)],
+      ['暴伤（百分点）',r=>signed(100*r.bonus,2)],
+      ['单次暴击倍率',r=>r.mult.toFixed(3)+' 倍'],
+      ['破甲均伤增幅',r=>percent(r.gain)],
+      ['平均伤害倍率',r=>r.mean.toFixed(3)+' 倍']
+    ],
+    time:[
+      ['控强差',r=>signed(r.gap)],
+      ['时长修正',r=>percent(r.mod)],
+      ['预计负面时长',r=>r.duration.toFixed(3)+' 秒']
+    ]
+  };
+  function calculate(g,v){
+    if(groupKeys()[g].some(k=>v[k]===null))return null;
+    if(g==='dmg'){
+      const gap=v.pen-v.armor,d=Math.max(0,gap),bonus=.60*d/(d+160);
+      const crit=v.rate/100,baseline=1+crit*(v.base-1);
+      return {gap,bonus,mult:v.base+bonus,mean:baseline+crit*bonus,gain:crit*bonus/baseline};
+    }
+    const gap=v.pot-v.res;
+    const mod=gap>=0 ? 0.5*gap/(gap+800) : 0.35*gap/(600-gap);
+    return {gap,mod,duration:v.seconds*(1+mod)};
+  }
+  let fields={},cells={};
+  function collect(){
+    const data=[{},{}],errors=[];
+    for(const [key,inputs] of Object.entries(fields)){
+      const [,min,max,whole]=specs[key];
+      inputs[1].placeholder=inputs[0].value;
+      for(let j=0;j<2;j++){
+        const input=inputs[j],str=input.value.trim();
+        state[side()][key][j]=str;
+        const fallback=j===1&&str===''&&!input.validity.badInput;
+        const n=/^(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)$/.test(str)?Number(str):NaN;
+        const valid=!input.validity.badInput&&str!==''&&Number.isFinite(n)&&n>=min&&n<=max&&(!whole||Number.isInteger(n));
+        input.setAttribute('aria-invalid',String(!valid&&!fallback));
+        data[j][key]=fallback?data[0][key]:valid?n:null;
+        if(!valid&&!fallback)errors.push(names[j]+'栏的'+label(key)+'须为 '+min+' 至 '+max+' 的'+(whole?'整数':'数值'));
+      }
+    }
+    el('error').hidden=!errors.length;
+    el('error').textContent=errors[0]||'';
+    return data;
+  }
+  function delta(a,b){
+    if(a===null||b===null)return '待填写';
+    if(Math.abs(a-b)<1e-10)return '持平';
+    if(a===0)return '+'+b.toFixed(3)+' 秒';
+    return percent(b/a-1);
+  }
+  const $=id=>document.getElementById(id);
+  const key='battleground.four.portable.v1', site='https://shenpantianshi999.github.io/pvp-four-stats/';
+  const orderKeys=['pen','armor','pot','res','rate','base','seconds'];
+  let shared=false;
+  const stats={pen:'破甲',armor:'护甲',pot:'控强',res:'控抗'};
+  const directions=['attack','defend'];
+  const fmt=(n,d=3)=>n.toFixed(d);
+  function packed(){
+    return [state.focus,...directions.flatMap(dir=>orderKeys.flatMap(k=>state[dir][k]))].join('~');
+  }
+  function unpack(str){
+    if(!str||str.length>600)return null;
+    const parts=str.split('~'),d=init();
+    if(parts.length!==29||!Object.prototype.hasOwnProperty.call(pair,parts[0]))return null;
+    d.focus=parts[0];let i=1;
+    for(const dir of directions)for(const k of orderKeys)for(let j=0;j<2;j++){
+      const s=parts[i++],v=Number(s),[,min,max,whole]=specs[k];
+      if(s!==''&&(!/^(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)$/.test(s)||!Number.isFinite(v)||v<min||v>max||(whole&&!Number.isInteger(v))))return null;
+      d[dir][k][j]=s;
+    }
+    return d;
+  }
+  const complete=()=>!!unpack(packed())&&directions.every(dir=>orderKeys.every(k=>state[dir][k][0]!==''));
+  function persist(){
+    if(shared||!complete())return;
+    try{localStorage.setItem(key,packed())}catch(e){$('persistence').textContent='本次输入仅在此页面保留'}
+  }
+  function load(){
+    const hash=location.hash;
+    const external=hash.startsWith('#v1=')&&unpack(hash.slice(4));
+    shared=!!external;
+    let local=null;
+    $('persistence').textContent='数据仅保存在当前浏览器';
+    try{local=unpack(localStorage.getItem(key))}catch(e){$('persistence').textContent='本次输入仅在此页面保留'}
+    state=external||local||init();
+    $('resetTitle').textContent=shared?'返回本机方案？':'恢复示例数据？';
+    $('resetBox').querySelector('p').textContent=shared?'退出分享方案，恢复此浏览器之前的数值。':'将重置进攻和防守两组数值。';
+    $('confirmReset').textContent=shared?'返回本机':'恢复示例';
+    $('reset').setAttribute('aria-label',shared?'返回本机方案':'重置示例');
+    $('reset').querySelector('span').textContent=shared?'返回':'重置';
+    if(shared)$('persistence').textContent='分享方案不会覆盖本机数据';
+    if(hash.startsWith('#v1=')&&!external)toast('分享参数不完整，已忽略');
+    display();
+  }
+  function choose(k){
+    state.focus=k;
+    display();persist();
+  }
+  function draw(){
+    const data=collect();
+    const isExample=directions.every(dir=>JSON.stringify(init()[dir])===JSON.stringify(state[dir]));
+    $('mode').textContent=shared?'分享方案':isExample?'示例数据':'自定义数值';
+    for(const g of ['dmg','time']){
+      const results=data.map(v=>calculate(g,v)),isDmg=g==='dmg';
+      rows[g].forEach((def,i)=>results.forEach((v,j)=>{cells[g][i][j].textContent=v?def[1](v):'—'}));
+      const f=isDmg?'mean':'duration';
+      const [a,b]=results.map(v=>v?v[f]:null);
+      const label=isDmg?(attack()?'平均输出变化':'平均承伤变化'):(attack()?'施加时长变化':'受控时长变化');
+      const id=isDmg?'damage':'time';
+      $(id+'Name').textContent=label;
+      const present=a!==null&&b!==null;
+      el(g).textContent=delta(a,b);
+      el(g).dataset.effect=!present||a===b?'same':((b>a)===attack()?'good':'bad');
+      $(id+'Info').textContent=present?fmt(a)+' → '+fmt(b)+(isDmg?' 倍':' 秒'):'检查下方输入';
+      const gap=results[1]?.gap;
+      $('gap-'+g).textContent='对比差值 '+(gap==null?'—':signed(gap));
+      $('extra-'+g).hidden=!results.some(r=>r&&(isDmg?r.gap:Math.abs(r.gap))>6000);
+    }
+  }
+  function icon(name){
+    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),use=document.createElementNS(ns,'use');
+    svg.setAttribute('class','icon');svg.setAttribute('aria-hidden','true');use.setAttribute('href','#'+name);svg.append(use);return svg;
+  }
+  function pick(k,group,slot){
+    const box=make('label','pick'),sel=make('select');
+    const own=(k==='pen'||k==='pot')===attack();
+    sel.id=(own?'my-':'enemy-')+group;
+    sel.setAttribute('aria-label',(own?'我的':'对手')+'属性，'+(group==='time'?'时长':'伤害'));
+    for(const opt of Object.keys(stats)){
+      const o=make('option','',(own?'我的':'对手')+stats[opt]);
+      o.value=opt;o.selected=opt===k;sel.append(o);
+    }
+    sel.addEventListener('change',()=>{
+      const focus=own?sel.value:pair[sel.value];
+      const family=(focus==='pot'||focus==='res')?'time':'dmg';
+      const reordered=slot===0?focus:({pen:'pot',pot:'pen',res:'armor',armor:'res'})[focus];
+      choose(reordered);
+      const after=$((own?'my-':'enemy-')+family);
+      if(after)after.focus({preventScroll:true});
+    });
+    box.append(sel,icon('down'));return box;
+  }
+  function build(g,slot){
+    const damage=g==='dmg';
+    const section=make('section','panel '+g),head=make('div','panelHead'),title=make('h2'),gap=make('span','gap');
+    gap.id='gap-'+g;
+    const name=damage?'破甲与护甲':'控强与控抗';
+    title.append(icon(damage?'sword':'clock'),document.createTextNode(name));
+    head.append(title,gap);section.append(head);
+    const wrap=make('div','wrap'),t=make('table');t.setAttribute('aria-label',name);
+    const thead=make('thead'),h=make('tr');
+    for(const name of ['战歌属性','当前','对比']){const th=make('th','',name);th.scope='col';h.append(th)}
+    thead.append(h);t.append(thead);
+    const body=make('tbody');
+    for(const k of groupKeys()[g]){
+      const tr=make('tr','field'),th=make('th');
+      th.scope='row';
+      if(stats[k])th.append(pick(k,g,slot));else th.textContent=label(k);
+      tr.append(th);fields[k]=[];
+      for(let j=0;j<2;j++){
+        const td=make('td'),field=make('input','num'+(j?' alt':''));
+        field.type='text';field.inputMode=specs[k][3]?'numeric':'decimal';field.maxLength=12;
+        field.pattern=specs[k][3]?'[0-9]*':'[0-9]*[.]?[0-9]*';
+        field.autocomplete='off';field.spellcheck=false;field.required=!j;
+        field.id='fs-'+k+'-'+j;field.value=state[side()][k][j];
+        field.setAttribute('aria-label',names[j]+'栏，'+label(k)+(j?'，留空沿用当前':''));
+        field.addEventListener('input',()=>{
+          if(/^[0-9]{1,3}([,，][0-9]{3})+$/.test(field.value))field.value=field.value.replace(/[,，]/g,'');
+          if(!specs[k][3])field.value=field.value.replace(/[。．]/g,'.').replace(/[%％]$/,'');
+          draw();if(el('error').hidden)persist();
+        });
+        field.addEventListener('focus',()=>field.select());
+        field.addEventListener('keydown',e=>{if(e.key==='Enter')field.blur()});
+        fields[k].push(field);td.append(field);tr.append(td);
+      }
+      body.append(tr);
+    }
+    t.append(body);
+    const results=make('tbody','results');cells[g]=[];
+    rows[g].forEach(([label],i)=>{
+      const tr=make('tr',i===rows[g].length-1?'final':''),th=make('th','',label),tds=[make('td'),make('td')];
+      th.scope='row';tr.append(th,...tds);results.append(tr);cells[g].push(tds);
+    });
+    t.append(results);wrap.append(t);
+    const note=make('p','fine','差值超过 6,000 点，已按曲线外推。');note.id='extra-'+g;wrap.append(note);section.append(wrap);
+    return section;
+  }
+  function display(){
+    fields={};cells={};
+    for(const dir of directions)$(dir).setAttribute('aria-pressed',String(dir===side()));
+    el('pairs').replaceChildren(...(isTime()?['time','dmg']:['dmg','time']).map(build));
+    draw();
+  }
+  for(const dir of directions)$(dir).onclick=()=>{
+    if(dir===side())return;
+    choose(pair[state.focus]);
+  };
+  let timer;
+  function toast(s){clearTimeout(timer);$('toast').textContent=s;$('toast').hidden=false;timer=setTimeout(()=>{$('toast').hidden=true},2500)}
+  function openBox(id){const d=$(id);if(d.showModal)d.showModal();else d.setAttribute('open','')}
+  function closeBox(d){if(d.close)d.close();else d.removeAttribute('open')}
+  for(const b of document.querySelectorAll('.dismiss'))b.onclick=()=>closeBox(b.closest('dialog'));
+  for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',event=>{
+    const r=d.getBoundingClientRect();if(event.target===d&&(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom))closeBox(d);
+  });
+  $('reset').onclick=()=>openBox('resetBox');
+  $('confirmReset').onclick=()=>{
+    closeBox($('resetBox'));
+    if(shared){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}shared=false;load();toast('已返回本机方案');return}
+    state=init();display();persist();toast('已恢复示例');
+  };
+  function shareStatus(s=''){$('shareMsg').textContent=s;$('shareMsg').hidden=!s}
+  function updateShare(){
+    const include=$('withValues').checked;
+    $('qrBox').hidden=include;
+    $('privacy').textContent=include?'持有该链接的人可以看到进攻与防守的全部数值。':'只分享工具，链接和二维码不含你填写的数值。';
+    $('link').value=site+(include?'#v1='+packed():'');
+    shareStatus();
+  }
+  $('withValues').onchange=updateShare;
+  $('saveQR').href=$('qrBox').querySelector('img').src;
+  $('share').onclick=()=>{
+    $('withValues').checked=false;
+    $('nativeShare').hidden=typeof navigator.share!=='function';
+    updateShare();
+    const invalid=!complete();
+    $('withValues').disabled=invalid;
+    if(invalid)shareStatus('请补全数值后再分享配装。');
+    openBox('shareBox');
+  };
+  $('link').onclick=()=>$('link').select();
+  $('copy').onclick=async()=>{
+    let ok=false;
+    try{await navigator.clipboard.writeText($('link').value);ok=true}catch(e){
+      $('link').focus();$('link').select();
+      try{ok=document.execCommand('copy')}catch(err){}
+    }
+    shareStatus(ok?'链接已复制，可以粘贴给好友。':'请长按链接复制。');
+  };
+  $('nativeShare').onclick=async()=>{
+    try{await navigator.share({title:document.title,url:$('link').value})}catch(e){if(e.name!=='AbortError')shareStatus('当前浏览器无法调起分享，请复制链接。')}
+  };
+  window.addEventListener('hashchange',load);
+  load();
+})();
+
+</script>
+</body>
+</html>
