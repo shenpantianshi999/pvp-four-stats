@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#10141c">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="输入双方破甲、护甲、控强与控抗，实时比较配装前后的平均伤害与负面状态时长。">
+<meta name="description" content="比较战斗等级、破甲、护甲、控强与控抗，估算战歌换装后的输出、承伤和控制时长。">
 <title>圣迹战歌四维计算器 · 离线版</title>
 <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data:; object-src 'none'; frame-src 'none'; base-uri 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2310151e'/%3E%3Cpath fill='%23e9c58c' d='M20 1l5 14 13 5-13 5-5 14-5-14-13-5 13-5z'/%3E%3C/svg%3E">
@@ -56,6 +56,110 @@ dialog:not([open]){display:none}dialog[open]{overflow:auto;max-height:88vh;posit
 @media(max-width:375px){main{padding-inline:9px}.brand{gap:6px}.emblem{width:31px}h1{font-size:1.18rem}.actions button{padding-inline:9px}.hero{padding:10px}.metric small{font-size:.76rem}.metric b{font-size:1.45rem}.panel .wrap{padding-inline:10px}.panel td,.panel thead th:not(:first-child){padding-left:5px}.panel .results th{font-size:.85rem}.panelHead{padding-inline:11px}.field th{font-size:.875rem}.line #mode{font-size:.75rem}.line{font-size:.8rem}.line svg{display:none}.panel .results td{font-size:.87rem}.pick .icon{right:0}.pick select{padding-right:17px}.metric{padding-left:10px}.actions{gap:6px}.actions .primary .icon{display:none}}
 @media(max-width:375px){.panel tbody .field th{font-size:.87rem}}
 @media(min-width:771px){.panel.time .wrap:after{content:"基准时长按双方控强与控抗相等时计算。实际时长还受免控、解控等机制影响。";display:block;margin-top:19px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:.87rem;line-height:1.7}}
+main{max-width:1250px}
+.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.metric{padding-left:clamp(16px,2.4vw,32px)}
+.metric b{font-size:clamp(1.6rem,2.5vw,2.16rem)}
+.metric b.long{font-size:1.3rem}
+.metric small{font-size:.8rem}
+.hero{border-radius:16px 16px 0 0;border-bottom-color:#394452}
+#verdict{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;padding:12px var(--s);border:1px solid #454952;border-top:0;border-radius:0 0 16px 16px;background:#18202c;font-size:.88rem}
+#verdict>div{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;color:#bac6d8}
+#verdict strong{color:var(--gold)}
+#verdict b{font-weight:600}
+#verdict [data-effect=good],#cr-body [data-effect=good]{color:var(--good)}
+#verdict [data-effect=bad],#cr-body [data-effect=bad]{color:var(--loss)}
+#detail-name{font-weight:600;color:#e6eaf3}
+#other-time{font-size:.83rem;white-space:nowrap}
+#compare{display:grid;gap:16px;grid-template-columns:1fr 2fr;align-items:start}
+#fs-pairs{gap:16px;align-items:stretch}
+.panel{--s:18px}
+.panel.time .wrap:after{content:none}
+.panelHead{height:58px}
+.panel .wrap{padding-bottom:12px}
+.panelHead .pick{color:var(--hue)}
+.cr{--hue:#aac8ff;--tint:#1c2739}
+.cr input.num.alt{border-color:#334967}
+#cr-off{padding:12px var(--s)}
+#cr-body{padding-bottom:0}
+#cr-body th{text-align:left}
+.cr-notes,.status-notes{border-top:1px solid var(--line);margin-top:12px;padding:14px 0 0}
+.cr-notes p,.status-notes p{font-size:.86rem;line-height:1.7}
+.cr-notes button{margin-top:10px;width:100%;color:var(--hue)}
+#curve summary{color:var(--hue);min-height:46px;font-size:.875rem}
+#curve[open] summary .icon{transform:rotate(180deg)}
+#curve[open]{padding-bottom:14px}
+#curve-foot{margin-top:10px}
+#points td{font-size:.88rem;height:32px}
+.status-notes{margin-top:14px;padding-bottom:4px}
+#reverse-duration{display:flex;justify-content:space-between;align-items:center;gap:5px;color:var(--aqua);padding-bottom:10px}
+#flip{min-height:40px;font-size:.85rem;padding:0 12px}
+#cal{width:min(490px,calc(100% - 16px));padding:16px}
+#cal table{table-layout:fixed;width:100%;border-spacing:4px 6px}
+#cal th{color:var(--muted);font-size:.83rem}
+#cal th:first-child{width:25%}
+#cal th:last-child{width:32px}
+#samples button{width:32px;padding:0;font-size:24px;color:var(--muted)}
+#samples input[readonly]{background:transparent;color:var(--muted)}
+#cal .warn{color:var(--loss)}
+#add-row{width:100%;margin:6px 0 12px}
+#add-row:disabled{opacity:.5;cursor:default}
+#cal .fine{font-size:.84rem}
+#cal .actions{position:sticky;bottom:-16px;background:#191f2b;padding:8px 0 14px}
+.cr.off{grid-column:1/-1;display:flex;align-items:center}
+.cr.off .panelHead{border:0;min-width:310px}
+.cr.off+#fs-pairs{grid-column:1/-1}
+@media(min-width:1101px){#compare{grid-template-columns:calc((100% - 32px)/3) minmax(0,1fr)}.panel:not(.off){min-height:100%}.cr.off .panelHead{min-width:calc((100% - 32px)/3)}}
+@media(min-width:771px) and (max-width:1100px){
+ #compare{grid-template-columns:1fr}
+ #cr-body{display:grid;grid-template-columns:1fr 1fr;gap:38px;padding-bottom:12px}
+ .cr-notes{border:0;margin-top:0;padding:24px 0 0}
+ .hero{flex-direction:column;gap:14px;padding-block:15px}
+ .hero .switch,.hero .metrics{width:100%}
+ .metric:first-child{border:0}
+}
+@media(max-width:770px){
+ #compare{grid-template-columns:minmax(0,1fr);gap:14px}
+ .panelHead{height:52px}
+ .panel{--s:14px}
+ .cr.off{display:block}
+ .cr.off .panelHead{min-width:0}
+ #cr-off{display:none}
+ .metrics{margin-top:12px;gap:0}
+ .metric .name{font-size:.82rem}
+ .metric,.metric:first-child{padding:0;text-align:center}
+ .metric .name{justify-content:center}
+ .metric b{font-size:clamp(1.13rem,5.2vw,1.55rem);line-height:1.5;white-space:nowrap}
+ .metric b.long{white-space:normal;font-size:1rem}
+ .metric small{display:none}
+ .hero{padding:10px 8px 12px}
+ #verdict{font-size:.81rem;padding:9px 12px 11px;gap:6px}
+ #verdict>div{gap:3px 10px}
+ #verdict #why{font-size:.8rem}
+ #verdict>div:first-child{display:block}
+ #advice{margin-right:9px}
+ #detail-name{font-weight:500;color:#e3e7ee}
+ .cr-notes{padding-top:9px;margin-top:8px}
+ .cr-notes p{font-size:.8rem}
+ .cr-notes #curve summary{min-height:42px}
+ #cr-body .results td{height:33px}
+ .cr .pick select{font-size:1rem}
+ #cal{padding:10px}
+ #cal .actions{bottom:-10px}
+}
+@media(max-width:375px){#verdict{padding:8px 10px;font-size:.78rem}#verdict>div{gap:2px 8px}.panel{--s:10px}.hero{padding-inline:6px}.metric b.long{font-size:.92rem}#samples input{font-size:16px}#cal table{border-spacing:2px 4px}#verdict #detail-name{display:none}}
+#cr-body thead th:not(:first-child){text-align:center}
+#threshold{margin-bottom:10px;padding:0 0 12px;border-bottom:1px solid var(--line)}
+#threshold strong{display:block;color:var(--hue);font-size:1.12rem;margin:0 0 3px}
+.line{justify-content:flex-start;padding-block:5px}
+#clear-alt{min-height:42px;padding:0 6px;color:var(--gold);font-size:inherit}
+#mode{margin-left:auto}
+@media(max-width:770px){
+ #threshold strong{font-size:1rem}
+ .line{padding-block:2px}
+ #threshold{margin-bottom:8px;padding-bottom:8px}
+ .cr-notes{padding-top:7px}
+}
 </style>
 </head>
 <body>
@@ -98,12 +202,46 @@ dialog:not([open]){display:none}dialog[open]{overflow:auto;max-height:88vh;posit
   </div>
   <div class="metrics" aria-live="polite" aria-atomic="true">
    <div class="metric"><div class="name" id="damageName">平均输出变化</div><b id="fs-dmg">—</b><small id="damageInfo"></small></div>
+   <div class="metric"><div class="name" id="reverseName"></div><b id="fs-reverse">—</b><small id="reverseInfo"></small></div>
    <div class="metric"><div class="name" id="timeName">负面时长变化</div><b id="fs-time">—</b><small id="timeInfo"></small></div>
   </div>
  </section>
- <div class="line"><span><svg class="icon"><use href="#info"/></svg>对比栏留空时沿用当前值</span><span id="mode">示例数据</span></div>
+ <div id="verdict" aria-live="polite">
+  <div><strong id="advice"></strong><span id="why"></span></div>
+  <div><span id="detail-name"></span><span>破甲与暴击 <b id="raw-delta"></b></span><span id="cr-delta-row">战等 <b id="cr-delta"></b></span></div>
+ </div>
+ <div class="line"><span><svg class="icon"><use href="#info"/></svg>对比留空沿用当前</span><button id="clear-alt" title="清空攻防和战等的对比栏">清空对比</button><span id="mode">示例数据</span></div>
  <div id="fs-error" role="alert" class="warn" hidden></div>
+ <div id="compare">
+ <section class="panel cr" id="cr-panel">
+  <div class="panelHead">
+   <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 5 4 4-7 4 7 5-4-2 11H5ZM6 21h12M12 12v2"/></svg>战斗等级</h2>
+   <label class="pick"><select id="cr-mode" aria-label="战等计算方式"><option value="off">关闭战等</option><option value="history">社区估算</option><option value="custom">实测校准</option></select><svg class="icon"><use href="#down"/></svg></label>
+  </div>
+  <div class="wrap" id="cr-body">
+   <table aria-label="双方战等"><thead><tr><th scope="col">战等数值</th><th scope="col">当前</th><th scope="col">对比</th></tr></thead>
+    <tbody id="cr-fields"></tbody>
+    <tbody class="results">
+     <tr><th scope="row">我方战等差</th><td id="cr-gap-0"></td><td id="cr-gap-1"></td></tr>
+     <tr><th scope="row">输出修正</th><td id="cr-out-0"></td><td id="cr-out-1"></td></tr>
+     <tr><th scope="row">承伤修正</th><td id="cr-in-0"></td><td id="cr-in-1"></td></tr>
+    </tbody>
+   </table>
+   <div class="cr-notes">
+    <p id="cr-alert" class="warn" hidden></p>
+    <div id="threshold" hidden><strong id="needed"></strong><p class="fine" id="target-detail"></p></div>
+    <p class="fine" id="cr-source">来自网易大神 1.7.0 版玩家曲线，当前版本未验证。</p>
+    <button id="edit-cal" class="quiet" hidden>录入实测数据</button>
+    <details id="curve"><summary>查看战等收益表<svg class="icon"><use href="#down"/></svg></summary>
+     <table aria-label="战等分段数据"><thead><tr><th scope="col">领先点数</th><th scope="col">输出</th><th scope="col">承伤</th></tr></thead><tbody id="points" class="results"></tbody></table>
+     <p class="fine" id="curve-foot"></p>
+    </details>
+   </div>
+  </div>
+  <p id="cr-off" class="fine" hidden>仅按四维和暴击参数计算。可选择社区估算或录入实测数据。</p>
+ </section>
  <div id="fs-pairs"></div>
+ </div>
  
  <details class="help"><summary>怎么算的？<span>社区估算，供配装参考</span><svg class="icon"><use href="#down"/></svg></summary>
   <article>
@@ -112,6 +250,11 @@ dialog:not([open]){display:none}dialog[open]{overflow:auto;max-height:88vh;posit
    <p><strong>控强与控抗。</strong> 施加方控强领先 D 点，负面时长增加 50% × D ÷（D + 800）。承受方控抗领先 D 点，时长缩短 35% × D ÷（D + 600）。</p>
    <p><strong>基准时长</strong> 指控强与控抗相等时，负面状态在战歌里的持续秒数。计算只适用于受四维影响的效果。免控、解控和保护机制会改变实际时长。</p>
    <p>上述曲线取自 Diablo.tv 社区属性计算图，国服具体系数尚未核实。差值超过 6,000 点的部分按曲线外推。</p>
+   <p><strong>战斗等级。</strong> 两个方向共用我方和对手的战等。用我的战等减去对手战等，领先时按增伤曲线修正输出，按减伤曲线修正承伤，落后时互换。两条曲线均以战等相等为基准。战等不改变控制时长。</p>
+   <p><strong>社区估算。</strong> 依据网易大神 · 菠萝饭up《对抗属性：战斗等级详解》的 PVP 曲线近似读数（2022 年 12 月 25 日，1.7.0 版）。每 50 点取一个节点，区间内线性插值。领先 700 点起增伤按 10% 封顶。减伤在 1,000 点约为 9.8%，此后沿末段斜率外推到 1,100 点封顶 10%。这些数值未经过当前国服实战验证。</p>
+   <p><strong>持平门槛。</strong> 固定对比栏的其他数值，在历史曲线上反查能让综合输出不降或综合承伤不升的最低我方战等。这项估算只看当前选择的攻防方向。</p>
+   <p><strong>实测校准。</strong> 用同一方向的实测伤害除以战等相等时的伤害，得到该方向的倍率。落后时交换两个方向的倍率。仅使用你录入的节点，在首尾之间线性插值，不套用历史上限。</p>
+   <p><strong>换装判断。</strong> 综合倍率等于破甲和暴击算出的平均伤害倍率乘以该方向的战等倍率。用对比倍率除以当前倍率再减 1 得到变化率。分别比较两个方向的伤害和时长，各项不变或更有利时才推荐更换。有得有失时列出取舍。切换方向可填写另一组四维和暴击参数。</p>
   </article>
  </details>
  <footer class="fine"><span id="persistence">数据仅保存在当前浏览器</span><a href="#" id="download" download="战歌四维计算器-离线分享版.html">保存副本</a></footer>
@@ -130,6 +273,15 @@ dialog:not([open]){display:none}dialog[open]{overflow:auto;max-height:88vh;posit
  <button class="quiet" id="copy">复制结果文字</button>
  <p id="shareMsg" class="fine" role="status" hidden></p>
 </dialog>
+<dialog id="cal" aria-labelledby="cal-title">
+ <div class="dialogTop"><h2 id="cal-title">实测校准</h2><button class="dismiss" aria-label="取消校准"><svg class="icon"><use href="#close"/></svg></button></div>
+ <p>固定其余属性，先填战等相同时的双向伤害，再填我方领先时的伤害。每列分别以第 1 行为基准，建议取多次非暴击的平均值。</p>
+ <table aria-label="实测原始伤害"><thead><tr><th>我方领先</th><th>我打对手</th><th>对手打我</th><th></th></tr></thead><tbody id="samples"></tbody></table>
+ <button class="quiet" id="add-row">添加一组</button>
+ <p class="fine">至少填一个正战等差。按战等差自动排序，区间内线性插值，超出实测范围不推算。请只填实际测得的伤害。</p>
+ <p id="cal-error" role="alert" class="warn" hidden></p>
+ <div class="actions"><button class="quiet dismiss">取消</button><button class="primary" id="apply-cal">应用数据</button></div>
+</dialog>
 <dialog id="resetBox" aria-labelledby="resetTitle">
  <div class="dialogTop"><h2 id="resetTitle">恢复示例数据？</h2><button class="dismiss" aria-label="关闭重置"><svg class="icon"><use href="#close"/></svg></button></div>
  <p>将重置进攻和防守两组数值。</p><div class="actions"><button class="quiet dismiss">取消</button><button class="primary" id="confirmReset">恢复示例</button></div>
@@ -144,11 +296,11 @@ dialog:not([open]){display:none}dialog[open]{overflow:auto;max-height:88vh;posit
   const pair={pen:'armor',armor:'pen',pot:'res',res:'pot'};
 
   const init=()=>({
-    focus:'pen',
+    focus:'pen',cr:newRating(),
     attack:{pen:['10000','10800'],armor:['9800',''],pot:['9600','9000'],res:['9000',''],rate:['40',''],base:['2',''],seconds:['2','']},
     defend:{pen:['10000',''],armor:['9200','10000'],pot:['10000',''],res:['10000','10600'],rate:['40',''],base:['2',''],seconds:['2','']}
   });
-  let state=init();
+  let state;
   const attack=()=>state.focus==='pen'||state.focus==='pot';
   const side=()=>attack()?'attack':'defend';
   const isTime=()=>state.focus==='pot'||state.focus==='res';
@@ -230,60 +382,328 @@ dialog:not([open]){display:none}dialog[open]{overflow:auto;max-height:88vh;posit
   const key='battleground.four.offline.v1';
   const pristine='<!doctype html>'+document.documentElement.outerHTML.replace(/<\/html>\s*$/i,'</html>');
   const orderKeys=['pen','armor','pot','res','rate','base','seconds'];
+  // 百分点。历史图读数与用户提供的伤害样本分开存放。
+  const gains=[0,2,3.3,4.5,5.4,6.4,7,7.5,8,8.5,8.9,9.3,9.5,9.9,10];
+  const reductions=[0,1.7,3.2,4.3,5.2,5.9,6.5,6.95,7.4,7.7,8.2,8.5,8.6,8.9,9.1,9.3,9.4,9.5,9.6,9.7,9.8];
+  const historic=reductions.map((r,i)=>[i*50,1+(gains[i]??10)/100,1-r/100]);
+  const estimated=historic.concat([[1100,1.1,0.9]]);
+  const crSides=['my','foe'],crLabels=['我的战等','对手战等'];
+  const crModes={history:'社区估算',off:'关闭战等',custom:'实测校准'};
+  const newRating=()=>({mode:'history',my:['65000','65350'],foe:['65000',''],samples:[]});
+  const legacyRating=()=>({mode:'off',my:['',''],foe:['',''],samples:[]});
+  const calMax=20;
+  const validLevel=s=>/^\d{1,6}$/.test(s);
+  const validHit=s=>/^\d{1,10}(?:\.\d{1,3})?$/.test(s)&&Number(s)>0;
+  function validSamples(a){
+    return a.length>=2&&a.length<=calMax&&a.every(([gap,out,inc],i)=>
+      validLevel(gap)&&(i===0?+gap===0:+gap>+a[i-1][0])&&validHit(out)&&validHit(inc));
+  }
+  function nodes(r){
+    if(r.mode==='history')return estimated;
+    return r.samples.map(([gap,out,inc])=>[+gap,out/r.samples[0][1],inc/r.samples[0][2]]);
+  }
+  function ratingAt(gap,curve,mode){
+    if(mode==='off')return {gap:null,out:1,in:1};
+    if(gap===null)return {gap,out:null,in:null};
+    const distance=Math.abs(gap);
+    let index=curve.findIndex(row=>row[0]>=distance);
+    if(index<0){
+      if(mode==='custom')return {gap,out:null,in:null};
+      index=curve.length-1;
+    }
+    const hi=curve[index],lo=curve[Math.max(index-1,0)];
+    const t=lo===hi?0:Math.min(1,(distance-lo[0])/(hi[0]-lo[0]));
+    const mix=i=>lo[i]+t*(hi[i]-lo[i]);
+    return {gap,out:mix(gap<0?2:1),in:mix(gap<0?1:2)};
+  }
+  function inputEvents(box,handler){
+    box.addEventListener('focus',()=>box.select());
+    box.addEventListener('keydown',e=>{if(e.key==='Enter')box.blur()});
+    box.addEventListener('input',()=>{
+      box.value=box.value.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[。．]/g,'.');
+      if(/^[0-9]{1,3}([,，][0-9]{3})+(\.\d+)?$/.test(box.value))box.value=box.value.replace(/[,，]/g,'');
+      if(handler)handler();
+    });
+  }
+  function crInit(){
+    crSides.forEach((k,i)=>{
+      const tr=make('tr','field'),th=make('th','',crLabels[i]);
+      th.scope='row';tr.append(th);
+      for(let j=0;j<2;j++){
+        const box=make('input',j?'num alt':'num'),td=make('td');
+        box.type='text';box.inputMode='numeric';box.maxLength=9;box.autocomplete='off';
+        box.id='cr-'+k+'-'+j;box.setAttribute('aria-label',names[j]+'栏，'+crLabels[i]);
+        inputEvents(box,()=>{state.cr[k][j]=box.value.trim();draw();persist()});
+        td.append(box);tr.append(td);
+      }
+      $('cr-fields').append(tr);
+    });
+    $('cr-mode').onchange=()=>{
+      const r=state.cr,mode=$('cr-mode').value;
+      if(mode==='custom'&&!r.samples.length){$('cr-mode').value=r.mode;editCal();return}
+      r.mode=mode;
+      showCR();draw();persist();
+    };
+    $('edit-cal').onclick=editCal;
+    $('add-row').onclick=()=>{appendSample(['','','']);$('samples').lastChild.querySelector('input').focus()};
+    $('apply-cal').onclick=()=>{
+      const values=Array.from($('samples').rows,tr=>Array.from(tr.querySelectorAll('input'),x=>x.value.trim()));
+      values.sort((a,b)=>+a[0]-b[0]);
+      if(!validSamples(values)){
+        $('cal-error').hidden=false;
+        $('cal-error').textContent='请填全每行。领先点数为 0 至 999999 的不重复整数，伤害须大于 0，最多 10 位整数和 3 位小数。';
+        return;
+      }
+      state.cr.samples=values;
+      state.cr.mode='custom';closeBox($('cal'));showCR();draw();persist();
+    };
+  }
+  function editCal(){
+    $('cal-error').hidden=true;$('samples').replaceChildren();
+    const samples=state.cr.samples;
+    (samples.length?samples:[['0','',''],['','','']]).forEach(appendSample);
+    openBox('cal');
+  }
+  function appendSample(row){
+    const tr=make('tr'),first=!$('samples').children.length;
+    const number=$('samples').children.length+1;
+    row.forEach((s,i)=>{
+      const td=make('td'),box=make('input','num');
+      box.value=s;box.type='text';box.inputMode=i?'decimal':'numeric';
+      box.maxLength=i?14:9;box.autocomplete='off';box.readOnly=first&&i===0;
+      box.setAttribute('aria-label','第 '+number+' 组'+['领先点数','输出伤害','承受伤害'][i]);
+      inputEvents(box);td.append(box);tr.append(td);
+    });
+    const td=make('td');
+    if(!first){
+      const remove=make('button','','×');remove.setAttribute('aria-label','移除此组');
+      remove.onclick=()=>{if($('samples').children.length>2){tr.remove();$('add-row').disabled=false}
+        else{$('cal-error').hidden=false;$('cal-error').textContent='请至少保留一组领先时的数据。'}};
+      td.append(remove);
+    }
+    tr.append(td);$('samples').append(tr);
+    $('add-row').disabled=$('samples').children.length>=calMax;
+  }
+  function showCR(){
+    const r=state.cr,off=r.mode==='off',custom=r.mode==='custom';
+    $('cr-mode').value=r.mode;$('cr-body').hidden=off;$('cr-off').hidden=!off;
+    $('edit-cal').hidden=!custom;
+    $('edit-cal').textContent='编辑实测数据（'+r.samples.length+' 组）';
+    $('cr-panel').classList.toggle('off',off);
+    for(const k of crSides)r[k].forEach((v,i)=>{$('cr-'+k+'-'+i).value=v});
+    $('curve').open=false;
+    $('points').replaceChildren();
+    if(off)return;
+    $('cr-source').textContent=custom?'使用手动录入的实测数据，覆盖 0 至 '+r.samples[r.samples.length-1][0]+' 点。':'网易大神 · 1.7.0 版玩家曲线估算，当前版本未验证。';
+    $('curve-foot').textContent=custom?'每组伤害分别除以同方向的基准伤害。超出样本范围不计算。':'每 50 点线性插值。减伤在 1,000 点后按末段外推，1,100 点按 10% 封顶。';
+    for(const [gap,out,inc] of custom?nodes(r):historic){
+      const tr=make('tr');tr.append(make('th','',gap.toLocaleString('zh-CN')),make('td','',percent(out-1)),make('td','',percent(inc-1)));
+      $('points').append(tr);
+    }
+  }
+  function readCR(){
+    const r=state.cr,off=r.mode==='off',curve=nodes(r);
+    let error='',beyond=false,extrapolate=false;
+    const cr=[0,1].map(j=>{
+      const [my,foe]=crSides.map(k=>{
+        const box=$('cr-'+k+'-'+j),s=r[k][j];
+        if(j)box.placeholder=r[k][0];
+        const invalid=!off&&!(j&&s==='')&&!validLevel(s);
+        box.setAttribute('aria-invalid',String(invalid));
+        if(invalid)error='请填写双方当前战等，取值为 0 至 999999 的整数。';
+        return validLevel(s||r[k][0])?Number(s||r[k][0]):null;
+      });
+      const v=ratingAt(my===null||foe===null?null:my-foe,curve,r.mode);
+      if(v.gap!==null&&v.out===null)beyond=true;
+      if(r.mode==='history'&&Math.abs(v.gap)>1000)extrapolate=true;
+      $('cr-gap-'+j).textContent=v.gap===null?'—':signed(v.gap);
+      for(const name of ['out','in']){
+        const td=$('cr-'+name+'-'+j),n=v[name];
+        td.textContent=n===null?'—':percent(n-1);
+        td.dataset.effect=n===null||n===1?'same':(n>1)===(name==='out')?'good':'bad';
+      }
+      return v;
+    });
+    const msg=error||(beyond?'战等差超出校准范围。请补充数据或改用社区估算。':extrapolate?'差值超过 1,000 点，减伤使用外推值，最高按 10% 计算。':'');
+    $('cr-alert').textContent=msg;$('cr-alert').hidden=!msg;
+    return cr;
+  }
+  // Find the first integer level whose combined damage is no worse than before.
+  // Only the historical curve is guaranteed monotone in both directions.
+  function targetLine(cur){
+    const row=$('threshold'),r=state.cr,att=attack();
+    row.hidden=r.mode!=='history'||cur.avg.includes(null);
+    if(row.hidden)return;
+    const foe=Number(r.foe[1]||r.foe[0]);
+    const passes=level=>{
+      const v=ratingAt(level-foe,estimated,'history');
+      const projected=cur.raw[1]*(att?v.out:v.in);
+      return att?projected+1e-10>=cur.avg[0]:projected-1e-10<=cur.avg[0];
+    };
+    const label=att?'输出不降':'承伤不升';
+    let lo=0,hi=Math.min(999999,foe+(att?700:1100));
+    if(!passes(hi)){
+      $('needed').textContent='仅加战等仍有损失';
+      $('target-detail').textContent='按对比栏的其他数值，即使战等修正封顶也无法做到'+label+'。';
+    }else if(passes(0)){
+      $('needed').textContent='无需补战等';
+      $('target-detail').textContent='按对比栏的其他数值，即使战等处于最大劣势也能做到'+label+'。';
+    }else{
+      while(lo<hi){
+        const m=Math.floor((lo+hi)/2);
+        if(passes(m))hi=m;else lo=m+1;
+      }
+      const diff=lo-Number(r.my[1]||r.my[0]);
+      $('needed').textContent=label+'约需 '+lo.toLocaleString('zh-CN')+' 战等';
+      $('target-detail').textContent=(diff>0?'对比方案还差约 '+diff.toLocaleString('zh-CN')+' 点战等。':diff===0?'对比方案刚好达到门槛。':'对比方案已高出门槛约 '+(-diff).toLocaleString('zh-CN')+' 点。');
+      if(Math.abs(lo-foe)>1000)$('target-detail').textContent+='该门槛含外推。';
+    }
+  }
+  function clearCompare(){
+    for(const dir of directions)for(const k of orderKeys)state[dir][k][1]='';
+    for(const k of crSides)state.cr[k][1]='';
+    display();persist();toast('对比栏已与当前值同步');
+  }
+  let shared=false;
+  const key2=key.replace(/v1$/,'v2');
   const stats={pen:'破甲',armor:'护甲',pot:'控强',res:'控抗'};
   const directions=['attack','defend'];
   const fmt=(n,d=3)=>n.toFixed(d);
-  function packed(){
-    return [state.focus,...directions.flatMap(dir=>orderKeys.flatMap(k=>state[dir][k]))].join('~');
+  const legalNumber=(v,k)=>{
+    const [,min,max,whole]=specs[k];
+    return v.length<=20&&/^(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)$/.test(v)&&Number.isFinite(+v)&&+v>=min&&+v<=max&&(!whole||Number.isInteger(+v));
+  };
+  function packed(forShare=false){
+    const cr=state.cr;
+    const values=[state.focus,...directions.flatMap(dir=>orderKeys.flatMap(k=>state[dir][k]))];
+    const levels=forShare&&cr.mode==='off'?['','','','']:[...cr.my,...cr.foe];
+    const samples=forShare&&cr.mode!=='custom'?[]:cr.samples.flat();
+    return [...values,cr.mode,...levels,...samples].join('~');
   }
-  function unpack(str){
-    if(!str||str.length>600)return null;
+  function unpack(str,version){
+    if(!str||str.length>1800)return null;
     const parts=str.split('~'),d=init();
-    if(parts.length!==29||!Object.prototype.hasOwnProperty.call(pair,parts[0]))return null;
+    if(!Object.prototype.hasOwnProperty.call(pair,parts[0]))return null;
+    if(version===1?parts.length!==29:parts.length<34||(parts.length-34)%3!==0)return null;
     d.focus=parts[0];let i=1;
     for(const dir of directions)for(const k of orderKeys)for(let j=0;j<2;j++){
-      const s=parts[i++],v=Number(s),[,min,max,whole]=specs[k];
-      if(s!==''&&(!/^(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)$/.test(s)||!Number.isFinite(v)||v<min||v>max||(whole&&!Number.isInteger(v))))return null;
+      const s=parts[i++];
+      if(!(j===1&&s==='')&&!legalNumber(s,k))return null;
       d[dir][k][j]=s;
     }
+    d.cr=legacyRating();
+    if(version===1)return d;
+    const r=d.cr;
+    r.mode=parts[i++];
+    if(!Object.prototype.hasOwnProperty.call(crModes,r.mode))return null;
+    for(const k of crSides)for(let j=0;j<2;j++){
+      const v=parts[i++];
+      if(!validLevel(v)&&!(v===''&&(j||r.mode==='off')))return null;
+      r[k][j]=v;
+    }
+    while(i<parts.length){r.samples.push(parts.slice(i,i+3));i+=3}
+    if((r.mode==='custom'||r.samples.length)&&!validSamples(r.samples))return null;
     return d;
   }
-  const complete=()=>!!unpack(packed())&&directions.every(dir=>orderKeys.every(k=>state[dir][k][0]!==''));
+  function complete(){
+    return !!unpack(packed(true),2);
+  }
   function persist(){
-    if(!complete())return;
-    try{localStorage.setItem(key,packed())}catch(e){$('persistence').textContent='本次输入仅在此页面保留'}
+    if(shared||!complete())return;
+    const snapshot=packed();
+    try{localStorage.setItem(key2,unpack(snapshot,2)?snapshot:packed(true))}catch(e){$('persistence').textContent='本次输入仅在此页面保留'}
   }
   function load(){
+    const match=/^#v([12])=(.*)$/.exec(location.hash);
+    const external=match&&unpack(match[2],Number(match[1]));
+    shared=!!external;
     let local=null;
     $('persistence').textContent='数据仅保存在当前浏览器';
-    try{local=unpack(localStorage.getItem(key))}catch(e){$('persistence').textContent='本次输入仅在此页面保留'}
-    state=local||init();
+    try{local=unpack(localStorage.getItem(key2),2)||unpack(localStorage.getItem(key),1)}catch(e){$('persistence').textContent='本次输入仅在此页面保留'}
+    state=external||local||init();
+    $('resetTitle').textContent=shared?'返回本机方案？':'恢复示例数据？';
+    $('resetBox').querySelector('p').textContent=shared?'退出分享方案，恢复此浏览器之前的数值。':'将重置攻防属性、战等和手动录入的校准数据。';
+    $('confirmReset').textContent=shared?'返回本机':'恢复示例';
+    $('reset').setAttribute('aria-label',shared?'返回本机方案':'重置示例');
+    $('reset').querySelector('span').textContent=shared?'返回':'重置';
+    if(shared)$('persistence').textContent='分享方案不会覆盖本机数据';
+    if(match&&!external){
+      try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+      toast('分享参数不完整，已忽略');
+    }
     display();
   }
   function choose(k){
-    state.focus=k;
-    display();persist();
+    state.focus=k;display();persist();
+  }
+  function otherData(){
+    const source=state[attack()?'defend':'attack'];
+    return [0,1].map(j=>Object.fromEntries(orderKeys.map(k=>{
+      const s=source[k][j]||source[k][0];
+      return [k,legalNumber(s,k)?Number(s):null];
+    })));
+  }
+  function assess(data,cr,dir){
+    const dmg=data.map(v=>calculate('dmg',v)),time=data.map(v=>calculate('time',v));
+    const mods=cr.map(v=>dir==='attack'?v.out:v.in);
+    const avg=dmg.map((v,j)=>v&&mods[j]!==null?v.mean*mods[j]:null);
+    return {dmg,time,mods,avg,dur:time.map(v=>v?v.duration:null),raw:dmg.map(v=>v?v.mean:null)};
+  }
+  function change(values,more){
+    const [a,b]=values;
+    if(a===null||b===null)return null;
+    if(Math.abs(a-b)<1e-10)return 0;
+    return (b>a)===more?1:-1;
+  }
+  function result(box,values,more){
+    box.textContent=delta(...values);
+    const sign=change(values,more);
+    box.dataset.effect=!sign?'same':sign>0?'good':'bad';
+    box.classList.toggle('long',box.textContent.length>7);
   }
   function draw(){
-    const data=collect();
-    const isExample=directions.every(dir=>JSON.stringify(init()[dir])===JSON.stringify(state[dir]));
-    $('mode').textContent=isExample?'示例数据':'自定义数值';
+    const data=collect(),cr=readCR();
+    const on=state.cr.mode!=='off';
+    const example=init();
+    const isExample=directions.every(dir=>JSON.stringify(example[dir])===JSON.stringify(state[dir]))&&
+      (state.cr.mode==='off'||JSON.stringify(example.cr)===JSON.stringify(state.cr));
+    $('mode').textContent=shared?'分享方案':isExample?'示例数据':'自定义数值';
+    const cur=assess(data,cr,side()),other=assess(otherData(),cr,attack()?'defend':'attack');
+    targetLine(cur);
+    const offense=attack()?cur:other,defense=attack()?other:cur;
     for(const g of ['dmg','time']){
-      const results=data.map(v=>calculate(g,v)),isDmg=g==='dmg';
+      const results=cur[g],isDmg=g==='dmg';
       rows[g].forEach((def,i)=>results.forEach((v,j)=>{cells[g][i][j].textContent=v?def[1](v):'—'}));
-      const f=isDmg?'mean':'duration';
-      const [a,b]=results.map(v=>v?v[f]:null);
-      const label=isDmg?(attack()?'平均输出变化':'平均承伤变化'):(attack()?'施加时长变化':'受控时长变化');
-      const id=isDmg?'damage':'time';
-      $(id+'Name').textContent=label;
-      const present=a!==null&&b!==null;
-      el(g).textContent=delta(a,b);
-      el(g).dataset.effect=!present||a===b?'same':((b>a)===attack()?'good':'bad');
-      $(id+'Info').textContent=present?fmt(a)+' → '+fmt(b)+(isDmg?' 倍':' 秒'):'检查下方输入';
       const gap=results[1]?.gap;
       $('gap-'+g).textContent='对比差值 '+(gap==null?'—':signed(gap));
       $('extra-'+g).hidden=!results.some(r=>r&&(isDmg?r.gap:Math.abs(r.gap))>6000);
     }
+    const metric=(id,name,box,values,more,unit)=>{
+      $(id+'Name').textContent=name;
+      result(box,values,more);
+      $(id+'Info').textContent=values.includes(null)?'待补全数据':values.map(v=>fmt(v)).join(' → ')+unit;
+    };
+    const prefix=on?'综合':'平均';
+    metric('damage',prefix+(attack()?'输出':'承伤'),el('dmg'),cur.avg,attack(),' 倍');
+    metric('reverse',prefix+(attack()?'承伤':'输出'),el('reverse'),other.avg,!attack(),' 倍');
+    metric('time',attack()?'施加时长':'受控时长',el('time'),cur.dur,attack(),' 秒');
+    $('detail-name').textContent=attack()?'输出拆解':'承伤拆解';
+    result($('raw-delta'),cur.raw,attack());result($('cr-delta'),cur.mods,attack());
+    $('cr-delta-row').hidden=!on;
+    $('combined').hidden=!on;
+    $('raw-row-title').textContent=on?'战等前均伤':'平均伤害倍率';
+    for(const j of [0,1])$('total-'+j).textContent=cur.avg[j]===null?'—':fmt(cur.avg[j])+' 倍';
+    $('total-title').textContent=attack()?'综合输出倍率':'综合承伤倍率';
+    const checks=[['输出',change(offense.avg,true)],['承伤',change(defense.avg,false)],['施加时长',change(offense.dur,true)],['受控时长',change(defense.dur,false)]];
+    const good=checks.filter(([,s])=>s===1),bad=checks.filter(([,s])=>s===-1);
+    const pending=checks.some(([,s])=>s===null);
+    const advice=$('advice');
+    advice.textContent=pending?'待补全数据':!bad.length&&!good.length?'两套持平':!bad.length?'建议换装':!good.length?'建议保留当前':'取舍看打法';
+    advice.dataset.effect=pending||!!good.length===!!bad.length?'same':good.length?'good':'bad';
+    const captions=[['输出更高','输出更低'],['承伤更少','承伤更多'],['施加更久','施加更短'],['受控更短','受控更久']];
+    const changes=checks.flatMap(([,s],i)=>s?[captions[i][s===1?0:1]]:[]);
+    $('why').textContent=pending?'检查两个方向的输入和战等范围':changes.join('、')||'攻防和时长均无变化';
+    $('other-time').textContent=(attack()?'受控时长 ':'施加时长 ')+delta(...other.dur);
   }
   function icon(name){
     const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),use=document.createElementNS(ns,'use');
@@ -349,12 +769,24 @@ dialog:not([open]){display:none}dialog[open]{overflow:auto;max-height:88vh;posit
       const tr=make('tr',i===rows[g].length-1?'final':''),th=make('th','',label),tds=[make('td'),make('td')];
       th.scope='row';tr.append(th,...tds);results.append(tr);cells[g].push(tds);
     });
+    if(damage){
+      results.lastChild.firstChild.id='raw-row-title';
+      const tr=make('tr','final');tr.id='combined';
+      tr.innerHTML='<th scope="row" id="total-title"></th><td id="total-0"></td><td id="total-1"></td>';
+      results.append(tr);
+    }
     t.append(results);wrap.append(t);
+    if(!damage){
+      const notes=make('div','status-notes');
+      notes.innerHTML='<div id="reverse-duration"><span id="other-time"></span><button id="flip" class="quiet">切换攻防</button></div><p class="fine">战等不影响负面状态时长。基准时长按双方控强与控抗相等时填写。</p>';
+      notes.querySelector('button').onclick=()=>{choose(pair[state.focus]);$('flip').focus({preventScroll:true})};
+      wrap.append(notes);
+    }
     const note=make('p','fine','差值超过 6,000 点，已按曲线外推。');note.id='extra-'+g;wrap.append(note);section.append(wrap);
     return section;
   }
   function display(){
-    fields={};cells={};
+    fields={};cells={};showCR();
     for(const dir of directions)$(dir).setAttribute('aria-pressed',String(dir===side()));
     el('pairs').replaceChildren(...(isTime()?['time','dmg']:['dmg','time']).map(build));
     draw();
@@ -393,11 +825,21 @@ dialog:not([open]){display:none}dialog[open]{overflow:auto;max-height:88vh;posit
   $('download').onclick=downloadFile;
   function reportText(){
     const data=collect();
-    if(!el('error').hidden)return '';
+    if(!el('error').hidden||!complete()||$('total-1').textContent==='—'||$('total-0').textContent==='—')return '';
     const result=['战歌四维 · '+$(side()).textContent+' · '+$('mode').textContent,
       $('damageName').textContent+' '+el('dmg').textContent+'（'+$('damageInfo').textContent+'）',
       $('timeName').textContent+' '+el('time').textContent+'（'+$('timeInfo').textContent+'）',
-      '当前 → 对比'];
+      $('reverseName').textContent+' '+el('reverse').textContent+'（'+$('reverseInfo').textContent+'）',
+      $('other-time').textContent,$('advice').textContent+' · '+$('why').textContent,
+      '当前 → 对比 · '+crModes[state.cr.mode]];
+    if(state.cr.mode!=='off'){
+      const cr=state.cr;
+      for(const [i,k] of crSides.entries())result.push(crLabels[i]+' '+cr[k][0]+' → '+(cr[k][1]||cr[k][0]));
+      for(const [k,title] of [['gap','我方战等差'],['out','输出修正'],['in','承伤修正']])
+        result.push(title+' '+$('cr-'+k+'-0').textContent+' → '+$('cr-'+k+'-1').textContent);
+      result.push($('cr-source').textContent);
+      if(!$('cr-alert').hidden)result.push($('cr-alert').textContent);
+    }
     for(const k of [...groupKeys().dmg,...groupKeys().time]){
       const [a,b]=data.map(v=>v[k]);
       const unit=k==='rate'?'%':k==='base'?' 倍':k==='seconds'?' 秒':'';
@@ -438,6 +880,8 @@ dialog:not([open]){display:none}dialog[open]{overflow:auto;max-height:88vh;posit
       if(e.name!=='AbortError')$('fallback').hidden=false;
     }
   };
+  crInit();
+  $('clear-alt').onclick=clearCompare;
   load();
   root.hidden=false;
   $('offlineGuide').hidden=true;
