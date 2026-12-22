@@ -304,6 +304,61 @@ dialog .inside>label{margin-bottom:10px}
 #siteQR{margin-top:9px;text-align:center}
 #siteQR img{display:block;margin:8px auto;border-radius:6px;width:175px;max-width:100%}
 @media(max-width:540px){footer{gap:6px}footer button,#saveOffline{font-size:.83rem;padding:0 6px;flex:1}#storage{flex-basis:100%}}
+
+.scan-entry{margin:14px 0 10px}
+.scan-buttons,.scan-toggle,.scan-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.scan-buttons button,.scan-toggle button,.scan-actions button{min-width:0;min-height:44px;padding:0 5px;font-size:.9rem}
+.scan-buttons button:first-child{background:#332f2b;border-color:#756447;color:#f5d9aa}
+.scan-buttons button:last-child{background:#1d3047;border-color:#426182;color:#b8dcff}
+.scan-caption,#scanInfo,#scanCount,.scan-hint{font-size:.8rem;color:var(--muted);line-height:1.6}
+.scan-caption{text-align:center;margin-top:6px}
+#scanDuel+#intro{border-top:1px solid var(--line);padding-top:8px;margin-bottom:4px}
+#modal.scanning{max-height:94vh;max-height:94dvh;width:min(470px,calc(100% - 18px))}
+dialog.scanning .inside{padding:12px var(--pad) 0}
+dialog.scanning .bar{z-index:3}
+dialog.scanning .bar h2{color:var(--gold)}
+.scan-toggle{gap:3px;background:#0e1622;padding:3px;border-radius:10px}
+.scan-toggle button{min-height:39px;background:transparent;border:1px solid transparent;color:var(--muted);border-radius:8px}
+#scan-to-me[aria-pressed=true]{background:#3c3328;color:#ffdda4;border-color:#7d6946}
+#scan-to-foe[aria-pressed=true]{background:#1f3853;color:#b6dcff;border-color:#476c95}
+#scanCount{font-size:.85rem;color:#cee0ec}
+#scanCount b{font-size:1rem;color:var(--good);margin-right:4px}
+.scan-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#scanMore{padding:0 3px;flex-shrink:0}
+#scanInfo{margin:0 0 8px}
+.scan-row,.scan-labels{display:grid;align-items:center;grid-template-columns:minmax(82px,1fr) minmax(0,1.15fr) minmax(92px,1fr);gap:8px}
+.scan-labels{background:#101925;border-radius:6px;color:var(--muted);font-size:.76rem;line-height:30px;text-align:center}
+.scan-labels span:first-child{text-align:left;padding-left:5px}
+.scan-row{border-bottom:1px solid var(--line);padding:7px 0}
+.scan-row label{display:flex;align-items:center;min-height:44px;gap:7px;color:var(--ink);font-size:.92rem;cursor:pointer}
+.scan-row input[type=checkbox]{height:19px;width:19px;flex:none;margin:0;accent-color:var(--gold)}
+.scan-row .field input{font-weight:600}
+.scan-row[data-skip="1"] .field input{font-weight:400;color:var(--muted)}
+.scan-row .field.rate input{padding-right:21px}
+.scan-row .field span{right:7px}
+.scan-row input::placeholder{font-size:.82rem}
+.scan-thumb{text-align:center;font-size:.78rem;color:var(--muted);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.scan-thumb img{width:100%;max-height:43px;object-fit:contain;display:block;border-radius:4px}
+.scan-note{grid-column:1/-1;color:var(--muted);font-size:.78rem;line-height:1.6;margin-top:-4px}
+.scan-note b,#scanMsg{color:var(--gold)}
+.scan-note button{font-size:.79rem;padding:3px 8px;min-height:36px;margin:3px 5px 3px 0;white-space:normal}
+.scan-note button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.scan-hint{padding:8px 0}
+.scan-actions{position:sticky;bottom:0;z-index:2;background:#161f2d;padding:9px 0 calc(12px + env(safe-area-inset-bottom));grid-template-columns:.78fr 1.45fr;border-top:1px solid var(--line)}
+#scanMsg{font-size:.82rem;margin-bottom:6px;line-height:1.55}
+#scanProgress{padding:30px 4px 20px;line-height:1.9;text-align:center}
+#scanProgress progress{width:100%;accent-color:var(--gold)}
+@media(max-width:360px){
+ .scan-buttons button,.scan-actions button{font-size:.83rem;gap:4px}
+ dialog.scanning .inside{padding-inline:10px}
+ .scan-row,.scan-labels{gap:4px;grid-template-columns:minmax(69px,1fr) minmax(0,1.1fr) minmax(82px,1fr)}
+ .scan-row label{font-size:.84rem;gap:4px}
+ .scan-row input[type=checkbox]{height:17px;width:17px}
+ .scan-caption{font-size:.74rem}
+ .scan-row .field input{padding-left:2px}
+}
+@media(max-height:520px){.scan-actions,dialog.scanning .bar{position:static}}
+#scanDuel{display:flex;width:100%;margin:0 0 8px;color:var(--aqua);background:#193139;border-color:#365860;gap:6px}
 </style>
 </head>
 <body>
@@ -320,6 +375,7 @@ dialog .inside>label{margin-bottom:10px}
 <symbol id="i-helm" viewBox="0 0 24 24"><path d="M12 2c5 0 9 4 9 10l-2 9-5-3v-5l4-3-6 1-6-1 4 3v5l-5 3-2-9C3 6 7 2 12 2Zm0 0v5"/></symbol>
 <symbol id="i-crown" viewBox="0 0 24 24"><path d="m3 6 5 4 4-7 4 7 5-4-2 11H5ZM6 21h12M12 12v2"/></symbol>
 <symbol id="i-pierce" viewBox="0 0 24 24"><path d="M19 10v2c0 4-4 8-8 10-4-2-8-6-8-11V6l8-4 4 2M6 19 21 4M15 5l6-1-1 6"/></symbol>
+<symbol id="scan-icon" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/><rect x="6.5" y="7" width="11" height="10" rx="1.5"/><path d="m7 15 3-3 2 2 2-2 3 3M14 9.6h.1"/></symbol>
 <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.2"/><path d="M2 20v-2a7 5 0 0 1 14 0v2M16 4a3 3 0 0 1 0 6M17 13q5 1 5 6"/></symbol>
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6 4 4H2v15h3l7 2 7-2h3V4h-2L12 6v15M6 9l3 .8M15 10l3-.8M6 13l3 .8"/></symbol>
 <symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
@@ -381,6 +437,7 @@ dialog .inside>label{margin-bottom:10px}
   <details class="card" id="guide">
    <summary><svg><use href="#info"/></svg>使用与计算说明<svg><use href="#down"/></svg></summary>
    <article class="inside">
+    <p><strong>截图识别</strong>　在「双方属性」选择我的或对手的截图，使用营地深色「属性总览」原图，保留左侧名称和右侧数字。分屏可多选同一角色的图片，核对后再填入。图片不上传，也不会存入方案。识别不准时请手动修正。</p>
     <p><strong>第一次用</strong>　只想算换破甲，填我的破甲、暴击率和对手护甲，再填换装后的破甲。若战等也变了，请填写双方战等和调整后的战等。</p>
     <p><strong>属性对战</strong>　分别和双方战等相等、破甲与护甲相等、控强与控抗相等时比较，保留各自的暴击参数。只看属性作用，不预测胜负。</p>
     <p><strong>换装对比</strong>　保持对手不变。调整后的倍率除以当前倍率再减 1 得到变化率。绿色对你有利，红色表示损失。输出、承伤、施加和受控时长一起参与判断，有得有失时按实际玩法选择。</p>
@@ -403,6 +460,14 @@ dialog .inside>label{margin-bottom:10px}
   <div class="card">
    <div class="bar"><h2><svg><use href="#i-users"/></svg>双方属性</h2><button class="text" id="example">载入示例</button><button class="text subtle" id="clearAll">清空</button></div>
    <div class="inside">
+    <div class="scan-entry">
+      <div class="scan-buttons">
+       <button id="scanMe" aria-haspopup="dialog"><svg><use href="#scan-icon"/></svg>导入我的截图</button>
+       <button id="scanFoe" aria-haspopup="dialog"><svg><use href="#scan-icon"/></svg>导入对手截图</button>
+      </div>
+      <div class="scan-caption">选「属性总览」原图，可多选。仅在本机识别。</div>
+    </div>
+    <button id="scanDuel" type="button" hidden>查看双方属性对战 <svg class="right"><use href="#down"/></svg></button>
     <p id="intro" class="hint"></p>
     <table id="duelTable"><thead><tr><th>面板属性</th><th><span>我的</span><button id="swap" title="交换双方属性" aria-label="交换双方属性"><svg><use href="#i-swap"/></svg></button></th><th>对手</th></tr></thead><tbody id="duelFields"></tbody></table>
     <p class="warn" id="invalid" hidden></p>
@@ -492,6 +557,7 @@ dialog .inside>label{margin-bottom:10px}
  </details>
 </main>
 
+<input type="file" id="scanFiles" hidden multiple accept="image/*" aria-label="选择属性截图">
 <dialog id="modal" aria-labelledby="modalTitle"><div class="bar"><h2 id="modalTitle"></h2><button class="iconbtn" id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button></div><div id="dialogBody" class="inside"></div></dialog>
 <div id="toast" role="status" hidden></div>
 <script>(()=>{
@@ -1029,7 +1095,7 @@ function verdict(r){
   const pos=effects.includes(1),neg=effects.includes(-1),full=!effects.includes(null);
   const flags=effects.map((v,i)=>v?[['输出提高','输出降低'],['承伤减少','承伤增加'],['控制更久','控制变短'],['受控缩短','受控更久']][i][v<0?1:0]:null).filter(Boolean);
   const entirelyEmpty=keys.every(k=>!s.me[k]&&!s.foe[k]);
-  if(entirelyEmpty)return ['等待填写','输入双方属性，或点「载入示例」试算。','same'];
+  if(entirelyEmpty)return ['等待填写','从「双方属性」导入截图，也可手填或载入示例。','same'];
   if(r.reason==='超出校准范围')return ['超出范围','请补充对应战等差的实测数据。','same'];
   if(keys.some(k=>['me','foe'].some(side=>s[side][k]!==''&&ctx[side][k]==null)))return ['检查输入','请先修正双方属性中标红的数值。','same'];
   if(s.mode==='gear'&&keys.some(k=>s.edit[k]!==''&&ctx.next[k]==null))return ['检查调整值','请补齐当前属性，并检查调整后的数值。','same'];
@@ -1525,11 +1591,12 @@ function sync(){
   $('editHead').textContent=delta?'增减值':'调整后';$('readHead').textContent=delta?'调整后':'增减';
   $('howEdit').textContent=delta?'增加 300 填 300，减少 300 填 −300。点 ± 切换正负。':'只填换装后变动的项，留空沿用当前值。';
   $('intro').textContent={gear:'先填双方属性，再填换装变化。只算输出可先填我的破甲、暴击率和对手护甲。',duel:'对照双方角色面板填写，未知项可以留空。',up:'填写当前属性，再选择要提升的属性和点数。'}[s.mode];
-  if(isExample)$('intro').textContent='正在用示例试算。点「清空」后可填自己的数据。';
+  if(isExample)$('intro').textContent='当前含示例数据。导入前可核对将更新的项目。';
   renderList();
 }
 let extra=[];
 function draw(){
+  $('scanDuel').hidden=isExample||!keys.slice(0,5).some(k=>readStat(s.me[k],k)!=null&&readStat(s.foe[pair[k]],pair[k])!=null);
   ctx=compute(s);
   const errors=[],incomplete=[],bad=[];
   for(const k of keys){
@@ -1733,7 +1800,418 @@ function addShareLinks(copy){
   }
 }
 
-buildFields();restore();bind();sync();draw();bindRating();setupRelease();
+// Normalized ink density on a fixed grid. Binary sources share the same extractor.
+function shapeMap(mask,w,x0,y0,x1,y1){
+  let l=x1,t=y1,r=x0,b=y0;
+  for(let y=y0;y<y1;y++)for(let x=x0,i=y*w+x0;x<x1;x++,i++)if(mask[i]){
+    if(x<l)l=x;if(x>=r)r=x+1;if(y<t)t=y;if(y>=b)b=y+1;
+  }
+  if(r<=l||b<=t)return;
+  const cols=14,rows=18,grid=new Float32Array(cols*rows),ww=r-l,hh=b-t;
+  // Supersample cells independently from the source text size.
+  const xs=Array.from({length:cols*5},(_,i)=>l+Math.floor((i+.5)*ww/(cols*5)));
+  for(let i=0;i<rows*5;i++){
+    const off=(t+Math.floor((i+.5)*hh/(rows*5)))*w,dy=Math.floor(i/5)*cols;
+    for(let j=0;j<xs.length;j++)if(mask[off+xs[j]])grid[dy+Math.floor(j/5)]++;
+  }
+  for(let j=0;j<grid.length;j++)grid[j]=Math.round(grid[j]*.6);
+  return {grid,l,r,t,b,a:ww/hh};
+}
+// Local recognizer for paired, horizontal Chinese attribute rows. No account or network access.
+const statReader=(()=>{
+ const data={"0":[[0.675,"AAKK/pgQAABe////oQAF/9g0r/0gDf0wABj/oG/1AAABv/C/8wAAAI/2/6EAAAA/9v+QAAAAP/r/kAAAAD///5AAAAA///+QAAAAP/r/kAAAAD/2/+IAAACP9m/3AAAAn/Av/TAAGP+gB//lM7/9EABe////tAAABJ7/5wAA"],[0.667,"AAKd/9kgAAB+////5wAF7/2I3/5QD/+BABj/8F/9EAAB3/Vv+AAAAI/2//MAAAA/+//zAAAAP///8wAAAD////MAAAA////zAAAAP///8wAAAD/7b/gAAADP9m/9EAAB3/Uv/3AAB//wCP/sZs7+UAGv////5wAAAp3/2SAA"],[0.667,"AAW///tQAACv////+gAK/9ozr/8gXv5QAAfv0W/8AAAAz/a/9wAAAM/2//MAAACP9v/zAAAAP/r/8wAAAD////MAAAA//f/zAAAAP/b/8wAAAM/2b/wAAADP9m/8AAAC3+Qd/nAACP+gAv/8zM/9AACv////0gAAAW//hhAA"],[0.629,"AAFv//YQAACv////+gAF//////9Qb//+me//0q//8gB///b///AAD//6//+AAA//////YAAP/////2AAD/////9gAA//////YAAP/////4AAD//////wAA//+q//8gB///Zv//6Z7//SDP//////UACv////+gAAAW//9hAA"],[0.75,"AAS///tAAABO////5AAE//+I//9AC/+xABv/8A//UAAD//Zv+xAAAJ/2b/kAAACf/7/5AAAAP///+QAAAD////kAAAA//2/5AAAAP/9v+QAAAJ//b/0gAACf9g//cAAD//IK//gALf+gAP//////IAAt////0gAAAFj/hQAA"],[0.686,"AASv//ogAABP////9AAD//////8wDP/4AI//wF7/oQAa/+Vv/1AAAv/2r/8AAAD//f//AAAA/////wAAAP////8AAAD/////AAAA//+v/wAAAP/6b/9QAAX/9l7/0gAa/+UM//gAj//AA///////MABP////9AAABG3/+iAA"],[0.703,"AABZ/9kgAABK////+gAAz/////9gC//6Io7/8R//0gAI//Zv/4AABv/2j/9gAAb/+///YAAG/////2AAAd////9gAAXv////YAAG//+P/2AABv/4b/+AAAb/9k//wAAL//EL/+gijv+wBO/////+QABO////5AAAApn/lQAA"],[0.588,"AARq/6YgAACP/////AAq//////6hb//oM4//89//UAAF//3//zAAA/////8wAAP/////MAAD/////zAAA/////8wAAP/////MAAD/////zAAA/////8wAAP//9//MAAD//9v/7IALf/1Xv/9md//4gT//////UAAFt///WEA"],[0.7,"AAff//tRAAB/////+AAH//Uzf/9QDv9QAAf/0F//AAAAv/Sf9gAAAJ/2n/YAAACf9p/2AAAAn/2/9gAAAJ//v/YAAACf/5/2AAAAn/qf9gAAAJ/2n/oAAACf9k//AAAA//IO/1AAB//QB//8M8//UAB/////9QAABZ//+UAA"],[0.917,"AAX///9QAACe/Wbf5AAK//IAL/2gHf5QAAb/0W/8AAAC3/bf/AAAAM/9//MAAADP///zAAAAf///8wAAAD////MAAABf///zAAAAz///8wAAAM//3/wAAADP9m/+QAAE79Id/2AABv/AAN/zMz/9AAAt////ggAAAj//UxAA"],[0.649,"AAX///9AAABf////+QAD//hmj/+ADP9wAAT/0U7/AAAA//Zv/QAAAL/2b/YAAACf+2/2AAAAn//f9gAAAJ//3/YAAACf/2/2AAAAn/9v9gAAAJ/4b/0AAAC/9k7/AAAA//YM/6EAB//RA//9Zt//MABf////9QAABZ7/6UAA"],[0.703,"AAKv//ogAABO////5AAE7/oAr/5AC/+AAAj/sB/9IAAC3/Fv/AAAAM/2b/oAAACv9t/zAAAAP/b/8wAAAD/9//MAAAA//d/zAAAAX/Zv+gAAAM/2b/wAAADP9h/9IAAF7/EL/4AACP+wBO/6Zq/8AABO////5AAAAq//2SAA"],[0.629,"AAFv//YQAAAt////0gAA//////8ADP/3AH//wF7/gAAI/+Vv/kAABO/23/wAAADP/f/8AAAAz////AAAAM////wAAADP///8AAAAz/+v/AAAAM/9b/5AAATv9i3/gAAI/9IM//cAf//AAP/////6AAAt////0gAAAEa7ZAAA"],[0.706,"AASv//ogAABP+pmv+xAC73EAF/9wCv8AAADvwB34AAAAn+Vv9gAAAH/2b/YAAAAP+2/yAAAAD///8AAAAA////AAAAAP/2/yAAAAD/tv9gAAAA/2b/YAAAB/9l74AAAAn9EM/yAAAO+gBu+hABf+IABP+pmv9AAABG3/1gAA"]],"1":[[0.368,"AAAAAAn//wAAM5n///8zmf///////////G/////8zDAP//8zMAAAD///AAAAAA///wAAAAAP//8AAAAAD///AAAAAA///wAAAAAP//8AAAAAD///AAAAAA///wAAAAAP//8AAAAAD///AAAAAA///wAAAAAP//8AAAAAD///"],[0.395,"AAAAAAn/+QAAAAKv//8AABNd////mZm///////////////+ZmZmZ3///AAAAAJ///wAAAACf//8AAAAAn///AAAAAJ///wAAAACf//8AAAAAn///AAAAAJ///wAAAACf//8AAAAAn///AAAAAJ///wAAAACf//8AAAAAn///"],[0.406,"AAAAACr//wAAAEjf//8AACjv////AHnf//////////uv/////7lAb///zFMQAG///wAAAABv//8AAAAAb///AAAAAG///wAAAABv//8AAAAAb///AAAAAG///wAAAABv//8AAAAAb///AAAAAG///wAAAABv//8AAAAAb///"],[0.471,"AAAAAY///wAAAAj///8AAAW/////ABjO/////1zf///////////9///////cc/////+2IAP///8AAAAD////AAAAA////wAAAAP///8AAAAD////AAAAA////wAAAAP///8AAAAD////AAAAA////wAAAAP///8AAAAD////"],[0.429,"AAAAJr//9gAAKv////8Bj///////////+9//////2XGf///+mCAAn///kgAAAJ///wAAAACf//8AAAAAn///AAAAAJ///wAAAACf//8AAAAAn///AAAAAJ///wAAAACf//8AAAAAn///AAAAAJ///wAAAACf//8AAAAAn///"],[0.485,"AAAACP///wAARt////8AGO//////Nd////////////////+P//hj////ArtAA////wAAAAP///8AAAAD////AAAAA////wAAAAP///8AAAAD////AAAAA////wAAAAP///8AAAAD////AAAAA////wAAAAP///8AAAAD////"],[0.4,"AAAAAAb//wAAAAb///8AAGb/////Bv///////8////////////+f//////kzD////8MwAA////8AAAAP////AAAAD////wAAAA////8AAAAP////AAAAD////wAAAA////8AAAAP////AAAAD////wAAAA////8AAAAP////"],[0.303,"ABbf/////2v//////////////////+zN//////pQBv////8AAAb/////AAAG/////wAABv////8AAAb/////AAAG/////wAABv////8AAAb/////AAAG/////wAABv////8AAAb/////AAAG/////wAABv////8AAAb/////"],[0.564,"AAAD/6AAAAABP//wAABZmv//8AAA//////AAAJmZn//wAAAAAA//8AAAAAAP//AAAAAAD//wAAAAAA//8AAAAAAP//AAAAAAD//wAAAAAA//8AAAAAAP//AAAAAAD//wAAAAAA//8AAAZmZv//ZmYv////////3////////7"],[0.652,"AAATj/YAAAZmr//2AACf////9gAA//////YAAAAAb//2AAAAAG//9gAAAABv//YAAAAAb//2AAAAAG//9gAAAABv//YAAAAAb//2AAAAAG//9gAAAABv//YAAAAAb//2AAAAAG//+BAAAAGv//+BAJma////+pn/////////"],[0.5,"AAAJ/9QAAAAAb//2AACZnv//9gAA//////YAAGZmr//2AAAAAG//9gAAAABv//YAAAAAb//2AAAAAG//9gAAAABv//YAAAAAb//2AAAAAG//9gAAAABv//YAAAAAb//2AAAAAG//9gAAAABv//YAAP//////////////////"],[0.556,"AAWZ7/AAAL/////wAAD/////8AAAJlA///AAAAAAP//wAAAAAD//8AAAAAA///AAAAAAP//wAAAAAD//8AAAAAA///AAAAAAP//wAAAAAD//8AAAAAA///AAAAAAP//wAAAAAD//8AAAAAA///AAAL////////+v////////"],[0.176,"Zr/////7Zv//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////"],[0.353,"AAAAAABGjwAAJm////9mrN//////zv3KM9///wIxAADP//8AAAAAz///AAAAAM///wAAAADP//8AAAAAz///AAAAAM///wAAAADP//8AAAAAz///AAAAAM///wAAAADP//8AAAAAz///AAAAAM///wAAAADP//8AAAAAz///"]],"2":[[0.667,"AABZ/5kgAABe////+1AF7+xmjf/xL/9wAAGf+m/5EAAAP/9v8wAAABv/b/MAAAA//wAAAAAB3/YAAAAAGv/SAAAABt/6EAAAAK//kQAAAF//1QAAAAj/+wAAAAGv/SAAAAAL/8IAAAAAX/52ZmZmYq////////3/////////"],[0.684,"AABZ/5kgAABe////+hAE7/2Gzv+xC//CAAfv9h/+UAAAX/1v/AAAAD//SZcAAAB/+AAAAAAC3/YAAAAALf+wAAAACf/9IAAAF9/+sgAABK//xQAAAF7/1gAAAAXv5xAAAAAN/3AAAAAAX/52ZmZmYm////////b////////2"],[0.656,"ACb///+yAATf/////XAa/+czOP/nb/9AAACv/7/6AAAAb/9JlAAAAG//AAAAAACP/wAAAAAX//oAAAAAb/+yAAAAK//7AAAABN//cQAAAH7/5wAAAAX//0AAAAC//2IAAAAr/9QAAAAAj/+jMzMzM///////////////////"],[0.676,"AAJm/7ZgAACf////+1AG7//////SHf/9zM7/+G//5QAK//9czKAABf//AAAAAAz//QAAAABO//YAAAAF///SAAAAr///MAAAG///9QAAAr///lAAAC3//+QAAALv//0gAAAb///9zMzHb////////7//////////////////"],[0.686,"AAav//pgAAG/////+xAt//6Z7//Sr/9QAAX/9v/4AAAA//qZlAAAAP/7AAAAAAT/9gAAAAAa/+UAAAABv/9QAAAALf/4EAAABO//cAAAAF7/6AAAAAf//mAAAAF//9QAAAAI//0gAAAAb//6mZmZmf//////////////////"],[0.647,"AAW///tQAAX//////1At///////l3//TMz3//f/9EAAG//86ygAABv//AAAAAAj//wAAAAAP//oAAAAE7//SAAAAT//7AAAACP//5AAAAa//9yAAABv//lAAAALf/9IAAAB+//1DMzMz////////////////////////////"],[0.667,"AAm/+ZQAAAj/////sAC///////0gr/9mav//MAfyAADP/4AAAAAAz/9wAAAABO//MAAAAAv/+xAAAABf//QAAAAD//+gAAAATv//AAAAAL//0gAAAAn//3AAAABf//kAAAAC3/+gAAAADP///////7//////////////////"],[0.588,"AARq+2YgAASP////9wAr//////6hj//oM4//8///UAAF//V8xxAAA//9AAAAACr/8wAAAACf//MAAAAL//1AAAAC3//4AAAAGv/+QAAABL//8gAAAC7//nAAAALf/9IAAAB+//4gAAAA///9mZmZmf//////////////////"],[0.692,"Cb////tAAG//////+wBv/aZn3/9ASTEAABr/0AAAAAAE//AAAAAAA//wAAAAAAn/8AAAAABN/1AAAAAC7/0AAAAAG//RAAAAAb/+UAAAAC3/5AAAAATv/RAAAAG//mAAAAAb/+YAAAAA3/+WZmZmZv//////////////////"],[0.87,"ADr///0xAAT//Zv/9wBN/4QCv/5Qb/8wAC//4v//MAAK//Ov/zAAA//zb/gQAA3/8wAAAAAP/+IAAAAAT/+QAAAABN/9QAAAAK3/ggAAAF//2gAAABbfqUAAAACv1hAAAACP/1MzMzMz////////////////////////////"],[0.639,"B9////pAAG//////9QBv+2Zm//8waCAAAC3/wAAAAAAM/8AAAAAADP/AAAAAAAz/wAAAAABv/zAAAAAF//sQAAAATf/wAAAABf/9IAAAAI//sQAAAAv/+gAAAALf/0AAAABO/9IAAAAA//+pmZmZlP//////////////////"],[0.611,"B57///+AAG///////3Bv+GACb//2JgAAAALf+wAAAAAAz/8AAAAAAM//AAAAAATv+gAAAAAL//YAAAAE7/9QAAAAX//SAAAACv/7EAAAAt//gAAAAE7/9AAAAAD//SAAAABO//AAAAAAv/+5mZmZmf//////////////////"],[0.647,"ACa/+2AAAC3/////cABv/////+UAb+ozPf/9AG0gAAGv/wARAAAAD/8AAAAAAA//AAAAAAB//wAAAAAE7/oAAAAACv/kAAAAAJ//gAAAAAfv/SAAAAAv/9IAAAAE7/4gAAAAHf/SAAAAAr//uZmZmQz///////+/////////"],[0.667,"AAFv//tQAACv+Znv/1AC/nAALf/RAtoAAAXv9gAhAAAAz/YAAAAAAM/2AAAAAALf9gAAAAAG/8AAAAAADf8gAAAAAK/nAAAAAATvcAAAAABf9AAAAAAI/SAAAAAAT7AAAAAABO0QAAAAAH71MzMzMwf///////+/////////"]],"3":[[0.675,"AAKJ7plQAACe////6RAI/9gzjf+gL/0wAAPf8m/zAAAAn/ZcwgAAAJ/1AAAAAALv8AAABWZ9/1AAAAz//+QAAAAGzM7/UAAAAAAF7/QAAAAAAE/2zHAAAAA//f/zAAAAP/av+BAAAq/1Hf/VM17/0AG/////+xAABJ7/6UAA"],[0.667,"AAKd/ZUAAAGv////5QAL/+xo3/5AX/0gABr/0G/1AAAG//D/8wAABv/wAAAAAE7/oAAAF5n/6gAAAD///+UAAAAXmb/+gAAAAAAY//UAAAAAAM/2/5AAAAA/+//SAAAAj/bf+RAABe/1H//YZs7/sAXv////+hAAB53/mSAA"],[0.667,"ACj///tQAAD/////+gAa/9Mzr/8gb/0QAAj/wG/8AAAG/8AAAAAABv/AAAAAAm//AAAAD///5AAAAA///+cgAAADM63/0QAAAAAC3/YAAAAAAM/7ZmEAAAB//7/8AAAAz/Zv/lAAB+/lGv/cfM//oACv////+gAABWj7ZhAA"],[0.629,"AAVv/4YQAAX/////1gAt//////9Qr//5Se//0v//gADP//YzOEAAz//kAAABaO//cAAADf//7AAAAA///+cgAAAMzO//5QAAAAAv//0AAAAACv//mZlAAAb/////gAAr//////mZ7//6Lf//////0gCv////+gAABWj/hhAA"],[0.694,"AAXf//2SAATv/////kAM//+Gv//Ab/8gAAL/9m//AAAA//YAAAAAAP/2AAAAAAv/0gAAWZ7//SAAAJ///9IAAACf////oAAAAAAK//sAAAAAAK//mZQAAABv///7AAAAv/+v/5AACf/6Lf//////0gLf/////SAABG//9kAA"],[0.686,"AASv//9gAABP////+xAH///////SLf/SAC3/9hidUAAF//YAAgAAB//2AAAAAn7/5AAAXM3//kAAAG////QAAABd///+QAAAATNe/+cAAAAABP//ATEAAAD//5r7IAAC//+v/9IALf/6Lf//////0gG/////+xAABq//+iAA"],[0.595,"AEnf+ZUAAE7/////5AAt//////9wBdtmaO//0QAhAADP//YAAAAAz//lAAADNe//wAAAf////SAAAJ///9QAAAB9////oQAAATfv//YAAAAAL//9AAAAAAv//wVhAAAP//8t+2Zmv//4r///////5J7/////6QAAmd/5mSAA"],[0.588,"AARq+2YgAACP////9wAq//////6hb//oM4//87//UAAF//0TMxAAA///AAAAACr//QAABJnf//MAAAb///1AAAAG////sQAAAAmf//gAAAAABf//AAAAAAGv/8zMQAAC7/+P/9MQLf/9Xv//qd//4gT//////UAAFt///6EA"],[0.65,"FZ7///+lAG///////lBv+oMznv/1SUEAAAXv9gAAAAAAz/YAAAAABe/1AAAAI37/gAAALO//5RAAAD////gAAAAWZo3/8QAAAAAC3/sAAAAAAF//AAAAAAA//wAAAAAAj/+5QQAAGP/6//3MjN//0b//////+hAEmd//2SAA"],[0.677,"AAT///9iAALO7DPf/SAJ/5AAK/+QTf+QAAn/9gn/UAAJ//YCMwAACf+hAAAAAE3/QAAAJmv/lAAAAG///4MAAAATM37/gQAAAAAE//YAAAAAAP//GIEAAAD//2/7AAAA//+//wAABP/2Tf9AAGv/UALf7Mz/xwAAJmv6ZgAA"],[0.595,"B7////+kAG///////3Bv/WZm3//kV0AAAAb/9gAAAAAG//YAAAAACP/lAAAjM4//oAAAn///1wAAAJ///9cAAAAjN8//oQAAAAAH7/gAAAAAAM//AAAAAADP/wAAAAAC3//HQAAACv/4//+mav//wP//////6QAHmv//+SAA"],[0.568,"Sf////+UAG///////1BvZgAEr//UAAAAAAn/9gAAAAAJ//YAAAAAGv/lAAAAE7//QAB8zN//gwAA/////4EAADN8zv/9gQAAAAJ+//gAAAAAAv//AAAAAAD//wAAAAAA//8AAAAAB////2ZiZv//9v///////1CZ////2VAA"],[0.514,"Fr///7YQAP//////+QD//9nv//+hJQAAAr//8wAAAABN//MAAAAAK//zAAAABq//sgACzM///lAAA////9QAAALf///+cQAAEzXf//MAAAAAK//6AAAAAAn//zIAAABN//j9kgAJv//z////////YP//////1AACZq+GYgAA"],[0.618,"ACb///pAAAT/2Zn/+gAF+CAAj/9wADEAABr/kAAAAAAJ/5AAAAAAGv9wAAAAAI/9AAAAAEn/sgAAAL//+5QAAAAASb//QAAAAAAF//YAAAAAAP/6AAAAAAD//wAAAAAA//0RAAAAB//lazEAAF3/QL/7mZn/tgAmr//6YgAA"]],"4":[[0.789,"AAAAAH/zAAAAAAX/8wAAAAAd//MAAAAAv+/zAAAABv9P8wAAAF71P/MAAAHPoD/zAAAK/SA/8wAAX/MAP/MAA/9QAD/zAC36AAA/8wCv5DMzX/Uz/////////+////////8jMzMzX/UzAAAAAD/zAAAAAAA/8wAAAAAAP/MA"],[0.711,"AAAAAD/kAAAAAATv9gAAAAAd//YAAAAAj//2AAAABO5/9gAAAC34P/YAAALP0T/2AAAI/kA/9gAAb/gAP/YABP+QAD/2ABv7EAA/9gCP+DMzn/gz/////////9////////0TMzMzX/gxAAAAAD/2AAAAAAA/9gAAAAAAP/YA"],[0.719,"AAAAAK/wAAAAAAf/8AAAAAB+//AAAAAA///wAAAALf//8AAAAH/7b/AAAAfvgW/wAAAv/QBv8AAC39IAb/AAB/+AAG/wAI76EABv8AD//szM3/zH//////////////////oAAAAAb/AAAAAAAG/wAAAAAABv8AAAAAAAb/AA"],[0.706,"AAAAAt/5AAAAAA//+QAAAAGv//kAAAAF///5AAAAXv//+QAAAt////kAAAr//f/5AABf/6b/+QAC3/0m//kADP/zBv/5AK//UAb/+QD//8zN//7M///////////////////MzMzN//7MAAAABv/5AAAAAAb/+QAAAAAG//kA"],[0.8,"AAAAC//2AAAAAE//9gAAAAD///YAAAAL///2AAAAT/uv9gAAAO/0n/YAAAr/gJ/2AAAv/RCf9gAAr/UAn/YAB//QAJ/2AC7/EACf9gCv+zMzr/gz//////////////////9mZmZmv/pmAAAAAJ/2AAAAAACf9gAAAAAAn/YA"],[0.788,"AAAACv/8AAAAAE///AAAAADv//wAAAAY///8AAAAP////AAAAt/7b/wAAAf/8G/8AABv/2Bv/AABv/0Qb/wACP/lAG/8AE//gABv/AC//7mZ//6Z//////////////////8zMzMz3/0zAAAAAG/8AAAAAABv/AAAAAAAb/wA"],[0.743,"AAAAAAb/YAAAAAAt/2AAAAAC//9gAAAAT///YAAAAL///2AAABr///9gAAGv/Y//YAAK//dv/2AAbv9wb/9gB+/nAG//YH//7Mzf/9f//////////////////2ZmZmav/6YAAAAAb/9gAAAAAG//YAAAAABv/2AAAAAAb/9g"],[0.667,"AAAAT//AAAAAAb//MAAAAAX/+hAAAAAv//IAAAAAn/+AAAAAA//7EAAAAAf/9QAAAAAt/7AGZgAAj/9gD/8AAv/9EA//AAz/9QAP/wBv/6AAD/8A//+mZm//Zv//////////////////MzMzMz//owAAAAAP/wAAAAAAD/8A"],[0.769,"AAAAAN/iAAAAAAf/8wAAAABf//MAAAAH///zAAAALfuv8wAAAd/wn/MAAC7/QJ/zAAGv5QCf8wAI/1AAn/MAr/kQAJ/zAP/nZma/+GT//////////////////0ZmZma/+GQAAAAAn/MAAAAAAJ/zAAAAAACf8wAAAAAAn/MA"],[0.71,"AAAAAF/2AAAAAAfv9gAAAABf//YAAAAC3//2AAAAT/XP9gAAAu5wz/YAAAj8AM/2AACvsADP9gAa+xAAz/YAj6EAAM/2AP/ZmZnv+5n/////////MzMzM9/4MwAAAADP9gAAAAAAz/YAAAAAAM/2AAAAAADP9gAAAAAAz9IA"],[0.694,"AAAAAF/8AAAAAAj//AAAAAAu//wAAAAE7//8AAAAX/0v/AAAAP/3D/wAAC3/cA/8AATv9AAP/ABO/yAAD/wAv/+ZmZ/+mf//////////////////AAAAAA/8AAAAAAAP/AAAAAAAD/wAAAAAAA/8AAAAAAAP/AAAAAAAD/wA"],[0.714,"AAAAAb/8AAAAAAz//AAAAAB///wAAAAG///8AAAATf5f/AAAAO/1D/wAABr/kQ/8AABf+hAP/AAG79IAD/wAHf8QAA/8AN/6MzOP/TP/////////zMzMzO/+zAAAAACf/AAAAAAAn/wAAAAAAJ/8AAAAAACf/AAAAAAAn/wA"],[0.676,"AAAAAAP5AAAAAAAt+QAAAAAE3/kAAAAAXv/5AAAAAt//+QAAAE7/3/kAAAHf/W/5AAAL/7Jv+QAC3/oAb/kAB//6Zq/7Yq//////////////////MzMzM4/+UwAAAABv+QAAAAAAb/kAAAAAAG/5AAAAAABv+QAAAAAAb/kA"],[0.727,"AAAAABv5AAAAAAB/+QAAAAAF7/kAAAAALf/5AAAAAJ+v+QAAAAj5P/kAAABvsD/5AAAE/AA/+QAACuQAP/kAAY9wAD/5AAP6AAA/+QBO+5mZr/2dr////////0lAAAA/+QUAAAAAP/kAAAAAAD/5AAAAAAA/+QAAAAAAP/kA"]],"5":[[0.692,"C///////8A////////AP+2ZmZmZgD/kAAAAAAC/0AAAAAABv8wAAAAAAb/e///5wAG///s3//0Bv/nUBav+wb9MAAAGv9RMgAAAAT/YAAAAAAD/6mVAAAAA/+v+hAAAAf/bf9wAAA9/yH/6mZr7/UAW/////5QAAB7//5wAA"],[0.658,"AM//////wAHf/////8AG/6ZmZmZQBv9gAAAAAAf/UAAAAAAM/wZmZAAADP/P//7GAF7//////nBv/7AAW//SJmIAAAD//wAAAAAAXv8AAAAAAAz/mYEAAABO///2AAAAj/+//SAABv/4Hf/aZ8//0QXv////+lAABZv/uVAA"],[0.667,"AG//////wAD//////8AA//zMzMygAP+AAAAAAAf/YAAAAAAM/2AFAAAADP////+CAG///////1Bv/9MzPf/RGsUQAAHf+AAAAAAAf/8AAAAAAD//ZmEAAAA//7/8AAAAz/Zv/nAAB+/lGv/8fM//oACv////+gAABWj/hhAA"],[0.676,"AJ//////wAP//////8AD///////ABf/9zMzMoAz/9gAAAAAM//jMgxAATv////+3EG///////4Bv//9r///kSZ1wAE7/9gAAAAAM//8AAAAADP//NcwgAAz/////sQAd//iP//043//RK//////+YAG/////9AAAAmv/tiAA"],[0.694,"Cv//////wAz//////8AM///////ATv8AAAAAAG//AAAAAABv/wAAAAAAb/pb//2SAG///////kBv//to///kv/8gAAr/9iZiAAAAr/8AAAAAAG//mZQAAABv///7AAAA//+v/7AAC//2Lf//////gALf////9wAABG//pgAA"],[0.706,"A///////9gP///////YD///////kA//1MzMzIAP/8wAAAAAD//UzEAAAA////6lSAAP//////SAD///////kApQAAH3/+gAAAAAA//8AAAAAAP//ACEAAAD//zrtIAAC//2P/+UzXv/lK///////oAG/////+xAABq//1iAA"],[0.583,"////////9v////////b////////2//+QAAAAAP//kAAAAAD//9n7mVAA///////7UP///////9T//2Zm///7BGIAACv//wAAAAAJ//8AAAAACf//AAAAAAn//0lQAABv//9v/5mZ///2////////sq//////+gAAZq/6ZgAA"],[0.606,"b///////82////////Nv/9zMzMzCb/8wAAAAAG//MAAAAABv/1mZmUAAb//////3AG///////7Fv/+zMz//zXMygAA3//QAAAAAD//8AAAAAA///AAAAAAP/////MAAD//+P/7MRPf/1Xv//3f//4gT//////UAAFt///WEA"],[0.625,"Tv///////2////////9v/5mZmZmZb/8AAAAAAG//AAAAAABv/wAAAAAAb/8zMzIAAG/////+xgBv///////ABRAAAWz/+AAAAAAA3/8AAAAAAG//AAAAAABv/wAAAAAAv//XIAAAJf/o/+zIrO//sP//////+RAHnf//uQAA"],[0.645,"AI//////8wD///////MA///////zAP8wAAAAAAT/MAAAAAAJ+BAAAAAACfZ5mZcAAAn/////9wAJ/VM3z/6BAqEAAA3/9QAAAAAD//8AAAAAA///MzEAAAP//f/2AAAD//P/9gAACP/Sv/oQAr/+UBjf3M3+xAAAFo/2ZQAA"],[0.595,"DP///////wz///////8M//ZmZmZmDP9gAAAAAAz/YAAAAAAM/2AAAAAADP+DMzMQAAz/////1wAM//////+hAjMzMz3/+AAAAAAB3/8AAAAAAM//AAAAAADP/wAAAAAC3/+HQAAACv/4//+mav//wP//////6QAHmv//+SAA"],[0.556,"b///////82////////Nv/4ZmZmZhb/8wAAAAAG//MAAAAABv/zAAAAAAb/+plQAAAG/////5QAAmZt////5QAAAABr//0gAAAAAP//oAAAAAA///AAAAAAP//wAAAAAK//8AAAAAX//z+5kkm///sf//////9wBr///7ZQAA"],[0.571,"BP/////9QAn//////5AJ//////5QCf/5AAAAAAn/+QAAAAAJ//kAAAAACf/7ZiAAAAn////aMQAJ//////oAAjMzrf/+gQAAAAGP//MAAAAADf/1AAAAAAX/+DEAAAAv//P7cAAJ3/+x///////9QP//////oQAEZmqGYAAA"],[0.588,"AP//////+AD///////8A/5MzOZmUAP8wAAAAAAD/MAAAAAAA/zAAAAAAAP9DMzAAAAD/v//5kgAA/9Zq//5QAHAAAAr/+AAAAAAC3/8AAAAAAJ//AAAAAACf/wAAAAABr/8xAAAABf/1+yAAAT/+of/pmZv/9wAmj//7ZQAA"]],"6":[[0.675,"AAGJ7plQAABL////6QAC39gzjf+ACv9AAAPf8E/5AAAAX/aP4gAAAAAA/5AqzMcgAP+X7///6AD///qZr/+g//sQAAG/9P/1AAAAX/b/8wAAAD/9//MAAAA/+2/zAAAAP/Yv/TAAA9/yB//lM17/gACe////6RAABJ7/6UAA"],[0.667,"AABZ39kgAABa////+hAB3/2Gzv+wDf+hAAXv8i/9EAAAj/Zv+AAAAAAAv/Mpm5kgAP/7////+hD///3Mzv+w//+BAAXv9f/9EAAAj/r/+AAAAD//r/MAAAA//2/9EAAAX/0v/3AABe/2CP/shs7/sQGO////+hAAAp3/2SAA"],[0.667,"AAW///+CAACv/////wAC//ozPf+gHf5wAAHf5W/8AAAAf9K/9wAAAAAA//NP//tQAP//////+gD///x3z/+h//5wAAfv9v/8AAAAz/b/9wAAAD//v/cAAAB/+2/8AAAAz/Yd/nAAB+/lAv/8x8//oABt////+gAAAWj/9hAA"],[0.657,"AABb//ggAABP////+xAH//////9wLf/7lL//0m//5AAd/6Tf/8AAAjMQ//+qzMtgAP//3///+BD///////+g///4M37/5f//0QAM//b//8AADP/73//AAAz/+m//5QAd//Yt//+Zv//2B///////cABP////9hAAAmv/ZiAA"],[0.75,"AAB+//5wAABO/////0AE///W3/+wC/+xAAX/9g//UAAAX/Zv+xAAAAAAb/kH7/5wAG/97////0D///+G3//w//+xAAX/9q//MAAAn/9v+QAAAD//b/0gAAB//y//cAAC3/oK//gALf/yAP//////oAAt////+gAAAFj/1iAA"],[0.706,"AAABv/+wAAAADP//AAAAAI7/5QAAAAL//6AAAAAK//oQAAAAf//1MQAABN////tSAAz//////SBv///////k///SAC3/+v//AAAA////+AAAAK////gAAADv////IAAC//9+/+UzXv/nCv//////oAG/////+xAABK//+iAA"],[0.622,"AAAASbgAAAAABf//sAAABO///6AAACv//6EAAALf/+gAAAAI//9AAAAATv/7mXMQAI//////2BD///////+x///9iN//+P//sQAb/////zAAA/////8wAAP//7//cAAH//9v/+hmjv/4DP//////wALf/////SAABJn/mUAA"],[0.588,"AAAAD//zAAAAAM//sgAAAAXv/kAAAAAt//oAAAAAr//QAAAAB+/+UAAAAC3/9wAAAACv//mZQAAF//////5QCf//////82//5QAK//+v/1AAA/////8wAAGv////UAAC7/+P/9MRPf/9Xv//q///4gT//////UAAG////6EA"],[0.7,"AAAn3///QAAH3////2AAf/+5MzkQBO/1EAAAAA3/oAAAAAAv/wAAAAAAn/gzzMwwAJ/9/////CCf//+Z3//y3/oAAATv+L/2AAAAT/+f9gAAAA//n/YAAAAP/0//AAAAX/8O/4EAAt/1Av/9c87/0AB/////+xAAAJ3/+0AA"],[0.645,"AAAAVr/8AAAAJ+/8cgAABe/7YAAAAK//gAAAAAT/5QAAAAAa/6AAAAAAb/80mZlAAP///////UD//9gzj//i//gQAAX//f/2AAABv///9gAAAJ////YAAACf///7IAAAn/9v/zAAAb/6Bf/UAEj/kABe/szv2iAABI//piAA"],[0.622,"AAAp////MAAL/////zAC3/+2ZmowCP/WAAAAAE7/cAAAAACP+xAAAAAA//pJmZgwAP///////ED//+zM3//R//ggABX/+P/wAAABr///8AAAAJ////cAAACf/7/7EAAAn/9v/3AABu/4CP/6Zq//gAKf////+SAABJ3/+kAA"],[0.676,"AABb///+cAAt/////8AAj/+BAGjAB//QAAAAAAz/UAAAAABO/wAAAAAAb/8DiZkxAG//z///+xCP//6lzf+x3/+CAAH/+G//EAAAj/9v/wAAAG//b/8AAABv/x3/IAAAb/8K/6AAAN/4BO/7Ymr/wAAt/////kAAAJ///VAA"],[0.6,"AAAABPoAAAAAAK//QAAAACv//1AAAAT//9QAAABe//sgAAAE3/9xAAAAK//4AAAAAG//tHwzIADf/////+cA////////gf//gzN+//b/+gAABP/7//sAAAD/////IAAC//qv/9QATf/2Cf//////kACv////+gAAAGb6ZgAA"],[0.647,"AAABb//2AAABv/2ZlAAAK/5SAAAAAI/6AAAAAAr/gAAAAAAd/lAAAAAAb/wAIzIAAG/8Cd/9lAC/+/1mb/9w//+wAATv+v/+QAAAj////AAAAD//j/wAAAA//2/8AAAAP/8d/RAAAK/9Bf+yAAXv0gCv/pmf/1AAAWj/9lAA"]],"7":[[0.658,"//////////////////9mZmZmZq//AAAAAACP+gAAAAAB/9EAAAAABv+gAAAAAA3+QAAAAAB/+AAAAAAD//MAAAAACP+QAAAAAC7/AAAAAABf+wAAAAAB3/QAAAAACP/QAAAAAA/+QAAAAAB//AAAAAAA7/UAAAAABP/AAAAA"],[0.649,"//////////////////9mZmZmZr//AAAAAAX/sgAAAABN+xAAAAAE79QAAAAAK/9QAAAAAa/9AAAAAAX/5QAAAAAd/6AAAAAAb/8wAAAAAN/6EAAAAAT/9QAAAAAJ//AAAAAADv+AAAAAAA//YAAAAAAP/2AAAAAAn/5AAAAA"],[0.688,"r///////+v////////98zMzMzf/nAAAAAAv/wAAAAADP+gAAAAAK/+QAAAAAL/9QAAAAAa/7EAAAAAP/9AAAAAAP/6AAAAAAT/8wAAAAAJ/6EAAAAALf9AAAAAAD//AAAAAAB/+wAAAAAAz/YAAAAAAM/2AAAAAADP9gAAAA"],[0.667,"////////////////////////////zMzMzO//5wAAAATv/1AAAAAL//oAAAAAn//kAAAAA///MAAAAA3/+hAAAAB///cAAAAAn//wAAAAA///MAAAAAP//zAAAAAM//kAAAAADP/5AAAAAB3/9wAAAABv//AAAAAAb//wAAAA"],[0.686,"////////+v//////////////////AAAAAAT/9gAAAAAb/9EAAAAAf/9QAAAAAt/6EAAAAAj/8gAAAAAv/4AAAAABr/8QAAAABf/4AAAAAB3/0gAAAACP/3AAAAAC//sQAAAACf/0AAAAAA//oAAAAACf/SAAAAAD//cAAAAA"],[0.697,"////////////////////////////MzMzMz3/+AAAAABO//YAAAAAv//AAAAABP//MAAAACv/+QAAAACP//IAAAAC//+AAAAACf/9IAAAAD//9wAAAADP/9IAAAAG//9QAAAADf//AAAAAH//+AAAAALf/7IAAAAD//9AAAAA"],[0.686,"///////////////////////////7AAAAAD//5AAAAAK//4AAAAAK//0gAAAAT//1AAAAAa//0AAAAAX//1AAAAAd//0AAAAAb//lAAAAAL//oAAAAAX//zAAAAAN//sQAAAAD//0AAAAAJ//8AAAAAP//2AAAAAD//0gAAAA"],[0.576,"/////////////////////9zMzf////9gAC3//f//YAA///NmZAAAz/+xAAAACf/+UAAAACv//AAAAAGP//IAAAAD//+AAAAACP//YAAAAAz/+QAAAACf/+UAAAAG//+AAAAACP//MAAAAC//+BAAAADP/7IAAAAF7/+QAAAA"],[0.692,"////////+//////////MzMzMzN//AAAAAACP+AAAAAAF7/EAAAAAG/9gAAAAAI//AAAAAALv5QAAAAAI/7AAAAAAbv5AAAAAAd/3AAAAAAf/wAAAAABO/zAAAAAAr/oAAAAABe/iAAAAAC3/gAAAAACv/iAAAAAC//MAAAAA"],[0.645,"//////////////////3////////z/wAAAALfkPYAAAAI/AAxAAAAL/UAAAAAAJ+hAAAAAAb+QAAAAAAN+gAAAAAAr9AAAAAABO9gAAAAABr5AAAAAACv8gAAAAAF74AAAAAAG/0gAAAAAI/lAAAAAAL/UAAAAAAJ+hAAAAAA"],[0.639,"//////////////////9mZmZmZr//AAAAAALf+gAAAAAI/9IAAAAATv9wAAAAAL/7EAAAAAX/9AAAAABN/6AAAAAAv/0gAAAABf/3AAAAAC3/sQAAAACP/0AAAAAE7/oAAAAAD/+yAAAAAJ//QAAAAAP/+gAAAAAM/9IAAAAA"],[0.686,"//////////////////9JmZmZmf/7AAAAAAT/5AAAAAAb/1AAAAAAr/cQAAAACO+wAAAAAC//EAAAAAGv+AAAAAAK/9EAAAAAXv9QAAAAAr/7EAAAAAr/9AAAAAAv/6AAAAAAn/9gAAAAAt/8AAAAAAP/9wAAAAAD//MAAAAA"],[0.629,"r///////+v////////b////////kAAAAAM//cAAAAALf+wAAAAAK/+QAAAAAT//AAAAAAa//UAAAAAP/+hAAAAAN//IAAAAAf/9QAAAAAt/+IAAAAAj/9wAAAAAd/9AAAAAAb/9gAAAAAP/8AAAAAAz/8AAAAAAAKKAAAAAA"],[0.667,"r7ZmZmZmZv////////bMzMzMzO/RAAAAAAHfIAAAAAAL+gAAAAAAf8AAAAAAAt8wAAAAAA/5AAAAAAB/0gAAAAAF7iAAAAAAD/kAAAAAAJ/wAAAAAAf/YAAAAAAt9wAAAAAAj9AAAAAACv5QAAAAAE78AAAAAAC/8wAAAAAA"]],"8":[[0.7,"AAOZ35kwAAB/////+QAK/7UzPf+AD/sQAALf8F/2AAAAT/YP9gAAAF/1Dv0QAALv8AX/2Gau/1AAT/////YAB//cis7/UF/9IAAEv/S/8QAAAC/9//AAAAAK///wAAAADf+f9QAAAH/6Lv/DMzz/8QXf////+1AABZ3/+UAA"],[0.667,"AAKZ/5kgAAGv////+gAI/+yIzv5QD/9wAAf/8F/9EAAE7/AP/SAABv/wD/+gAAr/oALP/5n//CABr/////gQDf/7mb//0F/+UQAV7/X/+AAAAI////MAAAA////1AAAAX/2v/SAABe/2G//sZs7/sQS/////+hAAApn/mSAA"],[0.667,"AAf///tQAACv////+gAK/9ozr/+gHf5QAAj/wG/8AAAG/8At/2AABv/AB//2Im//cABO////5AACzv///+cAHf/TM63/oW/9IAAC3/b/8wAAAH/7//MAAAA//7/3AAAAf/Zv/nAAB+/2Gv/8fM//oQCv////+gAAAWj/hhAA"],[0.629,"AAVv/4YQAAD/////+gAt///////Ab//3BJ//9t//8AAP//aP//AAD//2Tv/7Zr//0QLf/////SACj/////ggXv/+zf//0d//0gE///3//2AACv////9gAAb/////sAAL//////lEn//6Lf//////0gWv////+gAABWj/hlAA"],[0.722,"AAff//pwAATv////+gAP//pm//+wb/+AAAj/9G/8AAAC3/Zv/AAABO/yL/+gAE7/8ALf/////SAAb////+QAC///////YL//gAAq//T/9wAAAM////MAAAA////4AAAAz////6AACv/6L///////8gLf////+iAABY//tlAA"],[0.686,"AASv//ogAACf////+xAH//////9wLf/SAC3/0m//kAAJ//ZO/5AACf/2DP/nIn7/0QTv/93//kAAT/////QABO/////+QF7/5TNe/+W//0AABP/7//8AAAD//9//IAAC//9v/9IALf/6Lf//////0gG/////+xAABK//+iAA"],[0.649,"AACa/6lAAABf////9QAI//////+ADP/4Zo//wAz/8wA//8AM//gAX//AB//+le//cAGP////+BABP/////IABf//3//+QF7/9Rff/9Gv/6EALf/6//8gAAX//7//cAAH//tv/+dmfv/2DP//////wALf/////SAABZr9mUAA"],[0.588,"AARq/6YgAACP////9wAq//////6hb//oM4//89//UAAF//3//zAAA///3/+SACr//W///Znf//ME//////1AK///////sa//6Zmf//j//1AABf////gQAAGv///9IAABr////7MQLf//jv//qd//5wT//////5AAFt///6EA"],[0.7,"ACn///+TAALf/97//0AO/7MSOf/Qf/sQAADf9Z/2AAAAn/Z//1AAAN/1Dv/3MAj/0ALf//yv+xAAT/////IAB/+GbO//UF/9AABK//Tv9AAAAK/9//AAAAAv///2AAAAX/+/+xAAAt/2Lv/XMz7/0QLf////+xAABZ//+0AA"],[0.688,"AABGa2YQAAAr7pnv2AAC39IAKP+gDP9gAALfwG/+QAAAz/ZO/6AAAM/kDP/6EAXvoAXf/7c77AAAKP///3AAAG36///6ACv+UTnv/7KP+gAAJ+/4//MAAADP///zAAAAP/9v/AAAAH/2Xv5wAAfv0QXO+Zmf7FAABb//9lAA"],[0.649,"AAn///+QAALf/////SAM/7UAW//ATv8AAAD/9m//AAAA//Ze/3EAAP/lCv/5MBf/oAGP//zf+BAAL/////IABO/ljf/+QF7/IAFc/+Wv+AAAAN/9//YAAACf/7/6AAAAn/9v/0AAAO/4DP/4Zo//5ALf/////SAABZ7/6UAA"],[0.676,"AAXf//+SAACP/////kAG//YQSv/ACv9gAAL/wAz/YAAB/8AI/7IACP+AAt/9gX/7IABO//3/gQAAGv///zEAAb/83//7EAv/cBXv/7Be+wAAJf/lr/YAAAC/+r/2AAAAb/tv/SAAAN/2Tv/2VW//wATv/////kAABd///VAA"],[0.629,"AAFv//ZQAACv////+gAF///////Ab/+wAAv/9m//YAAE7/Zv/2AAAt/2Tv/VAAr/9gr//szP/6EAj/////oACt//////oF7/0zOt/+W//SAAAt/7//wAAADP/9/9EAAB3/1v/7cAC//2Lf//////0gCv////+gAAAWa7ZhAA"],[0.647,"AAFv//tQAACv/pmf/wAF/7IACP+gDP9gAAHf5Qz/YAAAz+UM/2AABe/ABd+zETv9UAAt/7v/ggAAnv/6//twDP+wAAv/0m/8AAAAz//f9QAAAF////MAAAA////1AAAAP//f/AAAAK/4Lf5QAAXvsgX/+Zmf+gAABW//hlAA"]],"9":[[0.675,"ABWe/pgQAAG/////tAAt/6Q0r/0gr/gQABj/oP+xAAAAn/T/kAAAAF/2/5AAAABP9v+xAAAAn/q/9QAABf//Lf/YOK///QLf///9r/YAFZmZQT/2AAAAAACP9P/zAAAC3/Bv+BAAGP9QHf+TM7/9AAT/////oQAAB7//pAAA"],[0.667,"AAKd/5UAAAGv////5QAb/+xs3/5Ar/0gABr/0P/1AAAE7/L/8wAAAM/2//MAAADP9v/1AAAE7/av/lAAGv/6H//sbN//9gW////9f/YAB539kn/2AAAAAADP9m/1AAAE7/Bv/RAAGv+gG//YaN/9EATv////5QAAB53/lQAA"],[0.667,"AAf///tQAAX/////+gAd/9ozrf8gb/0QAAXv0b/3AAAAz/b/8wAAAM/2//MAAADP/2/8AAAC3/9e/nAAKP//Cv/8zO///wCv////r/8AAWZmYI/2AAAAAADP9m/8AAAC3+Rv/RAALf+gGv/aPO/9AACv////0gAABW/7ZAAA"],[0.657,"AAJr/7YgAAFv////9AAH//////9wb//7mf//0m//0QBe//bf/4AADP/9//9wAAz//4//wAAd//9e/+czj///Cv///////wGP//////8ABrzMbf//AjMgAAz/+k7/0QBe//Yt//uZ///SDP//////cAG/////9AAABo//tQAA"],[0.722,"AAff//ogAATv////+gAP//9q//9gb/+AAC3/9P/3AAAC3/b/8wAAAM////MAAADP///8AAAE7/9v/6AATv//D////////wKv///7T/8ABWamQD//AAAAAADP+v/4AAAG//Zv/6AATv/wD//////9IAKv////0gAABY//ZAAA"],[0.706,"AASv//ogAAG/////+xAr//////+yj//lM17/+P//IAAC/////QAAAK////sAAACv////AAAA//+v/9IALf//Tv//////9gLf/////8AAJ57///1AAAACX//3AAAAAa//gAAAAAr//RAAAABe/+UAAAAA///AAAAADf/7EAAA"],[0.649,"AAWa/6kAAAKf////9QAI//////+Ab//nZn7/5I//kAAJ//b//5AACf/73/+QAAn//2//oQAa//9e//133///Cv//////+AGO//////YAAjiZ7//RAAAACO//UAAAAH//9xAAACvv/7AAAAb///sAAAAN//+AAAAAAL6QAAAA"],[0.588,"AARq/6YgAASP////9wAr//////6hj//oM4//8///UAAN//3/+BAAA//9//sgAAX/8///gABf//Ov//+r//+QTf/////+UACZ7///+AAAACPf/7IAAAAF7/5QAAAALf/6AAAAAK//0AAAAAXv/lAAAAAt//kAAAAAr//wAAAA"],[0.7,"ACn///tQAALf////9QBO/7Mzn/9Qn/sQAAf/0P/yAAAAv/b/8AAAAJ/2//AAAACf+P/1AAAAn/+f/2AABL//Cv//////9gCu///97/YAAjOTMb/2AAAAAAT/8QAAAAAN/2AAAAAC3/0AAMzMzv/RAAD////7EAAA//+5QAAA"],[0.677,"AAT///9iAADO/TPf/SAF/7IAK/+Qb/8AAAD/9m//AAAAv//f/wAAAG////8AAABv/2//QAAAb/9e/6EAAt//B//9zM7//QBr///6//YAAEmUBP/UAAAAABr/cAAAAABv/wAAAAAr/9QAAABr/9kAAABc/+wgAAAAb2ZAAAAA"],[0.649,"AAX///tAAALf////9QAI//hmj/+Ab/0AAAf/0b/2AAAA7/b/9gAAAJ/4//YAAACf/9/9AAAAn/9v/4IAI+//G//+zO///QGO///97/YAAjSTMe/2AAAAAAT/0QAAAAAb/4AAAAACv/0gA/po///1AAP////7QAAC3//5cAAA"],[0.649,"AAn///tAAALf////9QAM/7UCj/+Aj/0AAAT/5P/2AAAAv/v/9gAAAJ////YAAACf/9/4AAAAr/9e/yAAE///Cv/sd9///wGP///9r/8AA5mZQZ//AAAAAADv+AAAAAAE/+QAAAAAG/+ADKZhRt/9IAz/////sAAH3//9lAAA"],[0.647,"AAVv//YQAACv////1gAr//+///9Qb//TEz3/0Y/9EAAG//b//AAAAd/4r/5AAAHf/2//twB7//oM///////2AJ7/////9gACmZmf/8AAAAAAr/9wAAAAB+/9AAAAAY//0QAAAC3//kAAAATf/9QAAAAM//sQAAAAAb+gAAAA"],[0.647,"AAVv//ZQAAX/+Zmf+gAt/lAACP+g3/oAAAHf5f/zAAAAz/j/8wAAAM////MAAADP///zAAAE7/+v/kAAC///B//2av2v/wBJ3/2Qz/sAACMyAM/2AAAAAAHf5QAAAAAI/6AAAAAAL/0AAjEABe+yAAX6mZ/7EAAAr//2EAAA"]],"战":[[0.958,"AMYAAPNxAADGAADz6hAAxgAA80+AAMuZUPULoADNzHD3OacAxgBG/v/5AMYD//2mIADGAWTWAqHM7coAywX0/szsALwNsPQAfABufkDzAGwAX+sA8wBsAD/xEPMAbACvsEv9zNwG/fGd///9v7L4ufUzO+gQf/UxAANAAAmg"],[1,"APYAAPY2AAD2AAD2jRAA9gAA9h2gAP3MINYG8AD//zCWAUAA9gAzq5v5APYE///cxAD2AJOtEUBm+mQAnATw7czpAFwKsJYAyQA+XlCWAMkAH9sQlgDJAA/3AJYAyQAvwEWYM9kB3vRvn//5LeLMiugzRe1Qf/fWAATUAAry"],[0.957,"ATIADZEAAAT6AA/xpAAA9gAP9O4AAPZGCqC/UAD//2nwJkIA+mcp+J75APYMzv/+lQD2D931JQBm+mgW8l+g///8BvOfUPoz3AH4vgD5AMwA3vgA+QDMAK/iAP2Z7AC/sCD+zOwZ/vWX+QB739Ps72QAj/sQn/gAAE9xABj0"],[0.978,"APwABvRyAAD8AAb6/AAA/AAG+b9wAP7Mdvk+UAD//5b6etYA/TSN///4APwD///bYgD8Atn6F1D///8A/B3w////APxf0P8AzwDO7yD/AM8Ar/oA/wDPAH/kMP8AzwLvwPr///9f//X5/////9f++P8ACPoQv/UzAAFQADqA"],[0.977,"AHIACXEAAAD5AAn3YgAA9gAJ1PsAAPYCCZB/IAD2LmeQGeIA/czGpZ3XAPYGrflzEAD2C5jwKiAw9kQG8H9w/P3eUfWdAJtmuwD39wCZAJkAvfIAmQCZAI+gJpkAmQB/cGbrZrkC7uJ2+2a5C7L91vgAdpsgbviRAAaRAATe"]],"斗":[[0.979,"AAEAAAbwAAAMkAAG8AAACvoABvAAAACfcAbwAAEQGukG8AAJ0QCuBvAABv0gEgbwAABe0QAG8AAABv0QBvAAAACfIAbwAAAAFQAI+ZcAAFaMz//9mf///932Yf3LZjMW8AAxAAAABvAAAAAAAAbwAAAAAAAG8AAAAAAABvAA"],[0.975,"AAAAAG9QAAABIABvAAAAC+UAbwAAAAXeQG8AAAAAL+JvAAAAEAHYbwAABLIAIW8AAAXuQABvAAAATvIAbwAAAALtEG8AAAAAagBvM1cAAAZo3///ZozP//+ZQ///tmFvAABmEAAAbwAAAAAAAG8AAAAAAABvAAAAAAAAb2AA"],[0.913,"AAAAAG/gAAACgABvkAAAC/sQb5AAAATfsm+QAAAALfhvkAAE9QKgb5AAB/+AAG+QAABv+QBvkAAABf0Ab5AAAABlAG+nmwBmaMzf////////7+hm/9mVM3+QACAAAABvkAAAAAAAb5AAAAAAAG+QAAAAAABvkAAAAAAAb5AA"],[0.978,"AAEgAAzzAAAJ4gAM8wAAHf9ADPMAAAK/4gzzAAAgHv8s8wAC5wLdHPMAB/+QIgzzAACf9wAM8wAACf+ADPMAAAG/QAzzAAAAFRM9+/8CZrzf///////////5Zt//qXM98wBEAAAADPMAAAAAAAzzAAAAAAAM8wAAAAAADPMA"],[0.977,"AAAAA6QAAAAGEAP2AAAAB+YD8wAAAADeI/MAAAAAbzPzAAAAABgD8wAAAKoQA/MAAAAu4wPzAAAABfkD8wBAAAC1A/MC+QAAEAf9zpkTOZ3N+AAAvZcyA/MAAAAAAAPzAAAAAAAD8wAAAAAAA/MAAAAAAATzAAAAAAAJ4gAA"]],"等":[[0.98,"AZIAAZQAAAf1MzT7mZQK///4///7T63mb6f4Ys0I8i0g2QBFNKSqM5UQA///////MAFmZrtmZhAjMzOqMzMy7////////omZmZmb+ZgAAAAABvAAK8zMzM38whiZmZmb+ZIAHlAABvAAAAvzAAbwAAAD6AZr4AAAAEEP/6AA"],[0.976,"AJQAALQAAAH4MzT4MzMI///7////L6nAv0nABNwC46sB1wCDM7TYM1UgCf//////kAFmZtpmZkAzMzPYMzMz/////////1AAAAAPYAQDMzMzP4MxD///////8wM7gzM/gzEACuUAD2AAAAHPIA9gAAAAK1hvYAAAAAFv/1AA"],[0.957,"AClAAHpAAABPoADOIAAA36m3/pn5B////v//+V/Byh9wzACNEKqfIL0AAadmv2aLAADP/////wAAIzOvMzMAjZmZ35mZrZ////////8iAAAADMAQDczMzM7s1Q6Z2Zme6aQABfoADMAAAAHfIAzAAAAAVwj/wAAAAAAG/lAA"],[0.957,"BKQAAaYAAAj6Zmb8ZmQO///6///5b//pv/v7lN989I5z7gAqOJP/M4UQBv//////YAXMzP/MzCBmZmb/ZmZm/////////5mZmZme+5kDMzMzPfUxD///////9gmdqZme+pQAX6AADPMAAC73AAzzAAAF+i//8wAAAXAP/6EA"],[0.932,"AA9QAH0QAAAvoYHdELIAr5r6+pn9AfX3PYjzMwmA9ooA8wBMAOXNENcAcmaH3WavUACmZt1mZlEgAADMAADIzMzMzN/szAAAAAAdsIBJmZmZntv4GTNaMz2jMgAAHVAMkAAAAAxgDJAAAAAHZm2QAAAAABjvUAAAAAAAqhAA"]],"级":[[1,"AHsCMzMzEADbDP///zAC9QJfU18wB/EgPzBPAC6h5z8wngBfRfM/MKkA7/+wP2DP9rzfMD+gVvYAugCP0AL1BPQAnuQH4i3Zx7m6DbC///fXf09wrIUE8g7/EAABOuAI+gABjf2gHv4Q7/3fRO+P0shT617nB+0AAdMuQABt"],[1.025,"AKgFMzMzAAH1DP///wAD8AJdM48ACNAgPACKAA9g2j8wyQB+NfQ/QOUx7/+xP5H/+JmPQF+xmfcAugCf0QL0BOIRmccH4C2ppbmNDYCf/5LHT68gSTMC4x39AAAAB8AG9wATev6ATt8w3/7vRO4d4qlSvV7TAu4AANV9IABN"],[0.957,"AIURAAABEADfTczMzYAE+A7/zO9QC+JEnwCfAC9x3m8AzACfSPePA/gy///QnwX/96a/QJ8za/UA2hCf8wnwCuMwq/kM0H/t8vnaLqB/zMH4jo8gEwAD9h/uAEZom/IM+ADv//+AX/5QnZTfaP6f+gAF/O/lCPsAAXFNIABE"],[1.022,"AKslmZmZIADPKf///zAE+wff7O8wCPcgb5CfMA7h+n9Q/ABvqvefMPwA7//in5P/9p//oJ+z//Yi3xCv4gryCPkS//UN4E7+9/7dT8Cf//n5r79wbshJ9079EBIEi/Qd+wA53//hr/9g////q/+/5pyC7q/4C/4gAGcfcQG0"],[1.023,"ABsgAAACAABPhGZmbSAAjif/2d/AAOUxD4CtAAexrQ8x1wAuI+wPNeIAn87hD1ylIIqOYC+/3sAAqwBv1hygAtIAfeEuQE/ZqJnEfQBfyGLXirsAAwAC8U7kAAJZz7AO0QDO6C9Af/sAmxC4BfWv5CEYwX5QG/0AiU2SAAGR"]],"力":[[0.896,"AAAD9gAAAAAAA/YAAAAAAAP2AAAAAzM1+DMzMg////////4JmZv6mZnfAAAG8wAAnwAABvMAAJoAAAvRAACZAAAusAAA2QAAT4AAAPkAAI8wAAD5AAHrAAAA+QAK5QAAAvcAf7AAAAP2B/4QAAAK8L/SAAG8z6CrEAAAz/sQ"],[0.9,"AAAAygAAAAAAAMwAAAAAAADMAAAAAAAAzAAAAFmZme6ZmZmP////////EzM1+DMzrwAAA/YAAJ8AAAXwAACfAAAK8AAAnwAAD7AAAJsAAF9wAADpAAHOIAAA+QAH+AAAAPkAPrAAAAH4Bu5AAiAH867kAAfszuLdQAACv/9w"],[0.913,"AAAAqSAAAAAAAP9wAAAAAAD/AAAAAAAA/wAAAAmZmf+ZmZkP////////AzM1+jMz+gAABvgAAPkAAAb2AAL5AAAJ8gAG+QAADvAABvcAAH+AAAb2AAC/YAAH9gAK+gAACfYAn+IAAA3wKv9AAEjP8N/kAABf/2AZQAAAD5UA"],[0.911,"AAAD/AAAAAAAA/wAAAAAAAP8AAAABmZo/WZmZg////////8P////////AAAJ+QAA/wAAC/cAAP8AAAzzAAD7AAAu4gAF+QAAf7AABvkAAO9gAAb5AAT+IAAG+QAe+gAAC/gC3+IAAA32Tv9QAWaP9L/nAALv/6BOUAAAz/og"],[0.909,"AAAAy0AAAAAAAM9AAAAAAADOAAAAAAAAyQABQAkAAMkABfcKzMz+zM3+AAAA+QAG9AAAAPYABvMAAAD2AAbzAAAG8gAG8QAACPAABvAAAC6AAAfwAABfIAAM8AAC6wAADPAAG9EBMD6QAK4wBNzvcC2xAAAF+QC1AAAAATEA"]],"护":[[0.979,"APkAAG8wAAD5AAAfUAAA+QLMz9zMM/o2////////9vUzM48z+jbzAABvAPkG8wAAbwD5FvqZmb8A+7v/////FP/r8wAAAN/7NvMAAADo+QbzAAAAAPkJwAAAAAD5CrAAAAAA+Q+QAAAAAPlPMAAAALz4vhAAAADf0ncAAAAA"],[0.975,"AMkAAI0QAADJAAAuoAAAyQBWa+dmZttiz///////9stmZq9m22LJAABvAMkAyQAAbwDJAMkAAG8Ay7bLZmavFO/Sz////6/7IMhmZo+42QLjAAADEMkD8wAAAADJCcAAAAAAyQ2AAAAAAMlfQAAAAHbZvRAAAACf99QAAAAA"],[0.894,"AFcQAAmgAACfQAAP8AAAnwAACfYAAJ8ASZvZmXy/rL////+f///PYACfQ683r2AAnwCfAG9gAJ8An59vuZnfau//b////+//YH+GZr+YrwCfAABGIJ8AvwAAAACfAfkAAAAAnwf3AAAASd8d8gAAAA/7v4AAAAAJci0QAAAA"],[1,"A/wAAJ9AAAP8AAB/kAAD/AT////9bf7I/////5//+fpmZt9a/5j2AADPA/wG9wAB3wP8B/7Mzf8D/vn/////S//5+DMzM//+hvYAAACv/Ab2AAAAA/wM9AAAAAP8DfMAAAAD/B/AAAAASPx/oAAAAJ/8v1AAAAB/5U4QAAAA"],[0.977,"AGkQAJkAAABvIAA+cAAAbwAAC8AQAG91hmu21v////////tGr2bWAAD2AG8AxgAA9gBvV8YAAPYAr9PNzMz2f/8AxgAA9d2fAMYAADAibwP1AAAAAG8D8wAAAABvBtEAAAAAbwqgAAAAJq9NMAAAACj91QAAAAAA2kAAAAAA"]],"甲":[[0.851,"3/////////6Zmf2Zme/8AAD5AADP/AAA+QAAz/1mZvtmZt///////////pmZ/ZmZ7/wAAPkAAM/8AAD5AADP/WZm+2Zm3//////////9Zmb7ZmbfdwAA+QAAVwAAAPkAAAAAAAD5AAAAAAAA+QAAAAAAAPkAAAAAAADpAAAA"],[0.895,"//////////tmZt1mZr/5AADMAACf+QAAzAAAn/ozM90zM6//////////+jMz3TMzr/kAAMwAAJ/5AADMAACf/ZmZ7pmZ3//////////7ZmbdZma/ZAAAzAAARgAAAMwAAAAAAADMAAAAAAAAzAAAAAAAAMwAAAAAAAHcAAAA"],[0.837,"////////////////////AAP8AAD//wAD/AAA//8AA/wAAP////////////////////8zNf0zM///AAP8AAD//wAD/AAA////////////zM3+zMz//wAD/AAAmQAAA/4gAAAAAAP/MAAAAAAD/zAAAAAAA/8wAAAAAAP+IAAA"],[0.864,"////////////////////hmj/hmj//zAD/zAD//8wA/8wA/////////////////////+GaP+GaP//MAP/MAP//1M1/1M1////////////3M3/3M3/3iAD/zAC7QAAA/8wAAAAAAP/MAAAAAAD/zAAAAAAA/8wAAAAAAP/MAAA"],[0.805,"5zMzMzM45P7MzP7Mzv75AAD5AAn5+QAA+QAJ+fkAAPkACfn+zMz+zM75/ZmZ/Zmd+fkAAPkACfn5AAD5AAn5+2Zm+2Zr+f////////n5AAD5AAe0xAAA+QAAAAAAAPkAAAAAAAD5AAAAAAAB+QAAAAAABvkAAAAAAAb3AAAA"]],"破":[[1,"AAAAAAlgAKzMxwAJYAB6+pe8ztzKA/ED/////AfwA/U6g+cKoAPzCWL1HZMz8wlioU//8/qduXCPpfP////A75Pz++ZrsO6T8/XxDoAsk/Xy518wDJP24J++AAyT+8Ae9QAM7f1wHvgADOzfRO6/kQyQjY7jGvwGUFp9QAB+"],[1.073,"EzMxAA4gAG//9gANEABJ65VmbWZgAMUD////9gDjA/ZtaPIA0QPwDAjQBcAD8AwLcAz/8/memUAeuPP////Af5Pz2qM9cP2T85iwPwBnk/eS5KsABpP5kL7kAAaT+3Af0QAG//9gr/UABuzvF/avgQaQq9+AGf0EUIT3EAGp"],[1,"AAAAAAniAAAAAAAJwABv//9ZWtSZb///n////wCuAG9r1tkAzABvCcHYA/gybwnAUgX//m/O7MAe+Ltv///wv/OZb/g90H/zmWzpHbAZ85mMnj9gBvWpzD+vMAb/+dof/RAG+L/2CvoQBvNe9H//tgbiT939LP4BIB5Y4QGX"],[1,"EzMxAD+QAG//9gA/kABv//j////4F/g0////+Ab0A/uPuvYM8AP5P5ryDvzF+T+SgE//9v///8CP+/b////A//b2//hvsJ/29vj4X2At9vz23q9ADPb+9H/9EAz7//Au+gAM//+Rr/9wDPm/rf6f+gvgjr/kB+sBIBYaIABk"],[1,"AAAAAA5QAAAAFwAPUACJmd5QDzBSQ9oz/M/c7gDGAPYPMPYA5AD2DzOAAOJg9g8xEAbt9fg/W1ALw/D72Z7QH8Pw9qA/UH3D8PbwjgCWw/HyxdgAJsPz8H70AAb/97APgAAGws1wX+UABsAuFvS/xgJBs51AG/gACGtxAAGA"]],"控":[[0.98,"AJQAAcgAAAD2AACtAAAA9gvM78zHAPYP/////P//n2EQIMyZ+19rpOPMAPYDL3C+QgD2Ab0QH6AA+Xr1AAf0BP+ZoAABst/6GszMzMXY9gz////2EPYCM18zMQD2AAA/AAAA9gAAPwAAAfYTM18zM631j//////P0UmZmZmZ"],[0.976,"ApIABaAAAAPzAAbxAAAD4lZm+mZkA8DP/////f//+QAAAGnN7OkIEqFuA8B1X0LpEwPAAOsAX3AD14viAAjzCP6tMAABp//kAAAAAADIwD/////zA8ATM/gzMQPAAAD2AAADwAAA9gAAA8EzM/gzM6rD///////fopmZmZmZ"],[0.978,"APwAAK8wAAD3AAB/QAAA9gn7v7n/IPZJ/////5//yZAQAJ9Z+3mW1IefAPYAHfbfUAD2YL+APuIA/9f7AAj2bP+SkQABgO/2BZmZmZCY9gn////wIPYBZm9GYAD2AABvMAAA9gAAbzAAJvYoZq+GbG/2P/////8foikzMzNJ"],[1,"ApUAAqoAAAP5AADuAAAD+SmZ77mUKPt/////+Z///7pmqPl9/t+dx/r5A/kYr7L/pAP5I/9Qf6AD/rv9AB7iOf/F4gAHgP//auzMzMW++Qz////2JfkCM6+DMQP5AABvYAAD+QAAb2AASPlczN/cyo/5b/////9v5CmZmZmX"],[1.023,"AGsgAuYAAABuIACuIAAAbACQbiBSAGxh/////Xze7fMzOukmbA+5FFogAGwJf4G9IABsbL0gPtAAj7fiAAXyK/0tQAAagL+8ev///4BabAFm22YgAGwAAMkAAABsAADJAAAAbAAAyQBCCbwAAMkA+Cv8rMzMzMwAphAAAAAA"]],"制":[[0.979,"BVDJAAAAPwqwyQABMD8M7O7MVvA/T////2bwP74z2jMW8D93AMkABvA/eZntmZbwP6zM7szG8D8AAMkABvA/BpntmUbwPwz///+W8D8Mg9o9lvA/DGDJDJbwPwxgyQyW4D8MYMkMkSA/DGDJ/4AAXwpQycsiut8AAMkAAd/6"],[0.951,"BXbwAAIQbwnF8AAJoG8OxvZmGaBvH////zlgb60S8AEJYG+nAfAACWBv7c38zHlgb2Zm9mZJYG8AAPAACWBvLMz8zClgbz+r+a85YG88APA/OXBvPADwPznAbzwA8D8yIG88APVfMABvPiT5/REzjhMW8jIE//kABNAAAJmS"],[0.933,"AAS1AAACmAdm9wAAAPkPtvYABTH5L+39zHnx+Y/M/cyJ8Pm9APYAGfD5fZn7mZnw+f/////58PlGZvpmSfD5BgL2Aknw+W////+Z8PlvufufmfD5b2D2D5nw+W9g9g+Z8PlvYPifkAD5b2X233Bo+SYm9kIAv/cABvYAAG+R"],[0.978,"BzT8AAAA/w3l/AAFUP8f////PPP/f////zzz/9+I/WYc8/9dE/wADPP/n/////zz/5/////88/8AA/wADPP/DM3+zHzz/w////+c8/8P6v6/nPP/D8P8b5zz/w/D/G+c4v8Pw/6/kAD/D8P//3Jm/wyj/coV//4AA/wAA//1"],[0.93,"AAPnAAAD1AKE+AAAA/oJ+PMAAAPzCtX1XRmU8w+a+plp5fN4A/MBGcPzsQPzB8nD8/zN/c77w/MAA/MBCcPzC2j4bVnD8w+o+G+Jw/MPY/MPacPzD2PzD2nD8w9j8w9kI/MPY/VvYAPzD2P4/wAD8wwj83YF3/MAA+IAABrR"]],"强":[[1,"7/9g////wJmeYPuZm8AADGD2AAbAAAxg+DM4wHzOYP///8DP/2Bmr4ZQyzMTZq+GYsYACf////boMynAbzDW///JwG8wxrzOydOPU9YADMn////2AAzCM49XgQAMwABvN+IADHAAbzf0ET9jmb//+o/+L/7Mhq5JkgMyAABZ"],[1.026,"+512////cMzOlvzMzpAADJbwAAyQAAyW8AAMkCZtlvzMzpCf/5SZ25lQnWYQAJYAAJsAP/////CWAD+Gumjw7cyPMJYD8KmvfzCWA/AADG/////wAAxGZrpoYAA/MACWLnAAPzAAlirRAI1WaO3v9azqr//5lK5ftEkgAABN"],[1.048,"mpnQ////wJ//8P7MzsAjOuD5AAzAAAnA+jM9wCM8wP///8Cf/8B57plQnmZSM90zMJkACf////CZAAnZ7p3w3//JkMwJ8IzOyaPdOvAADKn////wAC5ptt1r8AA/Z3DMBJAAP2AAzAvQWb+/me//9H/+X//8zPofpCUzMADX"],[1,"n//A////8J//wP////BGbcD7AAnwAAzA+2Zr8EmewP////B//8DM39zAn/+gAG9gAJ8wCf////mfIAn////5r//59m9j+f//+fqvqPkADPn////5AAz1mb+69QAM8ABvavQADPAAb4r3Jn7azN//+W//vv//7P8f+iWZQyCt"],[1,"IARwmZmdkNzN9Z7MzqAjOPGZAAmQAAbwmQAKkAEG8J7Mz5ANa/CajzpAD4qxUG8AIF8BFtOPN+VvAkb5v5n4j5348G8A8X46pvBvAPYCCZb838z2AAqW4G8HoAAPgSBvCoAAD2AAbwT2ib+Jmf/87S3+X/7HMI8EsgkyAABH"]],"度":[[0.96,"AAAASiAAAAIzM0+DMzIM///////8DKM5QzOVMgyQDzAA9gAM///////8DOzP3Mz9ygyQDzAA9gAMkA/czPYADJAMzMzCAAyWmZmZmTAde/////+AP2KfczX9EE8gC+VN4gB+AAG//hAA2wI67u6lIPZ+/7Qr/+xSelIAACWZ"],[1,"AAAALSAAAAEzM1+DMzMI////////CemeuZv5mQnTPYM48zMJ////////CemeuZv5mQnADGAG8AAJwAz///AACcAGmZlwAAnEZmZmZAAJuN/czP8ADmEcsAH5AA9gBOhN0QBvIABf+xAAjgAUr/9zAOps37dL/8yUr7gQAVn9"],[0.978,"AAAA3QAAAAIQAK8QABIM///////2DPqemZv6lAbzD7AG8wAG+s/szf3HBvzf7M39yAb1H5AG8wEG8w////MABvMNmZnSAAzXmZmZmQAMyf////0ADcAe0Ar0AA+gB/h/oQB/kAC//RAAv0Fq7/7HZu9O/+ht//tKCuggAXnY"],[0.978,"AAAAb6AAAArMzN/szMcM///////5DPqf6Zv9lQz4b9Zq+2QM///////5DPqf6Zv9lQzzD9M4+QAM8w////kADPMMzMzHAA3pzMzMzFAPyf////9gD8Kf5Dn/UG+AC/uv5wCPUAPv/4IAv4rP///+truP/7UY3/4VKpMAABSY"],[0.955,"AAAAXUAAAAAgAA+QAHAG2Zmd2Zv4Bvub+5/ZlQb2BvIPsEAG+DjzP4PYBv/b+Z/ZmAb2BvAPYAAG8Qb8z3AABvAGoApAAAb3h2Zo5AAG8mqmb+YABtAB4m9AAAmQAJ37AAANUABP9AAALQAE7d6mYpYDvoAq7/p2zXIAACmg"]],"抗":[[0.98,"AHcAAKcAAADMAAC+AAAAzAEzj0MxJt1q////9s//92ZmZmIm3WIAAAAAAMwALMzKAADMAD///AAAzbY/AGwAAu/lPwBsAN/9ED8AbACq3AA/AGwAAMwAXwBsAADMAI0AbCkAzADrAGw/E9wH4wBtX2/3LrAAb/8pcRoQABeU"],[1.025,"AfYABdEAAAD1AALkAAAA8BEAyQACQPKtzO7MyP//1mZmZmRm9lAjMzAAAPAAz//yAADwAMqZ8wAA9sDDAPMAJ/6h0wDzAN/3A/MA8wCV8APzAPMAAPAD4gDzIgDwCcAA828A8B2AAPNuAPBPQADzeWf16hAA/eif5+IAAHmU"],[1,"AM8AAPwAAADKAADeAAAAyQAAvQAAAMkIzN3Mxp//zP////l87qAAAAAAAMkARmZhAADJEZ//8wAAztOfnfEAOv/knwnwAN/6IJ8J8ACK2QCeCfAAEMkA6QnwAADJAvgJ8FAAyQryCfHOJ+lOoAn56S/37iAC//UOkVUAADMw"],[1.022,"AMkABfoAAADJAADuAAAAyQWZ77mUfO7O////9p//+mZmZmJZ7ZIAAAAAAMkAn//8AADJIp///AAAz/afMPwAa+/1nzD8AP/+QJ8w/ACt6QCfMPwAAMkArxD8AADJAP8A/HgAyQT7APyfR+kd9wD934/5X+AA7/tv5C1AAEvk"],[1.047,"AJoQCYEAAACfQAT4AAAAnAAA+QEgAJwiM/U64ESd7v////Vs7scAAAAAAJwAWGaxAACcK2//9QAAn+VsBsAABu4gbAbAAK/sAGwGwAB6rABsBsAAEZwAjAbAEgCcAMYGwDYAnADkBsCGAJwKwAbiuA38TlAF//sC67MAADMx"]],"性":[[1,"APYAAA9QAAD2AsIPYAAA9gPzD2AAIftT8z+DMsb+1f////zG+fzTP4Myxvb/gA9gAOT2j0APYADz9k0QD2AAcfYEMz+DMQD2Bv////YA9gSZn7mSAPYAAA9gAAD2AAAPYAAA9gAAD2AAAPYTMz+DMwD2b/////8A9kmZmZmZ"],[1,"APYAAG8AAAD2AHNvAAAA9gHUbwAAJftj828AAG37x/////ls+Ozc38zHfPbfUG8AAJj2nRBvAADW9tgAbwAAMfYYzN/MxQD2Cam/mbYA9gAAbwAAAPYAAG8AAAD2AABvAAAA9gAAbwAAAPZ5mb+ZmQD23/////8A9iMzMzMz"],[1.022,"AFkgAAywAACfEEYMkAAAnwCfLJAAAJ8AvQyQAEef5f////hsn+j////5fJ++9gyQAJyfGvEMkACsnwAQDJAgd58A3M7s4ACfAO3O7OAAnwAhDJAgAJ8AAAyQAACfAAAMkAAAnwEADJABAJ8tzM7szQCfP/////8AvxMzMzMz"],[1.022,"AukAAG9gAAP5AsRvYAAD+QP2b2AAJ/uI/d/cxZ///f////af///5v7mUn/nvsG9gAL/5r4BvYAD8+R0gb2AAWPkJzN/cwgP5Cf////YD+QWZv9mUA/kAAG9gAAP5AABvYAAD+QAAb2AAA/lczN/cygP5b/////8C6UmZmZmZ"],[1,"AOcAAMcQAAD6AEDOIAAA5gD5zAAAAMYC98wAAAXPg/DMAqAJzuf57p30Wce5k90zManGHyDMAADzxj0AzAAAAMaiAMwbEADGUszu37AAxgBAzAAAAMYAAMwAAADGAADMAAAA9gAAzAAhAPZAAMwB5wD3vMzMzMwAsgAAAAAA"]],"暴":[[1.021,"A///////MAP6mZmZrzAD/czMzN8wA/3MzMzfMAP4ZmZmjzACzP7M78wgFWb7Zr9mYT////////MAAPkAnwAAzMz+zO/MzMzO/czP7MsBftF6C+cQW/32nI//te6AqpyaCO5UAIuciBAmAn76nK/3ED/7idwCr+QYUI/3AAXS"],[1.077,"AP//////AAD4ZmZmbwAA+ZmZmZ8AAPmZmZmfAAD2ZmZmbwAA//////8AAACZAJcAAA////////AGZrtmumZgfMzuzO3Mx5////////kAC9CZDbAABN/0mQ39QK/SupmLLfpqIY+Z2SKGAo33mV3oAAf9prkCv2AEUG/4AAVA"],[1.07,"AL/////8AACtmZmZvAAAm2ZmZrwAAJ7MzMzcAACrZmZmvAAAjO3M7soABWbaZt1mIAz//////2AFZtpm3WYgXMztzO7MxVzO/czO/MUBTdFZCvcgbf/Rnwv/6o6C69+uaOdEFu/f/oAhBv+ynxv+QALYDPsAjRAAEArUAAIA"],[1.045,"A///////MAP//////zAD//////8wA///////MAP9mZmZ3zAD//////8wB5n+me+ZcA////////AImf6Z75mAn///////+Z////////kCn/T/Lvkgrv/7/9//6p/Sqv+KDfknJb7/q1J1B9/7/9/9YA793/8F3/IIgW/5ABmg"],[1.023,"ADkzMzOhAAA/////9QAAPzMzNfMAAD+ZmZnzAAA/mZmZ8wAAPrpm/tIAACSdAPk7QArM7sz9zIAAAJkA9gHCfs397N7MxhIJ0boeEAAAPtHIj9MAAdeoy/muhg6Abe9AHfqmJ93b6zKAIM+i1j+wAABCTfUGsAAAAAGRABAA"]],"击":[[0.939,"AAAAmQAAAAAAAJkAAAAFZma7ZmZQDP//////wAVmZrtmZlAAAACZAAAAAAAAmQAAAJmZmf+ZmZnMzMz+zMzMAAAAqQAAAAWgAJkAClAGwACZAAxgBsAAmQAMYAbAAJkADGAGwACZAAxgBvmZ/5meYAXMzMzMzmAAAAAAAAxQ"],[1,"AAAAyQAAAAAAAMkAAAAMzMzuzMzAD///////8AAAAMkAAAAAAADJAAAAAAAAyQAAAMzMzO7MzMz/////////AAAAyQAAAAVwAMkAB1AJwADJAAyQCcAAyQAMkAnAAMkADJAJwADJAAyQCezM7szOkAeZmZmZnpAAAAAAAAyQ"],[0.957,"AAAA/yAAAAAAAP8AAAACMzP/MzMgDP//////wAeZmf+ZmXAAAAD/AAAAAAAA/wAAAP2Zmf+Zmd//////////ZAAA/wAARgW2AP8AXHAG9gD/AJ9gBvYA/wCfYAb2AP8An2AG+DP/M69gBv//////YAXMzMZmv2AAAAAAAH9A"],[0.978,"AAAA/wAAAAAAAP8AAAAHmZn/mZlwDP//////wArMzP/MzKAAAAD/AAAAAAAA/wAAAMzMzP/MzMz/////////MzMz/zMzMweSAP8AKXAM8wD/AD/ADPMA/wA/wAzzAP8AP8AM8wD/AD/ADP3M/8zfwAz//////8ACMzMzM1/A"],[1,"AAAAmQAAAAAAAJ0AAAAAAACZABQABWZmu2auAAj//////2AAAACZAAAAAAAAmQAAQDMzM6ozNPjf///////+ACAAmQAhAAC3AJkAywAAzACZALwAAMwAmQCcAADMAJkAnAAAzACZAJwAAN1mu2a8AADJZmZmvAAAEQAAAIUA"]],"率":[[0.96,"AAAD4gAAACMzNOozMzLP///////8WZmb+ZmZpT5QC9HKCuIb9p+K9X+QAbj//4CrEABDNOuVNAAB7Qzhu64QG/S/v/8+sV9gzOtvYuUXAACZBxBhvMzM7szMy/////////8AAACZAAAAAAAAmQAAAAAAAJkAAAAAAACZAAAA"],[0.952,"AAACsQAAADMzM/ozMzP/////////SWZr9pZolk9gHZH1G9AI5b/d4Z4wAKis7kjVAAAZIe3RlAABrkzS975Qv8j//+9p86oSyNgqkbggAADHAhAR/////////4MzM9ozMzcAAADGAAAAAAAAxgAAAAAAAMYAAAAAAADYAAAA"],[0.935,"AAAAzzAAACZmZr+GZmRv///////5SZma+pmZlQWQCORzBaAK/X9U/o/lAK3/3uX+IAAHvf1hVwAAfwjl6K4gF/+/me5/9E/U////ePcKEFbcCCBgdmZm3WZmaP////////9GEADMAABGAAAAzAAAAAAAAMwAAAAAAADMAAAA"],[0.957,"AAAFtwAAAEZmaftmZmSf///////5n///////+S6AHfboGLJv97/b+p/iBfvv/9G/UACkqf+mOgAC7C75/b5QLvrv///f9I+y7///m/gLEFb/CyGwzMzM/8zMzP////////9mZmb/ZmZmAAAA/wAAAAAAAP8AAAAAAAD/AAAA"],[0.978,"AAABtAAAAAAAANkABAACMzOaMzugCqmZ+5mZkACxB+KBewAAyB5C+L4AAIvP/6bBAABCda0bQAAATEPnp9UAB+ZupviuUA6QvenJHWAFECGdEgayiZmZ3Zma/UMzM6ozMzMAAACZAAAAAAAAmQAAAAAAAJkAAAAAAACYAAAA"]],"几":[[1.043,"AA////8wAAAP////MAAAD2AAPzAAAA9gAD8wAAAPYAA/MAAAD2AAPzAAAA9gAD8wAAAPYAA/MAAADxAAPzAAAE8AAD8wAABvAAA/MAAAjQAAPzApALwAAD8wPwH1AAA/MF8K8QAAPzBvTqAAAC9wrq4gAAAO//uqAAAABJmS"],[1.079,"AA////8wAAAP3MzfMAAAD2AAPzAAAA9gAD8wAAAPYAA/MAAAD2AAPzAAAA9gAD8wAAAPYAA/MAAAD2AAPzAAAC9gAD8wAAA/AAA/MAAATwAAPzAQAJ0AAD8wZwHrAAA/MGoF9AAAPzCJTtAAAD+F2e9QAAA//viKAAAAB5mQ"],[1.122,"AA2ZmZkgAAAP////AAAAD9MzjwAAAA3AAG8AAAAJwABvAAAACcAAbwAAAAnAAG8AAAAJwACvAAAACsAAzwAAAA/AAM8AAAAPkADMAAAAL5AAzAAAAE9AAMwAgACvIADMAMoC6wAAzAP7G/YAAM//+L/gAAB//+FOYAAAF5lA"],[1.023,"AJ////8wAACf////MAAAn6ZmvzAAAJ9gAJ8wAACfYACfMAAAn2AAnzAAAJ9gAJ8wAACfYACfMAAAn2AAnzAAAJ9gAJ8wAACvEACfMAAAzwAAnzDJAu0AAJ8wzwb4AACfMM8O9QAAnzDLb9EAAJ/c6e9AAAAv//dLEAAABZmB"],[1.1,"AAOjMzoQAAAD////UAAAA/MzjiAAAAPwAGwAAAAD8ABsAAAAA/AAbAAAAAPwAGwAAAAD8ABsAAAAA/AAbAAAAATwAGwAAAAJ4ABsAAQACcAAbAAZAArAAGwANwAMYABsADkAbiAAb1GqAecAAF/t/y1xAAAK/7fSAAAAAAAA"]],"命":[[0.98,"AAAC7iAAAAAAHe7RAAAAAb9m+xAAAC33AH+yABf/kzM5/3G/2P///5372REzMzMRnQAAAAAAAAAJ//9m//+QCfmfZvmfkAnwD2bACZAJ8A9mwAmQCfM/ZsAJkAn//2bADpAJ+Z9myP+QCOALVsXKEAEgAAbAAAAAAAAGwAAA"],[1,"AAAA2AAAAAAABf4QAAAAAC6dsAAAAATbAu0gAAAu0QBe4gAI7dzMzt6Av4DMzMwq+3cAAAAAAHcGzMxXzMxwBrZvabZrYAaQD2mQCWAGkA9pkAlgBpAPaZAJYAajP2mQCWAG//9plGtgCJAMWZfcIAIgAAmQEAAAAAAJkAAA"],[0.979,"AAAApRAAAAAABf9wAAAAAB7/4QAAAAG/lf0gAAAK+hB+2jEAr/Zma//9Tfrf//+t/Y+BUzM0IUYnhmZXzMxQA///mf//UAH1P5nzXzAA8w+Z8D8wAPMPmfA/MAD9z5nwTzAC+p+Z9+8wA/MOmfT+EALCAinxMgAAAAAJ8AAA"],[1,"AAAD/zAAAAAALf/SAAAAAu+7/iAAAE7+Ee/kACr/+pmv/6K//P///9/7TlSZmZlF5AEzMyIzMxAG//+Z//9gBv3fmf3fYAb2P5nzH2AG9j+Z8w9gBvqPmfMPYAb//5n4r2AG/d+Z/f9QBvQpWfiYEAAAAAnzAAAAAAAJ4gAA"],[0.978,"AAAApAAAAAAABfsAAAAAAB2+MAAAAACfFOQAAAAH5wB+UQAATmAAu/2GAt3///hu+05hMzcxRZGh6Z4Z//4AAPqvSaOtAADzPwmQnAAA8z8JkJwAAPM/CZCsAAD93wm23AAA+I8JvfgAAPMoCZSyAABQAAmQAAAAAAAJcAAA"]],"中":[[0.84,"AAAAmAAAAAAAAJkAAAAAAACZAAAAZmZmu2ZmZv/////////7Zma7Zma/+QAAmQAAn/kAAJkAAJ/5AACZAACf+jMzqjMzr//////////9mZndmZnflQAAmQAAWQAAAJkAAAAAAACZAAAAAAAAmQAAAAAAAJkAAAAAAACZAAAA"],[0.9,"AAAB3AAAAAAAAMwAAAAAAADMAAAAZmZm3WZmZv/////////7ZmbdZma/+QAAzAAAn/kAAMwAAJ/5AADMAACf+jM07TMzr//////////6MzPdMzOvlQAAzAAAWQAAAMwAAAAAAADMAAAAAAAAzAAAAAAAAMwAAAAAAAHcAAAA"],[0.844,"AAAD/zAAAAAAA/0QAAAAAAP8AAAAZmZo/WZmZv////////+vqZr+mZr9nzAD/AAD+Z8wA/wAA/mfMAP8AAP5n4Zo/WZo+a//////////qZr+mZr/7iAD/AACzCIAA/wAAAAAAAP8AAAAAAAD/AAAAAAAA/8wAAAAAAP/MAAA"],[0.87,"AAAA/wAAAAAAAP8AAAAAAAD/AAAAzMzM/8zMzP//////////Zmb/Zmj//wAA/wAD//8AAP8AA///AAD/AAP//5mZ/5ma////////////zMz/zM3/mQAA/wACmQAAAP8AAAAAAAD/AAAAAAAA/wAAAAAAAP8AAAAAAAD/AAAA"],[0.841,"AAAG5xAAAAAABv1AAAAAAAb5AAAAYQAG+QAAQJ6Zm/2ZmvqdZmr7Zmv6nAAG+QAJ85wABvkACfOcAAb5AAnznpmb/Zmd870zOPozOvPIAAb5AAVwAAAG+QAAAAAABvkAAAAAAAb5AAAAAAAG+QAAAAAABvkAAAAAAAbjAAAA"]],"闪":[[0.857,"BKEAAAAAAAX5AMzMzMwAryD/////lC+QAAAAb/YEIHUAAG/2AAD5AABv9gAC+QAAb/YABvYAAG/2AAn3AABv9gAO/iAAb/YAf53iAG/2Af4i/RBv9hz1AH/Bb/a/kAAJ+G/2qgAAApJv9gAAAAAAj/YAAAAARu/2AAAAAI/3"],[0.905,"KzARAAAAARzgjczMzM0H9lmZmZm6AI8QAAAAacUYEAAAAGn2AACqAABp9gAAyAAAafYAAuYAAGn2AAP4AABp9gAH/2AAafYAHankAGn2AK4xviBp9hn5ABzRafa/oQAF+2n2VwAAAJVp9gAAAAEzifYAAAAG//nWAAAABJmT"],[0.909,"AtoAMgABMgL+Vf7MzfsAj7XszM35RkpAIAAD+Z9gAOkAA/mfAAD/IAP5nwAA+gAD+Z8ABvgAA/mfAAv+IAP5nwBP7+ID+Z8Av3n+Q/mfB/4Ar+b5n17jAB38+Z+/oAAF1PmfBRAAAAP5nwAAAAAD+Z8AAAAAv/m/AAAAAJ/z"],[0.891,"AXoAAAAAAAP+IKzMzMwAr9HP////Ri/0IzMz7/8IUHgQAM//AALvMADP/wAD/RAAz/8AB/wAAM//AAr9EADP/wAd/7EAz/8AX//6AM//A/+I/4DP/x7+Ia/xz/+f4wAd98//HSAAAqDf/wEAAABW//8AAAAAz/7/AAAAAH/1"],[0.884,"A9QAAAAAIAGuIWZmZ+UAb2P/////mR9QAAAAyZ4jAKUAAMmcAAP/UADJnAAD/RAAyZwABPcAAMmcAAf3AADJnAAM3nAAyZwATiXqEMmcANsAr5DJnAbjAD7wyZxeIAAI8Mme5AAAAXDJnAAAAAea+awAAAAF3/j6AAAAAB+x"]],"避":[[1,"VQADMxCdAI6AX/+zf0Mb8W6bz///AeZsBseGpwAybAbF0NYAAG7NwPL0MzFuzKnu+f/zbAAP//8z847Mw19TAPOe7fA/MADz3MP339oA8/fD9a+nAPb1w/A/MAH6s+rwPzAJ+lP/4D8wT9+SAAAWELwW/szMzMylADmZmZmY"],[1.025,"IQAzMgSwALoA//wC8gBPUPVcrP3HDcDzPI+b1QPy8zw/JpAAUPqsHT1QAAD9yi1fUiAi8wLv//n/8/hmcOMEaPP+31HTEQP3/B36+rYD+9wMqeqUA/+cDDDDAAP/Pp4wwwAd9z/+IMMAf+4zMgCiAOo/7MzMzMzQAq/////5"],[1.045,"ASAAAADZAArQrMwgqgAG8M7Pn97mBfXMD4+b9gP2zA88hvYBUM6fO5bQJmDP/zmboG/2xgBv//ht8epmet2YA/H/3zCZAAP2/x9Wu2ID+u8Pn//2A//Pb1SqQQP3b/8wmQAE8xZmEJkALf+mAAC6Zr56//////hLAEnf///2"],[1,"ShAjMyCtEL+An//W34Qu9Z/O///5B/ifDNna+AGhnz3JxPYAAJ//x+jxmZSfzLv/+f/2nwA////N9p//9q+EBvbv/vavhAb3/8n///kG+f3J+b+lBv/42vBvMAb99v/wbzAe/lXMwG8wj9/sZmZ5dv0Z//////mXAVmZmZmV"],[1.048,"AAAgFAuhAAtAzN4U8xAH5Mu9IbTAAPbGa97O1QDVxmlcHaAAIc3eD24QAADGVg24MQCBwQKFxerM5ciOqvqXQPf9rwPzEAD37G8D9NEA/Ixvvf34AP1MbwPzAAD3Pt8F8wAA842NBvMAK9uXAAbiI+4Z/MzN7OqkAXr////h"]],"急":[[0.98,"AACcEAAAAAAE/ZmZIAAADf///zAAAK9QAd0QABn6Mzr4MwC///////8AqTMzMzOvAABZmZmZ3wAAfMzMzO8AAAAAAACfAAL//////wACzMzdzMoAA3LCqhAbIAnz83+AL5AMs/MLprj0T3PzARfg6q4S/czOsH0lAH//+yAR"],[0.976,"AAB9EAAAAAAB3TMyAAAACP///RAAAB2QAvYAAALeQzrjMxAu//////8wvlMzMzNfMCKZmZmZrzAAzMzMzN8wAAAAAAA/MAD//////zAAzezszMsQAmPi6AAoEAjD819wPqANg/MH0+jyfyPzACfBzboD/czOoE1BAYn/uSAC"],[0.978,"AAG1AAAAAAAF/gAAAAAAG/////UAAE////+hAAHtEAHtEQAs/szN/s1Qf9zMzMzfYAhWZmZmj2AA//////9gAJmZmZmvYACZmZmZr2AA//////9gAFIyWgBNAAqn+q9Qv3APs/Yvci30X5P2BAjI+68z+5mf4qKeEu///2AA"],[1,"AACqAAAAAAAF/2ZmIAAAHf///2AAAJ/Zm/8QAAv/qZ3+lwC///////wATpmZmZn8AAKf/////AAAn/////wAATMzMzP8AAP//////AACzMzPzMoAAmLFrxAtQAj29q/Ff7AO8PcLqv/0b9D9aH33+29A////4dYEEI7/+0Ag"],[1,"AABNQAAAAAAAj3ACAAAAAu1mjmAAAAnmZv5wAABfUAXiEgAC7WZupr4gG4ZmZma/IKgAAAAAnwBAbMzMzO8AAAIAAACfAAUzMzMzrwABmZnZmd8AAAZxuQAoAAVW9X9QWoAIZvBPYJT3T1bwBwSgj+4G8zN99W7VBP///7ES"]],"速":[[1,"KAAAAJ8AAF+hSZnfmZUY+G/////8AL4AAJ8AAAAUB5nfmZIAAAz////zMzEMYJ8A8//2DGCfAPMzpgzc78zzAJYKzf/MwgCWAB3/qAAAlgCev79QAJYZ9Z8d4gCmj4CfAeoF/EcQnwBSLt6yAHwAAK4T7szMzMynACmZmZmZ"],[1.077,"BQAAAPYAAF9AMzP4MzIL0f/////5AfiZmfuZlQCYIgD2ABAAAG/////wAABvZvpq8CMybwD2BvCf+W8z+DjwI6lv////8ACZEz37MzAAmQCt/7IAAJkL8vi/QACb3mD2K/UC2qQA9gK3Lr+AAPYAEb0Z/MaXasyGAF/////5"],[0.978,"AAAAAPcAAChQAAD6AAAvs//////5DdT/2f2v+Qj0IzP6MzAEcZ/////wAAA/Zvtr8MzCPwD5CfD/80+Z/Z3wOPOf////8AbzAE/6hAAG8wHt/P5QBvNP4vle9Qb670D5A/gH9acA+QBALv/FADIFav97//////56AUn////5"],[1,"GhAAAP8AAI/BbMz/zMUu+p/////2Bf5Jmf+ZlACECZn/mZAAAA/////wmZcPtv9t8P/8D7b/bfDN/A/////wA/wP////4AP8AG//qxAD/AXu/++AA/x/9f9O9AT8r4H/BvQe/3oA/wBAf77sZv1mZu4l//////lKADmZmZmV"],[1.024,"AAAABbIAAAdQAAP0ACAE9QAD0QHiAO3szezMxgCiIAPAAgAAAFpo1n4gAAA9auePIBCkPAPAPwDc+T1o1o8AAPNur+ePAADzWH/REwAA8wLp/YIAAPMal9LvQADzexnzLpAA+pEJ8wOAXd1BCcEAI/4X/c7czO2UAFv////0"]],"伤":[[0.98,"AAdgPyAAAAAMoH8AAAAAPkDeZmZmAI8V/////wHqHMZmZmUH9q9Q9gAALfaIAPYAAL/2FWb6ZmLm9gz////2cPYFaPhm1gD2AAPzAMYA9gAI0QDmAPYAC7AA9gD2AE9QAPYA9gDeAAD2APYH+AI09QD2frEu/+IA5SoQB5kg"],[1,"AAlAeAAAAAAvUKsAAAAAXgHZAAAAALwF/////wH1G9zMzMoE8J9EwgAADvX6E/MAAI/x0QPAAAD78J/////2dPBZm+mZ9gPwAAawAPYD8AAdkAHwA/AAT0AG8APwAK0QBvAD8Af5AAbwA/A+wQANkAP17iBcz0AD9+QAX/oQ"],[0.979,"AAcQCXEAAAAPsQ70AAAAP3BfcAAAAK8Qr6mZnQDKAf////8E+QvyEAABCflegNsAAF/5XQD8AAC+6Qz////wSskM////8ADJAAT1BvAAyQAH8wvwAMkAC9EM0ADJAE+ADMAAyQC/IAzAAMkZ+AefsADJv7AI/0AAySoQApQQ"],[0.978,"AApQW0AAAAAd8I9gAAAAf7DvmZmZAL93/////wT+L/qZmZkK/L+T+QAAX/yPI/kAAN/8C5r9mZXf/A/////5lfwMzv7N+SP8AAn3A/kD/AAL9gP5A/wAHfED+QP8AH/QA/kD/AHvUAT5A/wM/QZq9wP8n+Qf//UD/E9wC/+Q"],[1,"AAZASxAAAAAM4H9QAAAAP4CuAACAAF9B+mZn9gCsB7q2ZmYA1h1m9wAAAvx6BvQAAAr5wgbzA1AO7rzN/c7ieMYFBvAJ0LHGAAjQC8AAxgAKkAzAAMYAL0AMcADGAI8ALmAAxgHXAD9gAMgKsbzfEADNiwAH/AAAu1AAAXEA"]],"害":[[0.939,"AAAB2AAAACMzM/0zMzKf///////5nWZmqmZm2Z0zM6ozM9l+///////kAjMzqjMzIAB5mf+ZlwAArMzuzMoARmZmu2ZmZv////////9GZma7ZmZkAszM7szMQAP//////2AD8AAAAA9gA/MzMzM/YAP//////2AD8zMzMz9Q"],[0.905,"AAAEsQAAACEABPcAABLtzM3+zMzemmZm3WZmr6gzM90zM4/f////////ATMz3TMzIAj//////5AFmZnumZlQmZmZ7pmZmczMzO7MzMwAAADMAAAAA///////kAPzMzMzP5AD8AAAAA+QA/mZmZmfkAP9zMzMz5AF8QAAAA9w"],[0.936,"AAAAugAAAAAAAP8AAABv///////1b6ZmiWZo9m8wAJ8QA/Zcj/////jFAEmZ35mUAADMzO/MzAAAzMzvzMwAZmZmv2ZmZv////////9TMzOvMzM1AFzM78zFAABv3MzN9gAAbzAAA/YAAG+pmZr2AAB/3MzN9gAAqyAAApQA"],[0.935,"AAAElgAAAGZmav1mZmT////////5////////+f9maP1maPmv//////+0CZma/pmZUAD//////AAA//////wAmZma/pmZl/////////9mZmj9ZmZmBszN/szMUAn//////2AJ8wAAAJ9gCf3MzMzvYAn//////2AJ+pmZmd9g"],[0.933,"AAAIsgAAAAAAAfsAAAAJUzOqMzPYC7mZ25mb/o9gAJ4AmLCL1mbraPgQAEZmu2d0AABCALkLsAAAfMzuzMUgAAAAmQAG4r7MzP7MzMYiIgD4AEAAAG+Z+Zv0AABvMzM48QAAbwAABvAAAG9mZmrwAABvZmZq8AAAawAABnAA"]],"生":[[1.021,"ABUAPAAAAABvADwAAAAAjQA8AAAAAN6ZrpmZcAL//////8AH92aNZmZQHcAAPAAAAI9AADwAAAD8AAA8AAAAkkZmjWZmQAD//////5AAVmaNZmZAAAAAPAAAAAAAADwAAAAAAAA8AAAAAAAAPAAAAM/////////P///////+"],[1.026,"AAAAzwAAAAA/UG8AAAAATzBvAAAAAJ0QbwAAAADuzN/MzMID///////zDdEAbwAAAE9wAG8AAADeAABvAAAAlWZmr2ZmQBD//////5AAmZm/mZlQAAAAbwAAAAAAAG8AAAAAAABvAAAAAAAAbwAAAMzMzN/MzMzf////////"],[1,"ABEAb+AAAAB9cG+QAAAAn6BvkAAAAN9Qb5AAAAH/zN/szMcH///////5HeZmr7ZmYn+AAG+QAADvQABvkAAABhczj6M3QABv/////2AAb/u/2/9gAAAAb5AAAAAAAG+QAAAAAABvkAAAMzMzj6MzN5////////+f////////"],[1.023,"ACUgb2AAAACPkG9gAAAAr2BvYAAAAd/c39zMwAP///////AH/czf3MzADvUAb2AAAJ/BAG9gAADfUABvYAAAKL//////wADP/////8AAVmavpmZQAAAAb2AAAAAAAG9gAAAAAABvYAAARmZmr6ZmZp////////+P////////"],[1.1,"AAEAnTAAAAAZQJ9AAAAAP8CfAAAAAE9gnwAEAABvMJ8ALkAAr//////QANczrzMzIALiAJ8AAAAGsACfAAAADVAAnwB2AB4jM6807gCDWZnfmZkgIAAAnwAAAAAAAJ8AAAAAAACfAAAAAAAAnwAAgGZmZr9mZ/aPmZmZmZmZ"]],"值":[[1,"AA5AAJ8AAABPQzOvMzIAfZ/////8ANhGZstmYgT0ATPaMyAL8wb///+QX/MG1mZrkNzzBumZnZD08wb///+QYPMGwAAJkADzBuzMzpAA8wbpmZ+QAPMGwAAJkADzBuzMzpAA8wbpmZ2QAPM40zM6owD1//////8A9JmZmZmZ"],[1.025,"AB9gAG4AAAA/UzOqMzMAjv//////AOozNOgzMwLyAAPzAAAI8Az///+QH/AMgzM4kL/wDKZmapD98Az///+QQ/AMYAAGkAPwDLmZm5AD8Ay5mZuQA/AMYAAGkAPwDP///5AD8AzczM2QA/AMYAAGkAPyztzMzewD8pmZmZmb"],[1,"AEswAPwAAACflmT3JmQAzs/////5Auh5mfqZlQj2BWr4ZiAe9gz///9gf/YM2ZmfYO72DNmZn2BK9gz///9gA/YMkAAPYAP2DOzMz2AD9gy2Zm9gA/YMtmZvYAP2DP///2AD9gyQAA9gA/vO7MzP3AP7zMzMzMwD9AAAAAAA"],[1.022,"AC9QAM8AAABftmbfZmIAr5/////2Ad9Jmf+ZlAX5BZn+mUAL+Qn///9gT/kJ/MzPYL/5CfzMz2Ce+Qn///9gdvkJ8zNfYAP5Cf///2AD+Qn///9gA/kJ8zNfYAP5Cf///2AD+Qn8zM9gA/nO/MzP2gP5//////8D+ZmZmZmZ"],[0.977,"AAowAoEAAAAPoAP1AAAAbyAE8wPRAL28zv3O9wD1AAnAAAAE8wY604gAC/MM2ZnfUE7zDJAAnAC08wzszOwAYPMMtma8AADzDJAAnAAA8wzszOwAAPMMkACcAADzDNmZ3AAA8wy2ZrwAAPMMkACcZgT+//////8E0jMzMzMz"]],"穿":[[0.939,"AAABuAAAACMzM90zMzKf///////5m2Z8ZsdmuZgF7yb/cncmv9gBW/5wDucQAAA70AiZmZmZmZAM///////gBfUzMz2DIAXwAAAMYAAM///////9CszM3+7czAAAAd88YAAAAH7UDGAAAX/7AAxgAI38cUZ+YACdQACf/0AA"],[0.927,"AAAF0QAAACEABOcAAAGdzMzuzMzNm5mtmZmZv5YE2wC/cW93rrIAKu2cXvcQAAAt5RupmZmZmbAJ/MzM38ygCdAAAD8AAAqQAAA/AAAM///////5CDMzT/9zdwAAAs+fAAAAAK/yPwAAFJ/qED8AAK/5IszfAAA4MALv+gAA"],[0.913,"AAAA/xAAAEZmZt+mZmSf////////n5mdmdmZ358H33T/gp9Gn+QATftGBq+GZmfaYG////////BJv7mZv7mQAJ9gAG9gAAj9Zmav3Mcv///////5B1M136+DMgAAffVvYAABXf5Ab2AAjf+yJq9gAG/EAA7/UAADAAAIlwAA"],[0.978,"AAAC/QAAAHzMzP/MzMef///////5n1OOM/g1+X2K/3j/59cL//gSjv+wCPpTMzOfoAv//////8AM///////AAv0zM4+DIAb6MzOPgzML////////C8zN/+/czAAAGv1/YAAAGO/Sb2AASN/7EG9gAL/9YL//YAB9cQCf/iAA"],[1,"AAAE6hAAAABwAK0QAKIC///////7CpBuOpQN1l9y7VKfqBAnnmAABvgACvhmZmavYAWvmZnrmVAADqAAxgAAAH8wAMYAogX9mZnrmv0C52fs2mZmACAI4sYAAAAAblDGAAAAB+cAxgAAAK9CmeYAACvEAX71AACDAAAJoQAA"]],"透":[[1,"KAADMzWdcF+hDv//3EAY+AIz2hAAAL5Jme2ZlAAUXN/+/cUAAAGr2bsQMzEr4cke5f/23lCnA74zplfMzMUUAJYFz9z2AACWAC8x/bIAlgCdFJvzAJYF6AAG4gCmfsETOcAF/I0gL/+gLt7kAAZmAL4U7szMzMynACmZnf/+"],[1.077,"BQAAAJm/gF9An//9ykAL0UZm8gAAAfjMzPzMxwCY3/////gAAACt/bAAAABN8vL9QCM1/UDiLfuf+6uZ2ZKqWdkJv5vQAACZAG8ItkAAmQCZC/+QAJkE9wAIkACZLbATGpAE2r4gb79wLr/nABmXEL0Z/czMzMyEAF3////9"],[1.045,"AlATMzeeQAzQT////7AI8SyG+GRABvZmZvhmYgPS//////YAAGbe/tZiRmII9/r6IJ/672D0r/ta+Ptm+GjnA/YM//+wAgP2Ap89tlAD9gDbLv/AA/YF9xM/cAP2j/Apv0AH+Y5gT/0Qb//pYB34ZO5G3/////hHABeZ///2"],[1,"GhATM3muII/BT////1Au+gzN+2QABf58zf7MwACEn/////AAACj//f5QmZi/5/mP9f/9/3KVGfjN/H3///lSA/wK///3AAP8AK8J//AD/ALuDv/wA/wu+AAd0AT879F838Ae/71AP/5Qf776ZnmYZv4l//////laAFmZne/4"],[1.048,"BEAAATnqAAXjE83+zAAA3DmT9QFwAI6pmfqd9ABajO7+3MEAAAC4+NQAABEIsPOftTN7ThD3G/1579zM/qGRAMwRbx5CAADMAGp+zmAAzACJXa9QAMwB9QBOAADMBKATrAAA3W0QS/cAXrvzIAPkN+8Rv+zN//pIABef//+x"]],"格":[[1.021,"AMwABPMAAADMAAvqmXAAzAAu///AE90xr3Z+oL//+v6AbyBZ7p235eoAAP4REM/RAAL/gATf5gAI/+SO5e+hLvzf/UAb/37cXOqZmuvazADP///ApMwAzAAJwBDMAMwACcAAzADMAAnAAMwAzTM6wADMAM///8AAzADNMzrA"],[1.024,"ALYAD2AAAACWAE9TNAAAlgCP//9QRrpi9gB9AJ//+u0R1wAj+I9uquEABf5JBP9AAAj/gAT/UAAK+/B/qvcQL6aK9wB/2H2W37Zma/33lij8zM9igZYG8AAPYACWBvAAD2AAlgbwAA9gAJYG+ZmfYACWBvmZn2AAtgTQAA1g"],[1,"AFkQBJEAAACfAAf1AAAAnwAK+pmQAJ8AL///4G///I+gL4Bc78n+4p4gAL8J9fr6AALvpWC/8QAF//UE3/oQDf/av+ff/S/vb/0gG/quvwjv//+i258An5mfYFWfAJ8AD2AAnwCfMz9gAJ8An///YACfAK9mb3AAnwD9AAhw"],[1.022,"AM8ACOMAAADPAC74ZlAAzwCf///ARt9i/6m/oJ///v9w30Ba/5396PsQBP8RYv/yAAb/kAj/+hAN//jf7P/lX////2Bf/a7vrf2Zm/f7zxH////Rhc8A/2ZvwEHPAP8AD8AAzwD/AA/AAM8A/8zPwADPAP///8AAzwD/Mz+g"],[1.045,"ADsgCnAAAAA/UA9wAAAAPwBvQ1sQAD9EjZneQFmv7v8A+QAmz2i3d+EAAM8IQd6AAAP/eADfUAAF//UK2ftgCo+GnRCv+g1fK/pmr6B4P7b6Zq0QkT8Q9gBsAAA/APYAbAAAPwD2AGwAAD8A/czcAAB/APYAbAAAeQDRAEQA"]],"挡":[[1.021,"AOYAAD8gAAD2B4A/MIsA9gnRPzDqI/gz9D809M//89o/O8Ej+DGHPzhAAPYCM19TMQD2Gv////UA+tiZmZn2FP/iAAAA9r/6IAAAAPbK9gLMzMz2APYCzMzM9gD2AAAAAPYA9gAAAAD2APYCMzMz9nz2DP////Zv4gIzMzP2"],[0.975,"AMkAAC9QEADJBVAPAHUAyQfRDwDJZtti5Q8C5P//9skPCfBm22KcDx2AAMkARA8aIADJKszPzMoAy/+pmZm5N++gAAAAaf/7AAAAAGmV2QfMzMzZAMkH////+QDJAAAAAGkAyQAAAABpAMkDMzMziafpD/////mf4gAAAABv"],[0.978,"AP4gAL9QIADsAWBvMOYAzAv0bzT7QdxH92868f//9vtvTbCp7qRCbzQQAMwFmb+plADMCf////YAzuRmZmj2SO/gAAAD9u/9EpmZmvaa3AP////2EMwAYAAD9gDMAAAAA/YAzCmZmZr2Juw/////9l/4FmZmaPYJgQAAAAL2"],[1.023,"A/wBIJ8wUgP8DbCfMM4D/A30nzT7ff7H9p8795//8Pyfb9BI/WClnzZwA/wKzO/cxgP8Xv////kD/vqZmZr5fv/iAAAD+d/+ImZmaPl7/Ab////5A/wG////+QP8AAAAA/kD/AAAAAP5SPwMzMzN+Z/7D/////mP4giZmZr5"],[0.955,"AJkQAGtAAACdRABvQKIAmQtwbwT7AJkm9m8I0Znd3b9vD2Cqu2Z/b3sAAJkASW9xdACZCtzMzP4Am8kQAAD5J/5AAAAA+e/ZAiAAAPl0mQbMzMz5AJkAAAAA+QCZAAAAAPkAmREAAAD5RrlNzMzM+Sv4AAAAAPgE0QAAAACR"]],"抵":[[1,"A/MAAAATgQPzATWb3+QD8wv//+cgivp81inAAO//7MAJwAAl9SzACcAAA/MMwAnAAAPzLOzO7MoD+ez////8Ff+8wAbwAN/3HMAC8AC48wzAAPIAA/MMwADWEQPzDMBhuD0D8wzC2J5PA/MN/Y9Pra3yD+cee/vPsAcgCIHl"],[1.05,"APYAAAJ9kAD2Ajed/YAA9gn/34EAIPYZoy9gAJ//+ZAPYABG+mmQD2AAAPYJkA9gAAD2CezP3MUA+vnZndmWFf+pkAmQAK/6CZAHoAB39gmQBvAAEPYJkAfyIgD2CZC59m0A9gmr9oprAPYJ/shf2Xv2CdRPrfeP9AQABICQ"],[1.022,"AqgAAAAVIAP4BWZr31AD9gz//9ygA/YM2Y8QAJv9zJBvAACf/8yQbwAAA/YMkG8AAAP2DOzfzMUD+6zs39zmCP/MkD9gIf/7HJAucADe9gyQDJAAQ/YMlCrwAAP2DL5X8kAD9gz/lfurSPZO9+uf+n/2TmDMLvYekQUAhwWQ"],[1.022,"A/kAAAE4UAP5AGa9/+AD+Qz///yCff6s+57wAJ//zPAM8ABa/XzwDPAAA/kM8z3zMQP5TP////gD/8z////4S//M8zr0Mb/7HPAJ8wCe+QzwB/MAA/kM8AP5UQP5DPBk+q0D+Qz5/b7rSPlO/6+f+Y/3P9hPnvZvsRcQHUXR"],[0.955,"AJcQAAADEACdQAAEr7AAmQa538hgAJlI9z8AAJnd/vAPAACmu2rwDwAAAJkG8A9QZgCZW/mfuf8AnrfzP4MzW/sG8AlwAP3ZBvAJkABCmQbwB9AAAJkG8Ev1BwCZBvTyuUkAmQb/kH+pdukI+dod+Sv3BuBfYu0EsQAgChAp"]],"御":[[0.939,"AYEuYAAAAAX1XyAAzMsI4I/Mxf//T4Lr3ZTzP90l4pkA8z+ziGCZAPM/EdjM7sfzPwby///88z8fwACZAPM/v8C1mQDzP/nA9p/28z8WwPaexPM/BsD2mQDzPwbA9pkC818GwPq97Pn/Bsr//rX1ZAbHuVIA8wAEcAAAAPMA"],[1,"AHodMAAAAAHYPzARmZkK4Y/c2Pq/r0H73ZXzb7c10ZkA828QrVOqMvNvAfj///nzbw3QAKkA829/wJSZAPNv/cD2nsfzb1PA9p/5828DwPaZAPNvA8D2mQDzbwPA9pt3+K8Dwv3/+f/3A879thDzAAXCMQAA8wAHwAAAAPIA"],[0.978,"AHkZsAAAAADfTqACzMwH+C//+v3vLrGP//z2n79i25kD9p9IboSZA/afANzf//z2nwX1zv389p8O8wCZA/afb/Orm2f2n7/zy5/89p9J88aaNfafBvPGmRT2ngbzxp7b/ekG9d//2P74Bvr/kxP4gQb1ggAD9gAG8wAAA/YA"],[0.978,"AIEvgAAAAAX4X5AFzMwK9b///f//L9Pv///4/594+/8G9v+NvIH/Bvb/Uv+p/5v2/wj6////9v8f9Gb/avb/v/Oq/wb2/5/zzP//9v9+88z//fb/DPPM/wb2/wzzzP8K+v8M9N3////+DP3////99Qz8/cYW9gAK9TEABvYA"],[0.955,"ABpH0AAAAAB/WdAAIAAB1gmTmtm7CKQO///73U8vu2kA9pmyT8dpAPaZII2BaWb2mQH37N7M9pkI9nhpAPaZHvZuinT2mbT2aW/49plg9mlpAPaZAPZpaQD6uQD2bb/Z/fcA/f/YRPagAPqTEAb2AAD2AAAG9gAA0QAABLEA"]],"韧":[[0.939,"AD8AAAAAAAA/AAWZmZlmj3ZJ////////kAPwPwA/AAEj8D8TXzMWw/A/b///aMjwPyaPZi2Z8D8APwBvObA/zN/M2RqQP5mvmvAMgI8APwPwP2CfAD8I8F8QnwA/CdDNAJ8AP42V9QCfAD/dTbE06QA/IY8z/+UAPwAXATUg"],[1,"AD8wAzMzMwA/MA////9839zHmvq/n///8APzbwA/MAST828TX1Mm8/Nvb///ltPzb0mvqVjD0W8APzALpcBvM19TP1nAb/////oKsG8zX1P0D2BtAD8w8C9AaQA/NPB9EMkAP7/h+ADJAD+MSuEj5AA/MH+gvfIAPzBNAHlQ"],[0.936,"AFowAAAAAABvMAAAAAAQbzAp////////ls3973m/qVAG858AbzAIqPOffN/cKffino2/r0mmwOkAbzAPlsD5Zq+Gj3jA+f////IcsPkzj1rwDWD5AG858C9g+QBvWuB/MPkAb9+S6xH5AG+oTfea9gBvMN9Qz9IAXiAXAGQQ"],[0.978,"AG9gAAAAAABvYArMzMxZv7mf////n///95v6/0avpmI88/8Gr6Yp/PP/b///bfzz/0///4+s8/8Ab2B/jMD/zN/c7y7A//////YPsP8zj4r2X2D/AG9p9c9A/wBvafLtEP8Ab7/5+QL/AG////Rq+gBvpY+l//cAb2AaEpmB"],[1,"ADtAAAAAAAA/UAAAAKIAPzOPztz7fN/eswxg9yaPhkAMYPYAPzcRHGD2XN/fdlxg9gZPMAacYPYAPzEonGD2ia+tv10w9iNfWnkfMPYAPzlgDzD2AD8+YF0Q9gA/32DpAvYAP1sE4hTyAD8wbjfe8AA/StQAX3AAOigQACUA"]],"坚":[[0.979,"AAnAAAAAACUJwszMzKBsCcK/mZ7AbAnAL0AfUGwJwAqwfiBsCcAF+PkAbAnAAL/hAGwJwAjv+ABsCcb/tN/nRwnK9xAZ/wAHgYkAABQAAACfAAAACszM78zMwArMzO/MzMAAAACfAAAAAAAAnwAAAP//////////////////"],[1.051,"AAnAAAAAAE8JbP///9AvCWXdZm+gDwlgfiBfIA8JYC6QygAPCWAF+/IADwlgAd9QAA8JYCn+9AAfCWTfpN9ySQm75xAb+wAFcscAAYUAAADJAAAACf//////MAVmZttmZiAAAADJAAAAAAAAyQAAAMzMzO7MzMf////////5"],[1.023,"AyP7MzMzMA+j9v////APk/b////AD5P2C9BPgA+T9gfyrxAPk/YA7esAD5P2AK/1AA+T9gLP+1APk/jf+t/7DpP33XEo9AABYv4AAAACMQD5ATMQDP3M/s3/YArMzP7MzFAAAAD5AAAAkgAA+QAAVf////////nfmZmZmZr5"],[1,"AAvxMzMzICYc8////8BvPPL////Abzzwj6OvcG888A/07yBvPPAI/fwAbzzwAf/0AG888V3/+yBvPP3/+v/qXCz1+hBL+AAHkfwAAUQCMzP/MzMwDP//////8Az//////9AAAAD/EAAAAAAA/xAAAP////////3/////////"],[1.048,"AACFAAARAAEgzjMzWwAG4sn/me9QBsDGDhHbAAbAxghF9AAGwMYE7KEABsDGAO4gAAbAxgX/sgAGwMZOd/7GBsDN5QBu5gaAyJ0QAiABAMSdEAQAAjMzqjNeEAbszO7MzIAAIACZAAAAAAAAmQAAMTEAAJkAAejdzMzuzM3+"]],"精":[[1.021,"AGwAAAmQAEVsSrzO7Mp8bGyZndmXbWxsEzujMU9st1////UubMQTOqMxJI00/////8///GZmZmZZ7pUmZmZhAP8wb///8wT+0m8zNPML3OtvzM3zb3xeb2Zm89tsE2+ZmfPEbABv///zEGwAbwAA8wBsAG8ASvMAbABvAG/S"],[0.976,"ALYAAD8wAHGWd5mvqZWolsqpr6mVjJbDYj8xYG6Z0f////IamKAzX1MwfO3MzN/czJ//+GZmZmYB+hCZmZmQA/+A+5mb8An90fpmavAftrn9zM3wfZZU9gAG8OeWAP3MzfCwlgD6ZmrwAJYA9gEW8ACWAPYF3fAAtgD0Aplw"],[1.022,"AI8gAD9gAAA/EkaPpmJtT2/v///2T29uI1+DMQ+fyJ////AFT0RZr7mQWa+Vma+5mY//+f////8AzyB5QzVxAu/kn///wAf/3Z9ma8AOr26fzM7Anl8Rn8zNwNs/AJ9mbMAlPwCfzM7AAD8AnwAKwABPAJ8An8AAfxCPAH9g"],[1.022,"AM8AM1+jMQTPWv////ecz87M3+zHjM/MRo+2YG//5p////BP/+UjX6MwWu+d/////5///f////19/8VZmZmQBP9Qn///8Ar/4p+Zm/Au//yf///wr/+7n8zN8P3fQp/MzfCFzwCf///wQc8AnzM68ADPAJ8Av/AAzwCfAI+g"],[1,"AFgQAGkQAABuIABtEXAobCiZvp30D3yPlY03MQzcypm+r0AMv9HGrWZwa6/YQGwB5qzuy9zMzMoA7mCGZmsgBP3am2aPsAv8rJtmj2AffBKezN9geGwAmQA/YNFsAJ///2BgbACZAD9gAGwAmQaPYABsAJkI7yAAVQB0AKcA"]],"英":[[0.98,"AAPzAD8wAHma+pmvqZfP///////8Vmj4Zo+GZQAD8pkvMAAAJGOqNkMAAO//////AAD9zO7M7wAA9gDJAJ8AAPYAyQCfAGb6Zttmv2b/////////VmZu7eZmZQAAT6b2AAAABfwQj4AAAr/hAAr9Qa76IAAAjvxqMAAAAAKa"],[1,"AAPzAJwAADM19TOtMzP/////////mZr6md6ZlwAD8+icAAAANJTYeDIAAv/////8AAP6mfuZrAAD8wD2ADwAA/MA9gA8AJr6mfuZrpn/////////MzM9/1MzMwAAXzvgAAAAA+0C60AAAV7BAE/oIM37MAAE3+zecAAAAAfp"],[0.957,"AAHbAG9AAAAAxgBvMACf///////9n//+mb///QAAxll/MAAAAFKfFhAAAKzM78zKAADOzO/M7AAAzACaAMwAAMwA2QDMAGbdZvtm3WT////////5eYM6/9M4lQAAT7f3AAAAGf4gz6QgSN/lAB7/52/7IAABrvYLQQAAAAJx"],[0.957,"AAn2AG9gAGZr+mavpmb/////////mZ37mb+5mQAJ9plvYAABMzP/MzMABv//////AAb9zP/M7wAG9gD/AK8ABvYD/gCfAM39zf7M78z/////////mZmv//qZmQABz6j8IAABXv4gz/kQjf/lABr/2L/rIAAAjvtKQAAAAAKU"],[1.023,"AADIAMkQAAAAygDNEGAmZtpm3Wb3Jmbaht1mZAAAxprMAAAAEaKbdBAAADtmu2bGAAA/qf2a+gAAPzDZA/MAAD8w9wPzADNfU/g19de////////7EzM62YMzMgAAH3LzAAAAAJ4QrmAAAC3yAA3+lRXrIAACv/bZQQAAABeA"]],"减":[[1.021,"EQAAAAyoEMoAAAAMrHCvEGZmbbvSHaD/////9gji+DM8ozEB4vdmWZBQAAD5/8mh8wAA9zMpw9EAQPfMuMjAAOb47PbLkAL09sD27kAF4vbA9P8QCrP2wPP7ES5U1Oz3911fKbEzTfxurR2AAK9ffOhfIAnoHOtSKwAHcAP1"],[1.05,"EgAAAAmfQI0AAAAJm9FPYoZma7f3Ceb/////+QL88AAGkAAAZvWZmpCQAAb3zMuV8AAG8AAG5tAABvdmuPeQAJf57PL6YAH76ZDw/yAH9pmQ8N0AC6iZkPC5AE9pmf/6/QmeDWm2fd9P+F9VcK4er5SNAAj0B/0AiAANgAC1"],[0.979,"AAAAAHlDEAAAAABvb0AHEAAAbw1Ab1j/////8B+J//////AM6cAAbwAAB9vKzL8KcAEWy5mvXdABFsIzTm9gBtjM/5yvQArZzKuc/RAOiaxpmvoAX2ucu5T0AI9PnP+r9yLtT0yJ7/2eS68UJPxf+wLrAG/RCPcCpAAHMAFx"],[1,"EgAAAA+lILsAAAAPvoC/UpmZn97lT7P/////+Q33/szP7MYH5fm8v8FQASP5///F9gAD+ZmKxvQCVPn/+d3wBfj5//n/0Af4+fb2/4AM9vf29v9AD8Tz+PH9cl+p8//7/J6PXPBm3/6/716gBf/f7+uPcAn7LvglGxACoQXU"],[0.977,"AAAAAD5RAAAAAAA/jSCLEBAAPw+hH6CxAD8H9wn8//////8GqvMBLQAAAFn4as0HIACj+WZtauAA4vhlfG9wBPD57tqPIEug15nJ/gCOkcaZw/sCCZa2u8P2CQ88lv/H/AsfniaEXn+JH70BEdkN+QThAU1wAe0JIBuSAAAp"]],"免":[[1,"AACeIAAAAAAE/ZmZQAAADf///2AAAJ+GZs9AABr1AAXnAAC//MzO/Mxwif3M7szPkBHzAMoAD5AA8wDJAA+QAPUz2jM/kAD//////5AAmZv7+ZkwAAAetvAAAAABnkbwAFoACfcG8ABvAr+wBvEAfY74EAX9zOuuUAABj/+i"],[0.952,"AAB6AAAAAAAC6zMyAAAACf///iAAAH9QBPcAAATrEBqwAAAu/czf3Mwgjvhm22Z+MBTzAMkADDAD8wDJAAwwA/Uz6jNOMAP//////zABMzj60zMQAAAuicAAAAAAfxnAAFwACOgJwABvFN6ACOMzrt/mAAX///iYIAAAMzMx"],[1,"AACqUAAAAAAB/5ZmUAAAG////5AAAJ+TM98gAAr5AAT3AACv/czO/cxQjf//////YAT4M94zX2AD9gDMAD9gA/pm3WaPYAP//////2ABMzj/0zMQAAAN3cAAAAAAb6zAAFAAGf4cwADLJ9/SDNAG6W/7IAr///UJUQACmZlQ"],[1,"AAHfEAAAAAAJ/2ZmQAAAf////5AABO+5mv9wAC78ABv7AADv/czf/sxQb///////YAj4M/0zj2AG9gb4AG9gBvpq+mavYAb//////2AEmZ//+ZlAAACPvPAAIAAE73zwALoAbvoM8AHZKO/RDPho+e/7AAr///dOUQADr/+h"],[0.955,"AABNQAAAAAAAj1ACAAAABP2Zv0AAAAvTM/1QAABPIAiwAAAB2TM/UzpAC/2Z35m/kJiZAJsAb2BQmQDpAG9gAJoz+DOPYAC9m/3Zv0AA1gjpkCQAABAOiZAAJQAAjymQAGYAAdsJkABpAC3RCbQEvifoAAb///u3IAAAMzMx"]],"加":[[0.959,"AA8wAAAAAAAPMAAAAAAADzAAJmZlJm+GYm///8////ZtZq95n6n2bABvAF8w9mwAbwBvMPZsAG8AbzD2bABvAG8w9mwAbwCcAPZsAG8AqgD2bABvAfgA9mwAbwXzAPZsAG8L0AL0bnavX3I582///74c/6FtM49mBZcQFwAo"],[1.026,"AD8wAAAAAAAMMAAAAAAADDAAWZmZRm2GYp///5////adM49Zr6nmnABvAD8w5pwAbwA/MPacAG8ATRD2nABvAJwA9pwAbwC6APacAG8A9gD2nABvAvQA8pwAbwfiBPCcAG8NsAbwnTOPb0QI0J///+4dzpCdM4/UB5kgnABN"],[0.957,"AD+wAAAAAAA/wAAAAAAAP4AAAAAAAD9gAHzMym////lv//lc39z5bzD5AD9g+W8w+QA/Y/dvMPkAP2P2bzD5AG8z9m8w+QBvM/ZvMPkAriP2bzD5AMwD9m8w+QL4A/ZvhvkK9Anyb//5X9J+8G9T+79R37CvMP8ZAKkgWBAz"],[0.978,"AG9gAAAAAABvYAAAAAAAb2AAWZmXRq+mZM///5////nP3P+f///5zzD/AG9j+c8w/wBvY/nPMP8Af1P5zzD/AM8z+c8w/wDfM/jPMP8A/RP2zzD/BPwE9s8w/wj3CfbPMP8O8wn2z6n/b9Vu9s///99b/+LP3P9dGf5QeSCZ"],[0.977,"AA+QAAAAAAAP0AAAAAAAD4AAAAAAAA9gQJkz2XzP3Pedmd0mb6b3mQCWAA9g9pkAlgAPYPaZAJYATyT1mQCWAG8G8JkAlgB+BvCZAJYAmQbwmQCWALgG8JkAlgH1B/CZAJkG0QugnszpDWv/kJsAuUsAviCZAJaxAEIAVQAg"]],"成":[[1,"AAAABvDlAAAAAAbwr2AAAAAG8B1wCf///////wn2Zmj6ZmYJ8AAD9gAACfAAA/YIsAn5mVLnDqAJ///AyS9wCfAMgLl/EAnwDGCeywAJoAxgT/QADJAPYC/QER2DX1B/0Dw/bv4m7/JffwVkT+LtjusACOswX/ilAAexAAey"],[1.025,"AAAABdTkAAAAAAPAvzAAAAADwApwBczMzezN3APWZmj4ZmYDwAAD8wEQA8AAA/MH0APszHHTDKAF///AyQ8wCcAJwLp/AAnACbBv2gAJwAlgT/IACaALYD/QAA+LnmCv0A1PXMsp5+hPfwACv4C/3u0ALvgQG/iEAApAAABw"],[1,"AAAAD9K0AAAAAA/C+wAAAAAPwLsQBczMz+ztwAb///////AG8AAJwBAABvAACMB6IAb5mVbinkAG//+W87wABvAMkvf4AAbwDJDu8wAG8AyQv+AAC+AdkG9wAA3I/2LvsFBPhcdN6/fNj0AG73He6osACfYALvcBAAFwAAWh"],[1.022,"AAAACfTXAAAAAAn4/kABMzM6+J9yBv//////+Qb9zM39zMcG9gAG9gAABvYABvYOgAb9zHb4L8AG//+Q/H9QBvuvkP2/MAryP5DP+wAM8D+Qr/cADPA/kG/xYQ7s34LP8M1Pu/5N//nrj2SX3+f/+e4gCv9Qv/VLAAPVABiA"],[1,"AAAAC5YgAAAAAAmm5AAAAAAJkuYgAIEACZB34gDP//////kAxgAJkAAAAMYACZAVAADINZegf4AAy5328K4QAMYJkvHYAADFCZD39AAA8wqAv7AAAPMPYG9ABwTHf2DvoAsHqO8p6fY5DTC4jTG+2XoAHKIAGvqRABIAAAF6"]],"冷":[[1.02,"EgAABfQAAJ0QAB3sAAAukABeb2AACPID6AjzAADIHdER7iAAQ71bkU7UAA70BvkD/QAHQACrAEUAAGmZmplAAFjP////YAC6IzMzrhAB9gAAAvgACOEFsh3hAAuwBf2/QABPUABO+gAArgAAAt4gAKcAAABN4QAAAAAAApAA"],[1.024,"AAAACFAAAEcAAB3RAAB/YAB/1wAADbAC+G8gAAL2Hbcb9AAAgq9eod5wACv1B/Ud+gAvQAC3ALkAAnMzczUSAGj/////gACZAAAAf0AB9gAgAdgAB/EF4QrhAAugBNtvQABPYAAv9wAArgAAC/EAAJcAAAHYAAARAAAAiwAA"],[0.979,"AAAAB9UAAAEQAAv6AAAugABf/gAADfQAr16QAAb7BfkK9QAAux3ko+5QACKfVfVO+AAI+gD7BvcBgMQzuDNgA/fP////wAf1rMzM/6AO0AAQB/oQX6ABti7RAN9AAu+/YADdEABP+gAAKgAAB/sQAAAAAADPgAAAAAAAThAA"],[1.022,"BQAACPcAAK5AAC7+AABv0ACvv5AADfYF/R31AATrXvcl/lAAde+b0Z/mAA/7C/oL/gAJkQHtAZcAAHmZu5lAAIjP////YALurMzM/1AE+QAABfsQCvUD0i71AA7wCv7fkABPsAG//QAAj1AAGf5gAN0QAACP8QAVAAAAG5AA"],[0.956,"AAAACFAAABAAAB3iAAC7EBBP1QAAT6KAjVwAAAv3MuULUAAEjRjSB+UAAEstbFCvcQCHigriHfsA59EF9AGgBfwwAXFXADqRjczN/0DfcBEABfUQDzACAB1wAA8wCbKKAAAfkACP4gAAT5AAG/gAAApAAAHfAAAAAAAAfgAA"]],"却":[[0.958,"AAnAAAAAAAAJwABMzMwma9Zkb///n///+W8An0Zr1mRvAJ8ACcAAbwCfAAnAAG8An8zO7MyPAJ//////nwCfAH8QAG8AnwC7KlBvAJ8C5x2QbwCfB/AJ8W8Anw6wF/dvA69vqt/5b1/9///Yv28MxGZTEH6PAAAAAAASbwAA"],[0.951,"AAbQABMzMwAGsABv//8ABpAAbTOPn////GkAbxZq5mZpAG8ABpAAaQBvAAaQAGkAb5mb2ZmJAG//////mQBvM1+DM3kAbwBvC0BpAG8AqwugaQBvAuQE4mkAbwqxaPhpRq9f///8aZ/7XsdgPokWQBIAABKJAAAAAAAAqwAA"],[0.913,"AA/yAAAAAAAN0ABszMwTOqMxb///b///9m+Dr0md2ZRvYJ8ACZAAb2CfAAmQAG9gn/////lvYJ/////5b2CfAH1AAG9gnwC/RCBvYJ8E+1+Qb2CfC/QK8m9m76+4nftvr/m//9zvr2pgWVMQR39gAAAAAAB/YAAAAAAAj2AA"],[0.978,"AAzwAAAAAAAM8ACszMxJnvmVz///b///+c9T/1zO/MfPMP8ADPAAzzD/Iz3zM88w/+/////vMP///////zD/M4+DM98w/wDfSaDPMP8C/R/wzzD/B/UJ988w/w7iW/nPiP+f////z7/7r//53+9ZlHxlAI3fMAAAAAARrzAA"],[0.955,"AAbUAAAAAAAG9wBWAGIABvAhb5n/Bmr2uG8z+gv///tvAPkABvAAbwD5AAbwAW8A+TM481+vAPnZm9mZvwD5AAj1AG8A+QAOmgBvAPkAiwfRbwD5AuQn+G/M+A3///9vK/YO2mB+bwWgAhAAEm8AAAAAAABvAAAAAAAAbQAA"]],"缩":[[0.959,"AHQAAFsQAAH6AzOPUzMD9A//////CfAPhmZmjx2Cj3sjM15PSOOen//8zq6g2lndl///RPYT2jFR2h32n//8AvRf9p6Z7AvRufacAMxvv9L2nTPcz9cw9p///FQQAPadM9wAB6D2nADMWv/Q9p6Z7M7IEPaezOwiAADlmwCs"],[1,"AKUAAOcAAAD1EzOtMzMC8z//////CNE/mZmZnw9pv2+ZmZ9+Pbyr3O7I7v4g1xDEAan6AvQi4wEB9Qjw///5CrAu8Ppm2U9YvvD2AMm//mLw+mbZWTIA8P//+QAAUPD2AMkCfcDw9gDJzv1A8Pgz2dkxAPD///kAAADw9gDJ"],[0.978,"AHQQAL8wAADeJiBvUGQB9Q//////COIP2ZmZ3w6nf61AAH5fSvnf7MzOv/+B2639zJ2+KPYD9QAA6D/2evqVB+Ku9s//+S63gvbMAPmP/8D2zWb5V2ZQ9s//+QABYvbNM/mZ//b2zTP5r/qB9s//+XYAAfbNZvkAAAL2dwCV"],[1,"AHUAAJ0QAAHfBmb/hmQE+w//////BvYP6ZmZ7w3kf/kzM90PqPXf///4n77w/az+x9//l/cC+gB87072n//5Au1v9p//+Qr4v/afA/lO//j2n2j5n/6g9p//+X2CAPafmvkAJ9P2nwP5bO/z9p/N+Z/9gfaf//l5QQD2nzX5"],[1,"AGEAAOgAAADqASCsABIE5AO5vZnZCLQogzM4+Qxb7/UAB5AeLZv9mZn53t4i9ZijM4rlCYEKURAS0Q62rYrQGoevlvZr0G/5vZbwCcAqFImW8zrAAAUplvmdwABJ6ZbwCcC/61mW8AnAqkAJlvzOwAAACZbwCcAAAAlUcANQ"]],"移":[[1.021,"ADSqAG8gAFz/6gPvmZJrvyAd///zAG8B72ALsABvAeqhXlCs38si+uoAv//+AK/RABPfQ4v7eAAA/5L+cu0ABP/mUE37mRy/jijuzO+Pfxvv5QDd628C6IUH9bNvACDOfqEQbwAAT/4QAG8AF++xAABvCd/XEAAAbwfYEAAA"],[1.024,"AAKUAIUAABOd9wHaMyBv/zAH///gBG8Af1ALkABvB/tQTiB8386H9+gAWd+VAJ+xAADfQAX/sAAB/9OfvdMxB///96//+wvPVAf5mdmObwK/kATy6G8N6vgeoIFvBCBf3RAAbwAADfIAAG8AFd1AAABvKt+xAAAAb0/VEAAA"],[1,"AAAAAKUAAAACtwL+AAAp3/4I+5mgD/+DLv//4AQ/Ma9QL4AjX1Xo990Qn///IK/3AGzv3BW/oAAArzff/9AAAu/X6q/ZmAj/3iLv//ke711N5AT3v48y77cI8as/MHV/f6ABPzAADP4gAD8wBI73AAA/Ov/9YAAAPzT9gQAA"],[1.022,"AznmAK9AAH//+wb/3KBv/6V////AE681/7OPwCOvVv/i31Cf//t5/fsQn//8A//hACTvVs//tAAF/7P+qv0yC//5RJ///k//75////+/337/5Tr6658y6+ZO9ZSfMCHu76AgnzACr/0QAJ81zv+yAACfTf/oAAAAnyfZIAAA"],[1,"AAAlAMcAAAAa7QDrAAAZ/7YH9DigRF8wC6mv4AA/MG+gvyAAP0jY9egArN/fgO6hAABvMALtEAAAv4COvkAAAP/vgt5D1AXvfwX6nfsOXzUtoRvgXT8x6ehfUNE/OUDL7QBgPzAATuQAAD8wAt5AAAA/Q56hAAAAO2lyAAAA"]],"动":[[0.979,"AAAAAAzAAEzMzGAMwABv//+QDMAAAAAAAj3TMgAAAAz///4AAAAHnum/iZmZgQxgb/////MOYG8z+jMxD2BvA/NEAA9gbwfxvQBfQG8K0H8gbiBvHYAfoKwAb19Fv9H6AG3P7/n69ABszsYQvuAA3CIAAJ9Uu/gAAABqBP+R"],[0.975,"AAAAAAbzACmZmZIG8wApmZmSBvMAAAAAAAbzAAAAAAz///8zMzM7zf3f////+QbRb5nvmZUHwG8AyQAACcBvAuVOIAnAbwPzL1AKgG8I0QqwD2BvDrAE0V8Qai/Z3/PLAKm//sjd9wDJfFIAPeEB2AAAAJ91zfMAAACLBK6Q"],[0.978,"AAAAAA/RAAAAAAAPoAAP//9gD2AAD///oA9kZgAAAP////4AAACpn7n5mZmZUB8w+f///5BvMPkQzRAgbzD5AOoCAG8w+QT0nxDMAPkI4k9g3AD4HrSfofkD9r////r0A/aP1yLf4AT2RxAF7zXO9AAAX/sB39AAABiRAHkQ"],[0.978,"AAAAAE9gAGzMzGBvYACf//+Qb2AAIzMzJq+mZAAAAA////8AAAAP////mZmZkG9g//////BvYP9q/GZgb2D/BvZHAG9g/wz17gDPQP8O4r9Q3zD/T7B/ofwA/n+77/j7APn///7/9QP539g0//Nq+UEAAP9W//YAAACdFf+A"],[0.955,"AAAAAGsgAAAAAgBvgAATMz2QbyAAT5mZkG8AAAAAAABvAIQAAACdv5n/ZmZo9Y8z+KzP3MVvAPYAX4AAfwD2AI60AJkA9gDobiCZAPYH4A6Q2QH2C3Zu8vcG9o//uvjwBvZuggW9cAb1AgACu2zN8AAAW4ACv4AACrIAAEcQ"]],"防":[[0.958,"MzMxAL0AAP//8wBfEAD4Oedmj6Zk8wqs//////MfVWu2ZmbzXyAJkAAA86sAD5AAAPTZAA/ZmZDzrhAP///w8y9wD6Zq8PMLsF8wBvDzCMB/IAbw8wnArgAG8PjPs/gABtD3+Tr0AAbA8wBPgAANwPMA3hBMz3DzAOYALvkQ"],[1,"WZmBBPEAAJ//8wL2AACYOtEAqwAAlgvszO7MzJYuv/////+WqwAPAAAAlvcAHwAAAJaNEG/MzHCWDJBvmZ6QlgnAawAHkJYIwKkADJCWBcDYAAyQl87A9gAMkJZmSvAADJCWAC6AAC4wlgG/ERBPMJYb+Abc7RC4C3AEnaUA"],[0.978,"AAAAALsAAHzMxQDdEACfzvIAviAAnwv8zN7Myp8/j/////6fX0M/ozMyn8wAD5AAAJ+tEA+2ZmCfLqAP///wnwrgL4M90J8I9m8wDMCfCPZ/MAzAn+/wrwAMwJ9/kfoADMCfEgj2AD+wnwBf0Fa/YJ8C71Bv/iC/AXoAHZQA"],[0.956,"mZmTAL9AAP//+QCvgAD/zv2Z3+mX/wz///////8Pus79zMz/X5AM8wAA/88wDPMAAP/vIC79zMX/v3A////2/0+wP+md9v8M81+wCfb/CvWPYAn2/z7430AJ9v//9/0QCfT/3H31AA3w/xCP4hZ/8P8A/4A//4D/AKsQHfsQ"],[0.909,"IAAAC1AAAOZqgAj1AAD6beIC+AGB9i60AJEI+vacj//////21AAPYAAA+OIAX2ACAPaqEG+Dj4D2HYBvma+A9grAfwA/MPYJwMoAPzD7nrDoAJ0Q+N9y9gCcAPaXCvAAnAD2AC5QAMsA9gHNF4fpAPY8gACv4gDUpAAAGUAA"]],"效":[[1.02,"AD0gAEkAAAAfUACNAAB8z9zCnAAAr///876ZlgBhMgHf//wC5b0k9T2CCOA/iPENYC6gB+7zD2CuEDZP6U8AiHCcG6tuAAT72QBPugAAj/UADvUAAB30AAzyAABP/RAu9AAC7V+hzq4gLfIGS/Uusb9wAb6AB/t3AAG2AACK"],[1.024,"AEoAAGsAAABfQABvAAAiCrAgegAAn///9pkAZCaXaWL///kA9k8R9zqiBvENh/AJcA2QBv3wD2CPQGvv5h9QSeaKJ5hvAACP9gBvmQAAC/IAD/UAAAr1AArwAABfviAu9gAA2y+A239ACeIGTeIu0q9ABu1ABN6ZAATUAABK"],[0.979,"AAnAACpwAAAK4gA/kAAAB9QAbxAAj///9t+ZlY////j///kAcSUI56+EA+qOXbBvMAzhG/iBbzCfgEXl9W4gnaJuIPaMAAjt3QDMqwAAX/cAfvgAAA34AE/yAAB/30Au9AAE7S6yz/5gXuIGjfhv+m5ACv5gCPYCAAPUAAFw"],[1.022,"AJ9wAH9AACaftmLPEACf///23zMyn///9v//+QKiaQT///kF+N9X+D/SDvJP3fYfYG/QG//4b2DuUKu//Y9ATeTfHa+/MAX/+wBf/AABv/YALvoAAE/6AB30AAC//2CP/RAJ/p+3/u+gr/gbv/ZP9r+QAv+QCPtJEACpEAG0"],[1,"AC1QAA1QAAAK4ABfYAAABeBxfRAAdmi3+MoAoEZmZmT5AvgAqJsU/N/MAOodt6A/AAfRJ/2QTwANQJ294J0AesLMktG7ALFt5CDH1gAACvEAbuIAAB38AB+gAABdf2Bv4gAA5R9i6+oQB7EHboB/2HoAF+QACeRAAIggAAEg"]],"果":[[1.043,"A///////MAP6md2ZrzAD8wCZAD8wA/3M7szfMAP//////zAD8wCZAD8wA/hm3WaPMAP//////yABMzOqMzMAIzMzuzMzMs////////xWZn//92ZlAAC+utsAAAAJ9JlPoAAC32CZBu0gjvcAmQB/6N5gAJkABO5UAACZAABF"],[1,"ArmZmZmaMAP9zO3MzjAD8wDGAAwwA/hm2mZtMAP//////zAD8wDGAAwwA/Uz2DM9MAP//////zAAAADIAAAAmZmZ65mZmf////////8zM07/4zMzAAGf2vcAAAAL9cZfoAAE3lDGCu1Bz+QAxgBO/dsgAMcAAo0AAADIAAAA"],[1.045,"AM//////MADP/////zAAyQCfAG8wAMtmv2avMADP/////zAAy2a/Zq8wAMkAnwBvMADP/////zAAeZnfmZkgEzMzrzMzMm////////krZr/v62amAALqn64gAAAv0Z8/9wAV71CfCP/4v/cAnwB/9w1gAJ8AAqIBAACfAAAA"],[1.045,"A///////MAP//////zAD+2b/Zr8wA/7M/8zvMAP//////zAD+2b/Zr8wA/tm/2a/MAP//////zACmZn/mZkgWZmZ/5mZlZ////////l8zN///czHAALe/+0gAAAt9P9P0gAF76H/Cf5Ar/0Q/wHf+o+wAP8AC/gXEAD/AAGB"],[1.024,"AAozMzOKAAAP3N7M70AADzBsAJ0AAA9TjTOsAAAP3N7M7AAADzBsAJwAAE9TjTOsAABv3N7M7AAAbyBsAJdARzMzjTM0+RzM3//szMwAAE6dxAAAAAHobF5QAAAbsWwc/DACzRBsAt/8S6AAbAAK8rIAAGwAADAAAABqAAAA"]],"点":[[1,"AAAAwwAAAAAAAMUzMzEAAADP///2AAAAymZmYgAAAMMAAAAAZmbYZmYQAP//////MAD4ZmZmjzAA8wAAAD8wAPMAAAA/MAD6mZmZrzAA//////8wAXZmZmZoEAfRVQegXjAL0JsG8B+wX3B9EuYH9d0QbzDIAdumAB9AqwB7"],[0.975,"AAAAyQAAAAAAAMkAAAAAAADOzMzHAAAAz///+QAAAMkAAAAAIADJAAEQALzM7szNcADNmZmZnjAAyQAAAAwwAMkAAAAMMADKMzMzPTAAz/////8wAHmZmZmbIAPzTAXwP3AK0W8y5wrRH6BvMMkE5K4wHzB+AK7aAA8wbQBN"],[0.978,"AAAI+wAAAAAAA/cAAAAAAAP7mZmwAAAD////8AAAA/YABGAAAAP2AAAAAM/////9AADP/////AAAzAAAAMwAAMwAAADMAADOmZmZ7AAAz/////0AAFZmZmZlEAdgFQTCLYAN0a8G9wvxX6CfAfoE+N8gn2DsAf57AFkQIgBS"],[1,"AAAA7AAAAAAAAP1mZmIAAAD////2AAAA////9gAAAPwAAAABZmb9ZmYgA///////YAP+mZmZv2AD/AAAAG9gA/wAAABvYAP+mZmZv2AD//////9gAoZmZmZoMAXlSwjCXoAN9J8490/hX9GPU/ka979Qb5H/BO9LEG+A2xC3"],[0.93,"AAAA1wAAAAAAAPsAARAAAAD2AAiwAAAA+5mv8wAAAPgzMzEAIQD2ACIAAJxm+mbdEACemZmZ7iAAnAAAAMkAAJwAAADJAACdMzMz2gAAnszMzOsAAJwAAABzAAFAswhQWyAFYHsE4hrhD2BvMPwD/d9QTzC7Ad/aACkQUQCo"]],"数":[[1.021,"KAyScG0AAD4smLC8AAALjL5AzAAAJ02oMe//9s////P5bbIj/+Uz8wyQB93vZ/YMUJ5cqav6HTDZDJBOrT8wEF8AHD9fAKzfzKEd3QB6+53ACvoAB9EdgAP1ABzVrhAK+gAX//cATr8QAr//ce0dsa7oSu3lBOvaIAAqYABq"],[1.05,"Rw5kcJkAAF8ZaLCZAAAKeY5wtwAAFVutEPpmZP////z///lm39dttm+iBf79P6APYG6bjf/wLxD9L0D48m8Ac48zULeLAP///5CKqACb+Z9wT/QACKBfEA3QAA/72QBP9AAAj/gB2+0QAY/fbeFfoY33Gu9AB/vbQAT0AACI"],[1.045,"ABb0IBuQAAXW9Oc/oAAG9/ryT2AAAof4cG/cxw////+v//kM3/3M6wyiAa/8ovUMYBr4/P/6D2C/p9Kv/w9gBw3RBk9PMFzP7MU/jzBc7871HfwAAKoJ8Az6AALv7pAJ8wABav/1Tv5AAWr7+++/6o//od/mCfcdkwCdQAFx"],[1.022,"GS/Cka8gAB+PyfTPAAAL392wzzMyKq/cou//+W////f+z+dK//6a9w/AGv//ufwPwL+v7d/9D3B9L8Fv/39gE19wCa/fUJ////gd/zCP///2C/0QB/cd4An6AA37n4Ad/RAH7/8gb/+gJ+//6+9e9r/9a/v4CP59UQFEsQGX"],[1,"AAbSIQxQAAcW0tgdsAAItsTkP0AABvbccn0AIMza/My6AeZGv+hl3d/KAO3thdE/AAbXx+vRPwBOF7Gbs5wAtA1wNpWcAFM/h7GK1gDM7s3iPvUAANcLoB3gAAL6jiAd4QAAOv0QfvwgAA7fl/Rf9RXqGO1gCvuJQCyBAAGR"]],"总":[[0.98,"AAhAAAhwAAAK4QAegAAAAvkAjyAAAGa9Z+5mAAD//////wAA+DMzM68AAPYAAACfAAD2AAAAnwAA+5mZmd8AAP//////AAAzM0czMwAFITGrEAtwC5PzT1ALwS5z8w6wV/RfI/MGUvDo3QPzAAfwvtcC/czO4EgRAL///1AA"],[1.026,"AC1wAAfiAAAJ4gANsAAAAucAP0AAAFB3AL0RAADs3cz+zSAA+5mZma8wAPYAAAA/MAD2AAAAPzAA+5mZma8wAP//////MAAzNfUzMxAAAFXvIAEAA8PzK+A/cAqz8wKhGNEfY/MAA6T0fxPzAAjB2+0B2mZuwH+EAK///1AF"],[1,"ACkgAH1QAABfwADfgAAACfgE+QAAAGj3a/hiAAb/////9gAA+mZmaPYAAPYAAAP2AAD2AAAD9gAA+mZmaPYABf/////2AAAzM3czMQADJZT9ECgQX5nxn1B/wG858C+wHfR/OfAHFpb9vxnyAAj1+/8J////0SAzA9///lAA"],[0.978,"AASgAAqBAAAL9QAf4gAABf8Qj5AAAFbfdv+GEADP/////zAAz2ZmZt8wAM8AAADPMADPAAAAzzAAz8zMzO8wAM//////MAB5ma+ZmSAFUpW/QCrQDPb5X7Au8g/U+R30ivd/g/kHJvz9v1P7Zmv1320S////4mICAH///WAA"],[1,"AAggAApwAAAH5QAf9AAAAd4Af1AAACF/AfYgAACaSzqz5wAAj/////0AAG8AAAD2AABvAAAA9gAAjwAAAPcAAJ+ZmZn4AACaM1Mz1QAAJmC0AFQAB2byf0FusQlm8B+GZfguZvANRmDerybwABqgaOoG/Mzf9AEhAZ//+XAA"]],"览":[[0.92,"AACUALcAAA8w9gT4MzMPMPYI////DzD2L7RzMw8w998q9wAPMPa2AL9gAxDEEAAYgAB8zMzMwxAAn5mZmvMAAJ8AMgPzAACfAPkD8wAAnwH6I/MAAJ8D/8PzAACfCvnD8ycAAH95wABPAnv7GdMzr87/gQj///qKUQAASZlB"],[0.976,"GRPzB+AAAC8j8wrTMzMPA/Nf////DwP12RUAAA8D9cIvswAPA/MABewQDwPzAABNIACZ2ZmZlwAA//////0QAPgzhzNcAAD2AMkAPAAA9gDJAEwAAPYA1wCcAAD2Av2gnlEAAC65gABtACe+GaABqazv0wn8zfeLlSAEmZmR"],[0.978,"AiB5BvoAAA7AzQf0AAAMkMwK///5DJDML9ma+AyQzI9JQAAMkM3qTucADrDMQgLfQAixdwAAehAA3/////YAAM6ZmZr2AADMA/cD9gAAzAX2A/YAAMwK/7P2AADcH6+T9WIAVd8vkADfBo74D+Zq+r/9YAv//+VNgQACWZQg"],[0.956,"Exb5B/oAAG82+Qv+zMdvNvku///5bzb6z6jjMm82/f5d+hBvNvqXBP+AACj4MzOOIADP////9wAAz/////YAAM9VlTr2AADPNvYJ9gAAzzb6KfYAAM86/8n2AADPfv/J9qQAWe/vxGL/Br/+b+dn/e//tB3///iP1xAGmZmR"],[0.955,"AQCHAKcAAAignQD9AHAJ4JkH+5v5CZCZC7kzMwmQmU8r1AAJkJmWBfcACZCZkACkAASrqTMz2QAAb5nZmfkAAG8A+AD2AABvAPcA9gAAbwb9QPgAAG8H34D4UgAmD39gYGYAAJ4vYACHAAj0D6Zm7ifcQAr//+q5MAAAMzMg"]],"%":[[1.1,"ApUQAAbAAB7/oAANgACPS/IAL0AA7QT2AL0QAPkB2gD5AAD5AMsH8QAA+QLmCqAAAK4V9C9AAABv/+CfAt+ACMxB+A7d9wAABPJPQfoAAAugbiCvAAAfcLwAnwAAfwDMAJ8AAdsAbzDeAAT1AB91+AAK0AAK/+QAHWAAAplA"],[1.128,"BOtAAAC/IE/u4QAE+ACPZ/YACuQAnwHbAC+gAOoAzAC+IAD5AMwC+wAAvQDMCfMAAI8U+E+hMwBfreKvJv+ACv9i+S669gEzGvSPQfkAAD+QzADbAAC/IMwAnwAE+wDMAJ4AC/IAzRDZAE6gAH91+AC/QAAe7vQC+gAABO5w"],[1,"BfhAAAXzAF//8gAL4gDvOfgAX4AA+gLsAL4gAPkAzALrAAD5AdwI9QAA/QX7DeAAAL+e9k+QAAAd/7CvMAAAAJcB3AX/oQAABfYv//kAAAvxj1PeAAAfkM0QnwAAfiDMAJ8AAdsAzRCfAAj1AI9R3gAu8AAv6/kAf5AACP+h"],[1.086,"Cv9QAB3wAF//8wBfkAC/ffkAr2AA/zn5Ad8AAP85+QX6AAD/OfkL9AAA34v5L9EAAI//9H9wAAAc/6HfQCIAAjME/RfugQAAB/dP//QAAB3yn7v5AABPsL9l/QAAr1DPY/8AAP0Qz2P7AAb6AJ+Z+QAN9QBf//UAD9EACP+g"],[1.057,"B/+AAAHfMD//8wAF/ACfd/kAC/QAviLrAD/QAPwAzwCvcADcAM0C/RAAnlXpC/UAAI/u+E7gAAAb/+GvcBIAATMh/xjeoQAAC/kv//gAAB7iT6ftAAB/gJ8wzwAC7iCfMM8AB/kAnzDPAA3zAF9y7wBvsAAf//kAz1AACP/R"],[1.111,"AFcAAAtwAA3/4gAv0QCP//0Af4AA36j/AN9AAP0Azzb9EAD+AM859gAA/3XvH/AAAH//+2/AAAAr/9HvIAAAAWYU+w3/cAAACvef//IAAC72/435AABvlvwD/wAAzzb2A/8AA/8G/iX7AAv5AP//9QAu0QBf//EAHaAABtgQ"],[0.865,"Bb+SAADfkH///SAE/zDftv9wDPwA/1C/kE/yAP8wn5LfoAD/QN+Y/iAA79n/f/gAAH7/+Y/iAAAEzKXvcAAAAAAL/TrKIAAATvjv/+IAAL/Y/Z34AAT/TvkJ+QAO+h/5Cf4AX+MP+Qn6Ad+gCf9v+QX/QAP//9IJ9gAAKfkg"],[0.588,"Jv+EAABGZv///zABv/P/098wCP+h/yDPMC/9IP+i3zCf9QDf7v8174EAKszKG/0gAAAAAH/1AAAAAATvoAAAAAAa/2AAAAAAf/kAAAAABN/yR8thABr/Ve//9QBf+h39Pf8A/9IP/Az/Bf9wDf0c/036EAb/vv+/0gACv/+x"],[1.25,"Gv9gAB5gAF/e4QB/IAC/FPYArQAAygD4AdoAAPkA+QXzAAD5APkK4AAA2QD4HoAAAM4C9l9BZkBvv/CsCv/RHP9y6E+39wJmBfJ/IOwAAAjgnwCdAAAOoJ8AnwAAP0CfAJ0AAK0QjwCsAADaAF91+wAF9AAO//UABJAABN9Q"],[0.968,"C//1AAAI9Y+17gAATuD9IM9QAM9Q/ABvkAf1APwAb5BfwAD8AG+QrkAA/kCvlfgAAF/Y/S+gAAAI3sTfUjMQABIG947e0gAATrD9GPkAAd8J9gTvAAX5CvYAzwAusQv2AM8BvzAJ9gDPBfgABfwG/S6xAADezeJGIAAAGPtA"],[1.162,"CP+AAAvAAE//8wAugACPEvkAfyAAnwDrAb0AAN8AzAT4AADvAMwK9AAAnwDrHcEAAJ8R+U9RXCBf3fR+KP/lCv+x2y7Y+gEzFPWPYK8AAAjinxCfAAAdsJ8AnwAAT3CfAJ8AAI4gnyCfAAD7AD+h/QAG9wAL//gABHAAAt+Q"],[0.865,"AplwAAAH+z///SAAD/PfUL9wAN9Q/iBfkAf7APwAP7A+0gD9ED+Rr1AA70B/mPoAAI/s7l/iAAAY79W+YjMQACMX+07/kQAATuXuPfgAAL959wP+AAr4GfMB3wAv4gnzAM8Bz1AJ9QHfBfsAB/sF+V/QAAKv/9K/cAAAB5kg"],[0.886,"AY/1AAA/0Av//4AAv3Cf6b/RBP4gvzAP8w/zAK8wD/N/oQCfto/k30AALf//e/gAAATO507hAAAAAiGfgAAAAAAE/iIzEAAADvRu/5AAAF/F7//3AAH+Wvpn7wAK+Az2AM8ALvIM9gLvAI+wCP+e+wP/AADP//QJ9QAABmYQ"],[1.111,"ApkgAAlgAE3d0gAPQACPA/cAPRAAnADJAJgAAPwAzwDyAAC8AMsG0AAAngLpCYAAAC940U8gAAAE/UCpAAAAAAAA5gXuUAAABPAvh/MAAAqQnRDJAAAuMJwAzwAAXwCcAM8AAKkAnADLAALjAF8y5QAHwAAL67EACZAAAFUA"]]};
+ function standard(grid) {
+   let sum=0,energy=0;
+   for(let v of grid)sum+=v;
+   let mean=sum/grid.length*.72;
+   for(let i=0;i<grid.length;i++){grid[i]-=mean;energy+=grid[i]*grid[i]}
+   const norm=Math.sqrt(energy)||1;
+   for(let i=0;i<grid.length;i++)grid[i]/=norm;
+   return grid;
+ }
+ let models=null;
+ function init(){
+   if(models)return;
+   models={};
+   for(let [ch,variants] of Object.entries(data)){
+     models[ch]=variants.map(([a,packed])=>{
+       const vals=atob(packed),g=new Float32Array(vals.length*2);
+       for(let i=0;i<vals.length;i++){
+         let v=vals.charCodeAt(i); g[i*2]=v>>4; g[i*2+1]=v&15;
+       }
+       return {a,g:standard(g)};
+     });
+   }
+ }
+ function score(s,ch,penalty){
+   let best=-1;const q=s.norm||(s.norm=standard(s.grid));
+   for(const {a,g} of models[ch]){
+     let val=-penalty*Math.abs(Math.log(a/s.a));
+     for(let i=0;i<q.length;i++)val+=g[i]*q[i];
+     best=Math.max(val,best);
+   }
+   return best;
+ }
+ const names={战斗等级:'cr',战等:'cr',护甲:'armor',破甲:'pen',控制强度:'pot',控制抗性:'res',控强:'pot',控抗:'res',暴击率:'rate'};
+ const other=['命中率','闪避率','格挡率','急速','生命','生命值','伤害','战斗力','战力','暴击抵抗','护甲穿透','伤害加成','冷却缩减','移动速度','防御','抗性','抵抗','强度','韧性','格挡','破甲值','护甲值'];
+ const vocabulary=Object.keys(names).concat(other);
+ function runs(arr,min=1,bridge=0){
+   let a=[],x=-1;
+   for(let j=0;j<=arr.length;j++){
+     if(arr[j]>=min){if(x===-1)x=j}
+     else if(x!==-1){
+       if(a.length&&x-a[a.length-1][1]<=bridge)a[a.length-1][1]=j;
+       else a.push([x,j]);
+       x=-1;
+     }
+   }
+   return a;
+ }
+ function label(mask,w,g,y1,y2,projection){
+   const ink=shapeMap(mask,w,g.l,y1,g.r,y2);if(!ink)return;
+   const {l,r,t,b,a}=ink,h=b-t;
+   const n=Math.round(a/1.09);
+   if(n<2||n>4||a/n<.88||a/n>1.34||h<9)return;
+   const cuts=[l];
+   for(let j=1;j<n;j++){
+     const ideal=l+j*(r-l)/n;
+     let cost=Infinity,best=0;
+     for(let x=Math.round(ideal-h*.16);x<=Math.round(ideal+h*.16);x++){
+       const v=(projection[x]+projection[x-1])*.8+Math.abs(ideal-x);
+       if(v<cost)cost=v,best=x;
+     }
+     cuts.push(best);
+   }
+   cuts.push(r);
+   const glyphs=[];
+   for(let j=0;j<n;j++){
+     const shape=shapeMap(mask,w,cuts[j],t,cuts[j+1],b);
+     if(!shape||shape.a<.50||shape.a>1.45||shape.b-shape.t<h*.6)return;
+     glyphs.push(shape);
+   }
+   const tries=vocabulary.filter(word=>word.length===n).map(word=>{
+     let scores=Array.from(word,(ch,i)=>score(glyphs[i],ch,.10));
+     return {word,key:names[word],scores,mean:scores.reduce((a,b)=>a+b,0)/n,min:Math.min(...scores)};
+   }).sort((a,b)=>b.mean-a.mean);
+   const win=tries[0];win.gap=win.mean-tries[1].mean;
+   return win;
+ }
+ function rankDigit(p){
+   const rank=Array.from('0123456789',ch=>({ch,n:score(p,ch,.29)})).sort((a,b)=>b.n-a.n);
+   return {ch:rank[0].ch,similarity:rank[0].n,gap:rank[0].n-rank[1].n};
+ }
+ // Compression or tight kerning can join two digits into a single column run.
+ // A split is only retained when both halves independently resemble digits.
+ function separate(mask,w,p){
+   if(p.a<1.09||p.a>1.78)return;
+   let best;
+   const width=p.r-p.l,h=p.b-p.t;
+   for(let x=p.l+Math.ceil(width*.35);x<=p.r-width*.35;x++){
+     let boundary=0;
+     for(let y=p.t;y<p.b;y++)boundary+=mask[y*w+x-1]+mask[y*w+x];
+     if(boundary>h*.94)continue;
+     const left=shapeMap(mask,w,p.l,p.t,x,p.b),right=shapeMap(mask,w,x,p.t,p.r,p.b);
+     if(!left||!right||Math.min(left.b-left.t,right.b-right.t)<h*.8)continue;
+     const pair=[rankDigit(left),rankDigit(right)];
+     if(pair.some(r=>r.similarity<.71||r.gap<.045))continue;
+     const quality=pair[0].similarity+pair[1].similarity-boundary/h*.06;
+     if(!best||quality>best.quality)best={pair,quality};
+   }
+   return best?.pair;
+ }
+ function readValue(mask,w,g,y1,y2,rate){
+   const full=shapeMap(mask,w,g.l,y1,g.r,y2);if(!full)return;
+   const h=full.b-full.t;if(h<7)return;
+   let pieces=g.parts.map(([l,r])=>shapeMap(mask,w,l,y1,r,y2)).filter(Boolean);
+   let pc=1;
+   if(rate){
+     // A '%' includes disconnected contours and can span several column runs.
+     let suffix,best=-Infinity;
+     for(let i=pieces.length-1;i>0&&i>=pieces.length-4;i--){
+        const sym=shapeMap(mask,w,pieces[i].l,y1,full.r,y2);
+        if(sym.a>1.62)break;
+        const c=score(sym,'%',.4);
+        if(c>best)best=c,suffix=i;
+     }
+     if(best<.43)return;
+     pc=best;pieces=pieces.slice(0,suffix);
+   }
+   if(!pieces.length||pieces.length>8)return;
+   const dh=Math.max(...pieces.map(p=>p.b-p.t));
+   const bottom=Math.max(...pieces.map(p=>p.b));
+   let raw='',scores=[],gaps=[],split=false;
+   for(let p of pieces){
+     if(p.b-p.t<dh*.42&&p.r-p.l<dh*.39&&p.t>bottom-dh*.42){
+       raw+=rate?'.':',';continue;
+     }
+     if(p.b-p.t<dh*.64||p.a<.12)return;
+     const ranked=p.a>1.08?separate(mask,w,p):[rankDigit(p)];
+     if(!ranked)return;
+     if(ranked.length>1)split=true;
+     for(let d of ranked){raw+=d.ch;scores.push(d.similarity);gaps.push(d.gap)}
+   }
+   if(!(rate?/^(0|[1-9]\d{0,2})(\.\d{1,3})?$/:/^(?:0|[1-9]\d{0,5}|[1-9]\d{0,2},\d{3})$/).test(raw))return;
+   const value=Number(raw.replace(',',''));
+   if(rate&&value>100)return;
+   return {value,split,low:Math.min(...scores),avg:scores.reduce((a,b)=>a+b,0)/scores.length,gap:Math.min(...gaps),pc};
+ }
+ function scan(gray,w,h,debug){
+   init();
+   const mask=new Uint8Array(w*h),projection=new Uint32Array(w),rows=new Uint32Array(h),out=[];
+   const hist=new Uint32Array(256);
+   let count=0;
+   for(let i=0;i<w*h;i+=17)hist[gray[i]]++,count++;
+   let median=0,acc=0;while(median<255&&(acc+=hist[median])<count/2)median++;
+   const bg=Math.min(100,median);
+   const thresholds=[...new Set([Math.max(65,bg+48),Math.max(76,bg+67),Math.max(55,bg+34),148,194])];
+   for(let threshold of thresholds){
+     for(let y=0,j=0;y<h;y++){
+       let cnt=0;
+       for(let x=0;x<w;x++,j++)cnt+=mask[j]=gray[j]>=threshold?1:0;
+       rows[y]=cnt>w*.56?0:cnt;
+     }
+     const candidates=runs(rows,Math.max(3,Math.round(w*.003)),Math.max(1,Math.round(w/950)));
+     for(let [top,bot] of candidates){
+       let ht=bot-top;
+       if(ht<9||ht>w*.14||top===0||bot===h)continue;
+       projection.fill(0);
+       for(let y=top;y<bot;y++)for(let x=0,j=y*w;x<w;x++,j++)projection[x]+=mask[j];
+       let parts=runs(projection);
+       const groups=[];
+       for(let part of parts){
+         let g=groups[groups.length-1];
+         if(!g||part[0]-g.r>ht*.64)groups.push({l:part[0],r:part[1],parts:[part]});
+         else {g.r=part[1];g.parts.push(part)}
+       }
+       if(groups.length<2||groups.length>16)continue;
+       for(let i=0;i+1<groups.length;i++){
+         const g=groups[i],v=groups[i+1];
+         if(g.r-g.l<ht*1.64||g.r-g.l>ht*5.36||v.l-g.r<ht*.83||v.r-v.l>ht*6||v.r>=w-1)continue;
+         const lab=label(mask,w,g,top,bot,projection);
+         if(!lab)continue;
+         const dig=lab.key&&readValue(mask,w,v,top,bot,lab.key==='rate');
+         if(debug)debug({top,bot,threshold,lab,dig});
+         if(!lab.key||lab.mean<.57||lab.min<.39||lab.gap<.024||!dig||dig.low<.52||dig.avg<.63)continue;
+         let weak=dig.split||lab.mean<.67||lab.min<.50||lab.gap<.06||dig.low<.67||dig.gap<.023||dig.pc<.54;
+         let weight=lab.mean+dig.avg+dig.low*.32+Math.min(.12,dig.gap)+Math.min(lab.gap,.10);
+         out.push({key:lab.key,value:dig.value,weak,weight,top,bot,x0:g.l,x1:g.r,x2:v.l,x3:v.r});
+       }
+     }
+   }
+   // Alternate thresholds are votes, never duplicate fields. Keep different rows separate.
+   const lines=[];
+   for(let hit of out){
+     const prev=lines.find(g=>Math.abs(g[0].top-hit.top)<(hit.bot-hit.top)*.53&&Math.abs(g[0].x0-hit.x0)<hit.bot-hit.top);
+     if(prev)prev.push(hit);else lines.push([hit]);
+   }
+   return lines.map(hits=>{
+     const votes=hits.map(h=>({...h,count:hits.filter(x=>x.key===h.key&&x.value===h.value).length}));
+     votes.sort((a,b)=>b.count-a.count||b.weight-a.weight);
+     const win=votes[0];
+     if(win.count*2<=votes.length||win.count<2&&win.weight<2)win.weak=true;
+     return win;
+   });
+ }
+ return {scan};
+})();
+// A session exists only while the review dialog is open. Source files and
+// thumbnails are never part of the calculator state, history or export model.
+function isPristineExample(){
+  if(!isExample)return false;
+  const base=example();
+  // Only the selected tab and the optional sharing flag are not input data.
+  const {demo,...state}=s;
+  base.mode=state.mode;
+  return JSON.stringify(state)===JSON.stringify(base);
+}
+function bindOcr(){
+  const dlg=$('modal'), role={me:'我的',foe:'对手'}, panel=$('dialogBody');
+  const order=['cr','armor','pen','pot','res','rate'];
+  const localNames={cr:'战等',armor:'护甲',pen:'破甲',pot:'控强',res:'控抗',rate:'暴击率'};
+  let current=null,target='me';
+  const live=job=>current===job&&dlg.hasAttribute('open');
+  const yieldFrame=()=>new Promise(r=>setTimeout(r,24));
+  function clearReview(){
+    if(!current)return;
+    current=null;
+    dlg.classList.remove('scanning');
+    if(panel.querySelector('#scanProgress,#scanReview'))panel.replaceChildren();
+    $('scanFiles').value='';
+  }
+  dlg.addEventListener('cancel',e=>{if(current){e.preventDefault();clearReview();closeDialog()}});
+  const baseDismiss=$('dismiss').onclick;
+  $('dismiss').onclick=()=>{clearReview();baseDismiss()};
+  dlg.addEventListener('close',()=>{if(!dlg.hasAttribute('open'))clearReview()});
+  const dismiss=()=>{clearReview();closeDialog()};
+  $('scanDuel').onclick=()=>{if(s.mode!=='duel')$('tab-duel').click();goBoard()};
+  $('scanMe').onclick=()=>choose('me');
+  $('scanFoe').onclick=()=>choose('foe');
+  function choose(side){target=side;$('scanFiles').value='';$('scanFiles').click()}
+  $('scanFiles').onchange=e=>{
+    const files=Array.from(e.target.files||[]);e.target.value='';
+    if(!files.length)return;
+    const rows={};
+    for(const k of order)rows[k]={picks:[],value:'',selected:false,manual:false,touched:false};
+    const job=current={side:target,resetDemo:isPristineExample(),rows,total:0,noMatch:0,failed:0,capped:false};
+    dlg.classList.add('scanning');processFiles(job,files);
+  };
+  function mini(canvas,hit){
+    const c=document.createElement('canvas'),ctx=c.getContext('2d');
+    const ht=hit.bot-hit.top;
+    const pw=Math.round(ht*.25),ph=Math.round(ht*.22);
+    const x=Math.max(0,hit.x2-pw),y=Math.max(0,hit.top-ph);
+    let w=Math.min(canvas.width-x,hit.x3-x+pw),h=Math.min(canvas.height-y,ht+2*ph);
+    c.height=78;c.width=Math.min(330,Math.round(78*w/h));
+    ctx.imageSmoothingQuality='high';
+    ctx.drawImage(canvas,x,y,w,h,0,0,c.width,c.height);
+    const pixels=ctx.getImageData(0,0,c.width,c.height);
+    // Increase contrast in the in-memory review strip only. No OCR output is drawn.
+    for(let i=0;i<pixels.data.length;i+=4)
+      for(let j=0;j<3;j++)pixels.data[i+j]=(pixels.data[i+j]-40)*1.65+36;
+    ctx.putImageData(pixels,0,0);
+    return c.toDataURL('image/png');
+  }
+  async function decode(file){
+    if(!file.size||file.size>32*1024*1024||!(/^(image\/(jpeg|png|webp|heic|heif|avif|jpg|bmp))$/i.test(file.type)||!file.type&&/\.(jpe?g|png|webp|heic|heif|avif|bmp)$/i.test(file.name)))throw Error('type');
+    const url=URL.createObjectURL(file),img=new Image(),can=document.createElement('canvas');
+    try{
+      await new Promise((ok,fail)=>{img.onload=ok;img.onerror=fail;img.src=url});
+      const iw=img.naturalWidth,ih=img.naturalHeight;
+      if(!iw||!ih||iw*ih>64000000)throw Error('size');
+      const scale=Math.min(1,iw>ih?2600/iw:1536/iw,5400/ih,Math.sqrt(5000000/(iw*ih)));
+      const w=can.width=Math.max(1,Math.round(iw*scale)),h=can.height=Math.max(1,Math.round(ih*scale));
+      const ctx=can.getContext('2d',{alpha:false,willReadFrequently:true});
+      ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,w,h);
+      const raw=ctx.getImageData(0,0,w,h).data,gray=new Uint8Array(w*h);
+      for(let n=0,j=0;n<gray.length;n++,j+=4)gray[n]=(raw[j]*3+raw[j+1]*6+raw[j+2])/10;
+      const hits=statReader.scan(gray,w,h);
+      return hits.slice(0,24).map(hit=>({...hit,thumb:mini(can,hit)}));
+    }finally{
+      img.onload=img.onerror=null;img.removeAttribute('src');URL.revokeObjectURL(url);
+      can.width=can.height=1;
+    }
+  }
+  async function processFiles(job,files){
+    const max=8-job.total;
+    if(files.length>max)job.capped=true;
+    files=files.slice(0,max);
+    openDialog('本机识别中','<div id="scanProgress" role="status"><div id="scanStep"></div><progress id="scanMeter" max="'+files.length+'" value="0"></progress><div class="hint">图片留在本机，关闭即可取消。</div><button id="scanStop">取消</button></div>');
+    $('scanStop').onclick=dismiss;
+    for(let i=0;i<files.length;i++){
+      if(!live(job))return;
+      $('scanStep').textContent='正在读取第 '+(i+1)+' / '+files.length+' 张';
+      $('scanMeter').value=i;await yieldFrame();
+      if(!live(job))return;
+      job.total++;
+      try{
+        const hits=await decode(files[i]);
+        if(!live(job))return;
+        if(!hits.length)job.noMatch++;
+        for(let hit of hits){
+          const row=job.rows[hit.key];
+          const item={text:String(hit.value),image:hit.thumb,weak:hit.weak,index:job.total};
+          const duplicate=row.picks.findIndex(p=>p.text===item.text);
+          if(duplicate>=0){
+            if(row.picks[duplicate].weak&&!item.weak)row.picks[duplicate]=item;
+            else continue;
+          }else row.picks.push(item);
+          if(!row.manual){
+            if(row.picks.length===1){
+              row.value=item.text;
+              if(!row.touched)row.selected=!item.weak;
+            }else{row.selected=false;row.value=''}
+          }
+        }
+      }catch(e){job.failed++}
+    }
+    if(live(job))review(job);
+  }
+  function review(job){
+    const total=order.filter(k=>job.rows[k].picks.length>0).length;
+    const error=[];
+    if(job.failed)error.push(job.failed+' 张无法读取，请选 32 MB 以内的 JPG 或 PNG 截图。');
+    if(job.noMatch)error.push(job.noMatch+' 张未匹配到属性，请保留同一行的中文名称和完整数值。');
+    if(job.capped)error.push('一次最多 8 张，多出的图片已跳过。');
+    const prompts=total===0?'请选营地「属性总览」深色原图，也可以直接在下方填写。':
+      total<6?'可补充同一角色的截图，缺少的项目也可手填。':'请对照原图核对数值，可直接修改或取消勾选。';
+    openDialog('核对截图属性',
+      '<div id="scanReview"><div class="scan-toggle" aria-label="导入对象"><button id="scan-to-me">我的属性</button><button id="scan-to-foe">对手属性</button></div>'+
+      '<div class="scan-top"><div id="scanCount"><b>识别到 '+total+' / 6 项</b> · '+job.total+' 张图</div><button class="text" id="scanMore" '+(job.total>=8?'disabled':'')+'>＋ 补充截图</button></div>'+
+      '<div id="scanMsg" role="status" '+(!error.length?'hidden':'')+'>'+error.join(' ')+'</div><div id="scanInfo">'+prompts+'</div>'+
+      '<div class="scan-labels"><span>选择项目</span><span>原图数字</span><span>填入数值</span></div>'+
+      order.map(k=>'<div class="scan-row" id="scanRow-'+k+'"><label><input id="accept-'+k+'" type="checkbox">'+localNames[k]+'</label>'+
+        '<div id="thumb-'+k+'" class="scan-thumb"></div><div class="field '+k+'"><input maxlength="12" inputmode="'+(k==='rate'?'decimal':'numeric')+'" id="correct-'+k+'" placeholder="可补填" autocomplete="off" aria-label="核对'+localNames[k]+'">'+(k==='rate'?'<span>%</span>':'')+'</div>'+
+        '<div class="scan-note" id="scanNote-'+k+'"></div></div>').join('')+
+      '<div class="scan-hint" id="scanFoot"></div>'+
+      '<div class="scan-actions"><button id="scanCancel">取消</button><button id="scanApply" class="primary" disabled></button></div>'+
+      '<input hidden type="file" multiple accept="image/*" id="scanAdd"></div>');
+    function valid(row,k){return row.value!==''&&readStat(row.value,k)!=null&&/^\d+(\.\d+)?$/.test(row.value)}
+    function redraw(k){
+      const row=job.rows[k],pic=row.picks.find(p=>p.text===row.value)||row.picks[0];
+      const check=$('accept-'+k),field=$('correct-'+k),thumb=$('thumb-'+k);
+      check.checked=row.selected;
+      const invalid=row.selected&&!valid(row,k);
+      field.setAttribute('aria-invalid',String(invalid));
+      if(field.value!==row.value)field.value=row.value;
+      $('scanRow-'+k).dataset.skip=row.selected?'0':'1';
+      if(row.picks.length>1&&!row.manual)thumb.textContent='有差异';
+      else if(pic)thumb.innerHTML='<img alt="第 '+pic.index+' 张的'+localNames[k]+'原图数字" src="'+pic.image+'">';
+      else thumb.textContent='未识别';
+      const notes=[];
+      if(row.picks.length>1){
+        const options=row.picks.map((p,i)=>'<button data-pick="'+i+'" aria-pressed="'+(p.text===row.value)+'">图 '+p.index+' · '+p.text+(k==='rate'?'%':'')+'</button>').join('');
+        notes.push((!row.manual?'<b>多张数值不同，请选择或手填</b><br>':'')+options);
+      }else if(pic?.weak&&!row.manual&&!row.selected)notes.push('<b>请核对，确认后勾选</b>');
+      if(invalid)notes.push('<span class="bad">'+(k==='rate'?'请输入 0 到 100 的百分数':'请输入 0 到 999999 的整数')+'</span>');
+      const old=s[job.side][k];
+      if(!job.resetDemo&&old&&old!==row.value)notes.push((row.selected?'将覆盖原值 ':'保留原值 ')+esc(old)+(k==='rate'?'%':''));
+      const note=$('scanNote-'+k);
+      note.hidden=!notes.length;note.innerHTML=notes.join('　');
+      note.onclick=e=>{
+        const button=e.target.closest('button[data-pick]');if(!button)return;
+        row.value=row.picks[+button.dataset.pick].text;row.manual=row.selected=row.touched=true;
+        redraw(k);refresh();
+      };
+    }
+    function selected(){return order.filter(k=>job.rows[k].selected)}
+    function refresh(){
+      const active=selected(),invalid=active.some(k=>!valid(job.rows[k],k));
+      $('scanApply').disabled=invalid||!active.length;
+      $('scanApply').textContent=invalid?'请检查数值':active.length?'填入'+role[job.side]+' · '+active.length+' 项':'请勾选属性';
+      for(const dest of ['me','foe'])pressed('scan-to-'+dest,dest===job.side);
+      $('scanFoot').textContent=(job.resetDemo?'确认后会清除示例，保留本次勾选的属性。':isExample?'示例已修改，只更新勾选项。请核对保留的示例数值。':'只更新勾选项，导入后可撤销。')+
+        (!job.resetDemo&&job.side==='me'&&order.some(k=>s.edit[k])?'已填的换装值会保留。':'')+
+        (job.rows.rate.selected?'图中暴击率按面板值填入，可按实战调整。':'');
+    }
+    for(const dest of ['me','foe'])$('scan-to-'+dest).onclick=()=>{job.side=dest;order.forEach(redraw);refresh()};
+    for(const k of order){
+      const row=job.rows[k],check=$('accept-'+k),field=$('correct-'+k);
+      check.onchange=()=>{row.selected=check.checked;row.touched=true;redraw(k);refresh();if(row.selected&&!row.value)field.focus()};
+      field.oninput=()=>{
+        row.value=field.value.trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[。．]/g,'.').replace(/[%％]$/,'');
+        if(/^\d{1,3}([，,]\d{3})+$/.test(row.value))row.value=row.value.replace(/[，,]/g,'');
+        row.manual=row.touched=true;row.selected=!!row.value;
+        redraw(k);refresh();
+      };
+      redraw(k);
+    }
+    refresh();
+    $('scanCancel').onclick=dismiss;
+    $('scanMore').onclick=()=>$('scanAdd').click();
+    $('scanAdd').onchange=e=>{const files=Array.from(e.target.files||[]);if(files.length)processFiles(job,files)};
+    $('scanApply').onclick=()=>{
+      const active=selected();
+      if(!live(job)||!active.length||active.some(k=>!valid(job.rows[k],k)))return;
+      edit(()=>{
+        if(job.resetDemo&&isPristineExample()){const mode=s.mode;s=blank();s.mode=mode;isExample=false}
+        for(const k of active)s[job.side][k]=String(readStat(job.rows[k].value,k));
+      });
+      dismiss();$('entry').scrollIntoView({block:'start'});
+      toast('已填入'+role[job.side]+'属性 '+active.length+' 项，可撤销');
+    };
+  }
+}
+buildFields();restore();bind();sync();draw();bindRating();setupRelease();bindOcr();
 $('boot').hidden=true;document.querySelector('main').hidden=false;
 
 })();</script>
