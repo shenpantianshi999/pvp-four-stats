@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#10141c">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="比较战斗等级、破甲、护甲、控强与控抗，估算战歌换装后的输出、承伤和控制时长。">
+<meta name="description" content="比较战斗等级、破甲、护甲、控强与控抗，计算战歌换装后的输出、承伤和控制时长。">
 <title>圣迹战歌四维计算器 · 离线版</title>
 <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src data:; object-src 'none'; frame-src 'none'; base-uri 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2310151e'/%3E%3Cpath fill='%23e9c58c' d='M20 1l5 14 13 5-13 5-5 14-5-14-13-5 13-5z'/%3E%3C/svg%3E">
@@ -57,19 +57,6 @@ dialog:not([open]){display:none}dialog[open]{overflow:auto;max-height:88vh;posit
 @media(max-width:375px){.panel tbody .field th{font-size:.87rem}}
 @media(min-width:771px){.panel.time .wrap:after{content:"基准时长按双方控强与控抗相等时计算。实际时长还受免控、解控等机制影响。";display:block;margin-top:19px;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:.87rem;line-height:1.7}}
 main{max-width:1250px}
-.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
-.metric{padding-left:clamp(16px,2.4vw,32px)}
-.metric b{font-size:clamp(1.6rem,2.5vw,2.16rem)}
-.metric b.long{font-size:1.3rem}
-.metric small{font-size:.8rem}
-.hero{border-radius:16px 16px 0 0;border-bottom-color:#394452}
-#verdict{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;padding:12px var(--s);border:1px solid #454952;border-top:0;border-radius:0 0 16px 16px;background:#18202c;font-size:.88rem}
-#verdict>div{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;color:#bac6d8}
-#verdict strong{color:var(--gold)}
-#verdict b{font-weight:600}
-#verdict [data-effect=good],#cr-body [data-effect=good]{color:var(--good)}
-#verdict [data-effect=bad],#cr-body [data-effect=bad]{color:var(--loss)}
-#detail-name{font-weight:600;color:#e6eaf3}
 #other-time{font-size:.83rem;white-space:nowrap}
 #compare{display:grid;gap:16px;grid-template-columns:1fr 2fr;align-items:start}
 #fs-pairs{gap:16px;align-items:stretch}
@@ -114,9 +101,6 @@ main{max-width:1250px}
  #compare{grid-template-columns:1fr}
  #cr-body{display:grid;grid-template-columns:1fr 1fr;gap:38px;padding-bottom:12px}
  .cr-notes{border:0;margin-top:0;padding:24px 0 0}
- .hero{flex-direction:column;gap:14px;padding-block:15px}
- .hero .switch,.hero .metrics{width:100%}
- .metric:first-child{border:0}
 }
 @media(max-width:770px){
  #compare{grid-template-columns:minmax(0,1fr);gap:14px}
@@ -125,20 +109,7 @@ main{max-width:1250px}
  .cr.off{display:block}
  .cr.off .panelHead{min-width:0}
  #cr-off{display:none}
- .metrics{margin-top:12px;gap:0}
- .metric .name{font-size:.82rem}
- .metric,.metric:first-child{padding:0;text-align:center}
- .metric .name{justify-content:center}
- .metric b{font-size:clamp(1.13rem,5.2vw,1.55rem);line-height:1.5;white-space:nowrap}
- .metric b.long{white-space:normal;font-size:1rem}
- .metric small{display:none}
- .hero{padding:10px 8px 12px}
- #verdict{font-size:.81rem;padding:9px 12px 11px;gap:6px}
- #verdict>div{gap:3px 10px}
- #verdict #why{font-size:.8rem}
- #verdict>div:first-child{display:block}
  #advice{margin-right:9px}
- #detail-name{font-weight:500;color:#e3e7ee}
  .cr-notes{padding-top:9px;margin-top:8px}
  .cr-notes p{font-size:.8rem}
  .cr-notes #curve summary{min-height:42px}
@@ -151,14 +122,106 @@ main{max-width:1250px}
 #cr-body thead th:not(:first-child){text-align:center}
 #threshold{margin-bottom:10px;padding:0 0 12px;border-bottom:1px solid var(--line)}
 #threshold strong{display:block;color:var(--hue);font-size:1.12rem;margin:0 0 3px}
-.line{justify-content:flex-start;padding-block:5px}
-#clear-alt{min-height:42px;padding:0 6px;color:var(--gold);font-size:inherit}
-#mode{margin-left:auto}
 @media(max-width:770px){
  #threshold strong{font-size:1rem}
- .line{padding-block:2px}
  #threshold{margin-bottom:8px;padding-bottom:8px}
  .cr-notes{padding-top:7px}
+}
+/* Shared result table. The two central columns fold away on phones. */
+:root{--rune:#ecd3a4;--panel-edge:#343c4b;--inset:#10151f;--board-ink:#ecf0f6}
+[data-effect=good]{color:var(--good)}
+[data-effect=bad]{color:var(--loss)}
+[data-effect=same]{color:#c3cbd9}
+header{margin-bottom:18px}
+#board{--pad:clamp(16px,2.4vw,30px);background:#151d28;border:1px solid #464b55;border-radius:14px;overflow:hidden;font-variant-numeric:tabular-nums}
+#board table{width:100%;border-spacing:0;table-layout:fixed;text-align:right}
+#board th,#board td{padding:0 var(--pad);vertical-align:middle}
+#board th:first-child{width:34%;text-align:left}
+#board th:last-child{width:24%}
+#board thead{background:linear-gradient(100deg,#282c34,#202733 60%,#212a35)}
+#board thead th{height:48px;color:var(--muted);font-size:.9rem;font-weight:500}
+#board .board-title{color:var(--rune);font-size:1.11rem;font-weight:650;letter-spacing:.04em}
+#board #mode{font-size:.77rem;color:#c0c8d6;font-weight:400;margin-left:13px;letter-spacing:0}
+#board thead th:last-child{color:var(--rune);font-weight:600}
+#board tbody th,#board tbody td,#board tfoot th,#board tfoot td{border-top:1px solid #2c3543;height:39px}
+#board tbody th,#board tfoot th{font-size:.94rem;color:#dee4ed;white-space:nowrap}
+#board th svg.icon{display:inline-block;width:18px;height:18px;vertical-align:-4px;stroke-width:1.65;color:var(--rune);margin-right:12px}
+#board .before,#board .after{color:#b2c0d2;font-size:.92rem;white-space:nowrap}
+#board td.after{color:#dce4ef}
+#board td b{font-size:1.06rem;font-weight:650;letter-spacing:.01em;display:inline-flex;align-items:center;gap:9px;line-height:1.2;max-width:100%}
+#board td b.long{font-size:.95rem}
+#board td b:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex-shrink:0}
+#board td b[data-effect=same]:before{display:none}
+#board .main-result{background:linear-gradient(90deg,#342f25a8,#2b3039 55%,#293341);box-shadow:inset 3px 0 var(--gold)}
+#board .main-result th,#board .main-result td{height:47px;color:#f7e6c5;font-weight:600}
+#board .main-result th{font-size:1rem}
+#board .main-result td b:not(.long){font-size:1.3rem;font-weight:700}
+#board tfoot{background:#1b2330}
+#board tfoot th,#board tfoot td{height:50px;border-top-color:#3a4454}
+#board tfoot th{color:var(--rune);font-weight:600}
+#trade-note{display:none}
+#why{font-size:.84rem;color:#bec8d8;margin-right:22px}
+#advice{font-size:1.04rem;font-weight:650;white-space:nowrap}
+#advice[data-effect=same]{color:var(--rune)}
+.edit-head{display:flex;align-items:center;margin:16px 0;justify-content:space-between;gap:12px}
+.edit-head .switch{min-width:310px}
+.edit-head .line{padding:0}
+#clear-alt{min-height:44px;padding:0 6px;color:var(--gold);font-size:inherit}
+#clear-alt:hover{text-decoration:underline;text-underline-offset:4px}
+#quick{position:fixed;z-index:2;top:0;left:0;right:0;width:100%;border-radius:0;padding:calc(7px + env(safe-area-inset-top)) 10px 7px;background:#141b26;border-bottom:1px solid #4a5260;box-shadow:0 4px 16px #0003;gap:8px}
+#quick>span{display:flex;align-items:baseline;justify-content:center;gap:10px;min-width:0;padding-inline:16px}
+#quick>span small{color:#c0cbdc;font-size:.86rem}
+#quick>span b{font-weight:650;font-size:1rem}
+#quick.reverse>span:nth-child(2){order:-1}
+#quick svg{transform:rotate(180deg);color:var(--gold);width:18px}
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top))}
+#cr-body thead th:not(:first-child){text-align:center}
+.panel{border-radius:14px}
+#threshold{border-bottom:none;margin-bottom:0}
+#curve summary{border-top:1px solid var(--line)}
+@media(max-width:770px){
+ header{margin-bottom:13px}
+ #board{--pad:15px;border-radius:13px}
+ #board .before,#board .after{display:none}
+ #board th:first-child{width:56%}
+ #board th:last-child{width:44%}
+ #board thead th{height:43px}
+ #board th svg.icon{margin-right:9px;width:17px;height:17px}
+ #board .board-title{font-size:1.03rem}
+ #board #mode{margin-left:9px;font-size:.72rem}
+ #board tbody th,#board tbody td{height:38px}
+ #board tfoot th,#board tfoot td{height:45px}
+ #board .main-result th,#board .main-result td{height:45px}
+ #board .main-result td b:not(.long){font-size:1.21rem}
+ #board td b{font-size:1.04rem}
+ #board td b.long{font-size:.85rem;white-space:normal;overflow-wrap:anywhere}
+ #board tfoot td{padding-block:8px}
+ #why{display:none}
+ #board.show-trade #trade-note{display:block;background:#1b2330;padding:0 var(--pad) 11px;color:#c5cedd;font-size:.8rem;line-height:1.5}
+ .edit-head{display:block;margin:13px 0 2px}
+ .edit-head .switch{min-width:0}
+ .edit-head .line{justify-content:space-between;padding:0 2px}
+ #clear-alt{padding-right:0}
+ #quick{gap:2px;padding-inline:6px}
+ #quick>span{display:grid;gap:0;padding:0 2px;flex:1;line-height:1.35}
+ #quick>span small{font-size:.75rem}
+ #quick>span b{font-size:.96rem;overflow-wrap:anywhere;white-space:normal}
+ #quick>span b.long{font-size:.78rem}
+}
+@media(max-width:375px){
+ #board{--pad:11px}
+ #board th svg.icon{margin-right:6px;width:16px;height:16px}
+ #board th:first-child{font-size:.89rem}
+ #board .board-title{letter-spacing:0}
+ #board #mode{margin-left:7px}
+ #board td b{gap:6px}
+#why{font-size:.74rem}
+}
+@media(prefers-reduced-motion:no-preference){
+ button:active{transform:scale(.98)}
+ #quick:active{transform:none}
+ #quick:not([hidden]){animation:reveal .18s cubic-bezier(.23,1,.32,1)}
+ @keyframes reveal{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
 }
 </style>
 </head>
@@ -192,31 +255,61 @@ main{max-width:1250px}
    <button class="primary" id="share"><svg class="icon"><use href="#out"/></svg>分享</button>
   </div>
  </header>
- <section class="hero" aria-label="对比方案相较当前方案的变化">
-  <svg class="orb" viewBox="0 0 340 340" fill="none" stroke="currentColor" aria-hidden="true">
-   <circle cx="170" cy="170" r="155"/><circle cx="170" cy="170" r="145" stroke-width="7" stroke-dasharray="1 6.59"/><circle cx="170" cy="170" r="136"/><circle cx="170" cy="170" r="90"/><path d="M170 3 332 170 170 337 8 170Z M170 26 310 170 170 314 30 170Z M64 64h212v212H64Z M170 0l22 123 95-70-70 95 123 22-123 22 70 95-95-70-22 123-22-123-95 70 70-95L0 170l123-22-70-95 95 70Z"/>
-  </svg>
-  <div class="switch" role="group" aria-label="攻防方向">
+ <section id="board" aria-label="换装综合评估">
+  <table aria-label="换装收益" aria-live="polite" aria-atomic="true">
+   <thead><tr>
+    <th scope="col"><span class="board-title">综合评估</span><span id="mode">示例数据</span></th>
+    <th scope="col" class="before">当前</th><th scope="col" class="after">对比</th>
+    <th scope="col">换装收益</th>
+   </tr></thead>
+   <tbody>
+    <tr>
+     <th scope="row"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 10v2c0 4-4 8-8 10-4-2-8-6-8-11V6l8-4 4 2M6 19 21 4M15 5l6-1-1 6"/></svg>破甲伤害变化</th>
+     <td class="before"></td><td class="after"></td><td><b id="board-pen"></b></td>
+    </tr>
+    <tr>
+     <th scope="row"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 6 5 4 4-7 4 7 5-4-2 11H5ZM6 21h12M12 12v2"/></svg>战等伤害变化</th>
+     <td class="before"></td><td class="after"></td><td><b id="board-cr"></b></td>
+    </tr>
+    <tr class="main-result">
+     <th scope="row"><svg class="icon" aria-hidden="true"><use href="#sword"/></svg>综合输出变化</th>
+     <td class="before"></td><td class="after"></td><td><b id="board-out"></b></td>
+    </tr>
+    <tr>
+     <th scope="row"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>综合承伤变化</th>
+     <td class="before"></td><td class="after"></td><td><b id="board-in"></b></td>
+    </tr>
+    <tr>
+     <th scope="row"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>控制时长变化</th>
+     <td class="before"></td><td class="after"></td><td><b id="board-time"></b></td>
+    </tr>
+   </tbody>
+   <tfoot><tr>
+    <th scope="row"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2c5 0 9 4 9 10l-2 9-5-3v-5l4-3-6 1-6-1 4 3v5l-5 3-2-9C3 6 7 2 12 2Zm0 0v5"/></svg>装备建议</th>
+    <td colspan="3"><span id="why"></span><strong id="advice"></strong></td>
+   </tr></tfoot>
+  </table>
+  <p id="trade-note"></p>
+ </section>
+ <button type="button" id="quick" aria-label="返回综合评估" hidden>
+   <span><small id="damageName"></small><b id="fs-dmg"></b></span>
+   <span><small id="reverseName"></small><b id="fs-reverse"></b></span>
+   <span><small id="timeName"></small><b id="fs-time"></b></span>
+   <svg aria-hidden="true" class="icon"><use href="#down"/></svg>
+ </button>
+ <div class="edit-head">
+  <div class="switch" role="group" aria-label="编辑攻防属性">
    <button id="attack" aria-pressed="true"><svg class="icon"><use href="#sword"/></svg>我打对手</button>
    <button id="defend" aria-pressed="false"><svg class="icon"><use href="#shield"/></svg>对手打我</button>
   </div>
-  <div class="metrics" aria-live="polite" aria-atomic="true">
-   <div class="metric"><div class="name" id="damageName">平均输出变化</div><b id="fs-dmg">—</b><small id="damageInfo"></small></div>
-   <div class="metric"><div class="name" id="reverseName"></div><b id="fs-reverse">—</b><small id="reverseInfo"></small></div>
-   <div class="metric"><div class="name" id="timeName">负面时长变化</div><b id="fs-time">—</b><small id="timeInfo"></small></div>
-  </div>
- </section>
- <div id="verdict" aria-live="polite">
-  <div><strong id="advice"></strong><span id="why"></span></div>
-  <div><span id="detail-name"></span><span>破甲与暴击 <b id="raw-delta"></b></span><span id="cr-delta-row">战等 <b id="cr-delta"></b></span></div>
+  <div class="line"><span>对比栏留空沿用当前值</span><button id="clear-alt" title="清空双方攻防和战等的对比栏">清空对比</button></div>
  </div>
- <div class="line"><span><svg class="icon"><use href="#info"/></svg>对比留空沿用当前</span><button id="clear-alt" title="清空攻防和战等的对比栏">清空对比</button><span id="mode">示例数据</span></div>
  <div id="fs-error" role="alert" class="warn" hidden></div>
  <div id="compare">
  <section class="panel cr" id="cr-panel">
   <div class="panelHead">
    <h2><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 5 4 4-7 4 7 5-4-2 11H5ZM6 21h12M12 12v2"/></svg>战斗等级</h2>
-   <label class="pick"><select id="cr-mode" aria-label="战等计算方式"><option value="off">关闭战等</option><option value="history">社区估算</option><option value="custom">实测校准</option></select><svg class="icon"><use href="#down"/></svg></label>
+   <label class="pick"><select id="cr-mode" aria-label="战等计算方式"><option value="off">关闭战等</option><option value="history">计入战等</option><option value="custom">实测校准</option></select><svg class="icon"><use href="#down"/></svg></label>
   </div>
   <div class="wrap" id="cr-body">
    <table aria-label="双方战等"><thead><tr><th scope="col">战等数值</th><th scope="col">当前</th><th scope="col">对比</th></tr></thead>
@@ -230,7 +323,7 @@ main{max-width:1250px}
    <div class="cr-notes">
     <p id="cr-alert" class="warn" hidden></p>
     <div id="threshold" hidden><strong id="needed"></strong><p class="fine" id="target-detail"></p></div>
-    <p class="fine" id="cr-source">来自网易大神 1.7.0 版玩家曲线，当前版本未验证。</p>
+    <p class="fine" id="cal-range" hidden></p>
     <button id="edit-cal" class="quiet" hidden>录入实测数据</button>
     <details id="curve"><summary>查看战等收益表<svg class="icon"><use href="#down"/></svg></summary>
      <table aria-label="战等分段数据"><thead><tr><th scope="col">领先点数</th><th scope="col">输出</th><th scope="col">承伤</th></tr></thead><tbody id="points" class="results"></tbody></table>
@@ -238,23 +331,21 @@ main{max-width:1250px}
     </details>
    </div>
   </div>
-  <p id="cr-off" class="fine" hidden>仅按四维和暴击参数计算。可选择社区估算或录入实测数据。</p>
+  <p id="cr-off" class="fine" hidden>仅按四维和暴击参数计算。</p>
  </section>
  <div id="fs-pairs"></div>
  </div>
  
- <details class="help"><summary>怎么算的？<span>社区估算，供配装参考</span><svg class="icon"><use href="#down"/></svg></summary>
+ <details class="help"><summary>计算说明<svg class="icon"><use href="#down"/></svg></summary>
   <article>
-   <p><strong>先选攻防方向。</strong> 点属性名可以切换对应的比较项。把当前配装填在左栏，只在右栏填写想调整的数值。上方显示换装后的相对变化，绿色表示这一项对你更有利。</p>
-   <p><strong>破甲与护甲。</strong> 攻击方破甲减去防守方护甲，差值低于零时按零计算。额外暴击倍率为 0.6 × 差值 ÷（差值 + 160）。按有效暴击率对普通命中和暴击加权得到均伤倍率。只估算可暴击的伤害，未计入格挡、额外减伤或暴伤上限。</p>
-   <p><strong>控强与控抗。</strong> 施加方控强领先 D 点，负面时长增加 50% × D ÷（D + 800）。承受方控抗领先 D 点，时长缩短 35% × D ÷（D + 600）。</p>
-   <p><strong>基准时长</strong> 指控强与控抗相等时，负面状态在战歌里的持续秒数。计算只适用于受四维影响的效果。免控、解控和保护机制会改变实际时长。</p>
-   <p>上述曲线取自 Diablo.tv 社区属性计算图，国服具体系数尚未核实。差值超过 6,000 点的部分按曲线外推。</p>
-   <p><strong>战斗等级。</strong> 两个方向共用我方和对手的战等。用我的战等减去对手战等，领先时按增伤曲线修正输出，按减伤曲线修正承伤，落后时互换。两条曲线均以战等相等为基准。战等不改变控制时长。</p>
-   <p><strong>社区估算。</strong> 依据网易大神 · 菠萝饭up《对抗属性：战斗等级详解》的 PVP 曲线近似读数（2022 年 12 月 25 日，1.7.0 版）。每 50 点取一个节点，区间内线性插值。领先 700 点起增伤按 10% 封顶。减伤在 1,000 点约为 9.8%，此后沿末段斜率外推到 1,100 点封顶 10%。这些数值未经过当前国服实战验证。</p>
-   <p><strong>持平门槛。</strong> 固定对比栏的其他数值，在历史曲线上反查能让综合输出不降或综合承伤不升的最低我方战等。这项估算只看当前选择的攻防方向。</p>
-   <p><strong>实测校准。</strong> 用同一方向的实测伤害除以战等相等时的伤害，得到该方向的倍率。落后时交换两个方向的倍率。仅使用你录入的节点，在首尾之间线性插值，不套用历史上限。</p>
-   <p><strong>换装判断。</strong> 综合倍率等于破甲和暴击算出的平均伤害倍率乘以该方向的战等倍率。用对比倍率除以当前倍率再减 1 得到变化率。分别比较两个方向的伤害和时长，各项不变或更有利时才推荐更换。有得有失时列出取舍。切换方向可填写另一组四维和暴击参数。</p>
+   <p><strong>怎么看收益</strong>　绿色对你有利，红色表示损失。顶部的输出、承伤和控制始终以我方为准。下方切换攻防，分别填写两组四维和暴击参数。战等由两个方向共用。</p>
+   <p><strong>破甲伤害变化</strong>　固定当前暴击率和基础暴击倍率，只比较破甲差变化带来的平均伤害。破甲差取攻击方破甲减防守方护甲，最低取 0。额外暴伤为 60% × 破甲差 ÷（破甲差 + 160）。</p>
+   <p><strong>战等伤害变化</strong>　只比较战等带来的输出倍率。领先时增加输出、减少承伤，落后时互换。默认每 50 点做线性插值，增伤在 700 点封顶 10%，减伤在 1,000 点为 9.8%，沿末段斜率延伸到 1,100 点封顶 10%。</p>
+   <p><strong>综合输出与承伤</strong>　均伤倍率 = 1 + 有效暴击率 ×（基础暴击倍率 + 额外暴伤 − 1）。分别乘以该方向的战等倍率，得到综合倍率。变化率 = 对比倍率 ÷ 当前倍率 − 1。计算范围为可暴击伤害，不含格挡和其他减伤。</p>
+   <p><strong>控制时长</strong>　看板显示我方施加的负面状态时长变化。控强领先 D 点，时长增加 50% × D ÷（D + 800）。控抗领先 D 点，时长缩短 35% × D ÷（D + 600）。战等不影响时长。</p>
+   <p><strong>装备建议</strong>　同时看综合输出、承伤、施加与受控时长。四项中至少一项改善且其余没有损失时推荐更换。若各有得失，按玩法取舍。</p>
+   <p><strong>持平门槛</strong>　固定对比栏的其他数值，反查当前方向输出不降或承伤不升所需的最低战等。</p>
+   <p><strong>实测校准</strong>　以相同战等时的双向伤害为基准，分别计算每组样本的倍率。仅在已录入的范围内插值。</p>
   </article>
  </details>
  <footer class="fine"><span id="persistence">数据仅保存在当前浏览器</span><a href="#" id="download" download="战歌四维计算器-离线分享版.html">保存副本</a></footer>
@@ -297,8 +388,8 @@ main{max-width:1250px}
 
   const init=()=>({
     focus:'pen',cr:newRating(),
-    attack:{pen:['10000','10800'],armor:['9800',''],pot:['9600','9000'],res:['9000',''],rate:['40',''],base:['2',''],seconds:['2','']},
-    defend:{pen:['10000',''],armor:['9200','10000'],pot:['10000',''],res:['10000','10600'],rate:['40',''],base:['2',''],seconds:['2','']}
+    attack:{pen:['10000','9700'],armor:['9200',''],pot:['9600','9700'],res:['9000',''],rate:['40',''],base:['2',''],seconds:['2','']},
+    defend:{pen:['10000',''],armor:['9200',''],pot:['10000',''],res:['10000',''],rate:['40',''],base:['2',''],seconds:['2','']}
   });
   let state;
   const attack=()=>state.focus==='pen'||state.focus==='pot';
@@ -388,7 +479,7 @@ main{max-width:1250px}
   const historic=reductions.map((r,i)=>[i*50,1+(gains[i]??10)/100,1-r/100]);
   const estimated=historic.concat([[1100,1.1,0.9]]);
   const crSides=['my','foe'],crLabels=['我的战等','对手战等'];
-  const crModes={history:'社区估算',off:'关闭战等',custom:'实测校准'};
+  const crModes={history:'计入战等',off:'关闭战等',custom:'实测校准'};
   const newRating=()=>({mode:'history',my:['65000','65350'],foe:['65000',''],samples:[]});
   const legacyRating=()=>({mode:'off',my:['',''],foe:['',''],samples:[]});
   const calMax=20;
@@ -494,7 +585,8 @@ main{max-width:1250px}
     $('curve').open=false;
     $('points').replaceChildren();
     if(off)return;
-    $('cr-source').textContent=custom?'使用手动录入的实测数据，覆盖 0 至 '+r.samples[r.samples.length-1][0]+' 点。':'网易大神 · 1.7.0 版玩家曲线估算，当前版本未验证。';
+    $('cal-range').hidden=!custom;
+    if(custom)$('cal-range').textContent='校准范围 0 至 '+r.samples[r.samples.length-1][0]+' 点';
     $('curve-foot').textContent=custom?'每组伤害分别除以同方向的基准伤害。超出样本范围不计算。':'每 50 点线性插值。减伤在 1,000 点后按末段外推，1,100 点按 10% 封顶。';
     for(const [gap,out,inc] of custom?nodes(r):historic){
       const tr=make('tr');tr.append(make('th','',gap.toLocaleString('zh-CN')),make('td','',percent(out-1)),make('td','',percent(inc-1)));
@@ -524,7 +616,7 @@ main{max-width:1250px}
       }
       return v;
     });
-    const msg=error||(beyond?'战等差超出校准范围。请补充数据或改用社区估算。':extrapolate?'差值超过 1,000 点，减伤使用外推值，最高按 10% 计算。':'');
+    const msg=error||(beyond?'战等差超出校准范围。请补充数据或切换为默认曲线。':extrapolate?'差值超过 1,000 点，减伤使用外推值，最高按 10% 计算。':'');
     $('cr-alert').textContent=msg;$('cr-alert').hidden=!msg;
     return cr;
   }
@@ -563,6 +655,47 @@ main{max-width:1250px}
     for(const dir of directions)for(const k of orderKeys)state[dir][k][1]='';
     for(const k of crSides)state.cr[k][1]='';
     display();persist();toast('对比栏已与当前值同步');
+  }
+  function boardRow(name,values,positive,format,enabled=true){
+    const value=$('board-'+name),tr=value.closest('tr');
+    for(const [i,cell] of [tr.cells[1],tr.cells[2]].entries()){
+      cell.textContent=(!enabled||values[i]===null)?'—':format(values[i]);
+    }
+    if(enabled)result(value,values,positive);
+    else{value.textContent='已关闭';value.dataset.effect='same'}
+  }
+  function showBoard(offense,defense,atkData,enabled){
+    // Hold initial crit parameters fixed to isolate the effect of the penetration gap.
+    const first=atkData[0];
+    const pen=atkData.map(v=>{
+      const dmg=calculate('dmg',{...v,rate:first.rate,base:first.base});
+      return dmg?1+dmg.gain:null;
+    });
+    const gain=n=>percent(n-1),multiple=n=>fmt(n)+' 倍',duration=n=>fmt(n)+' 秒';
+    boardRow('pen',pen,true,gain);
+    boardRow('cr',offense.mods,true,gain,enabled);
+    boardRow('out',offense.avg,true,multiple);
+    boardRow('in',defense.avg,false,multiple);
+    boardRow('time',offense.dur,true,duration);
+    const effects=[change(offense.avg,true),change(defense.avg,false),change(offense.dur,true),change(defense.dur,false)];
+    const good=effects.includes(1),bad=effects.includes(-1),pending=effects.includes(null);
+    const advice=$('advice');
+    advice.textContent=pending?'待补全数据':!good&&!bad?'两套持平':!bad?'推荐更换':!good?'保留当前':'按需取舍';
+    advice.dataset.effect=pending||good===bad?'same':good?'good':'bad';
+    const captions=[['输出提高','输出降低'],['承伤减少','承伤增加'],['控制更久','控制缩短'],['受控缩短','受控更久']];
+    const changes=effects.flatMap((s,i)=>s?[captions[i][s===1?0:1]]:[]);
+    $('why').textContent=pending?'请检查攻防参数和战等范围':changes.join('、')||'输出、承伤与时长相同';
+    $('trade-note').textContent=$('why').textContent;
+    $('board').classList.toggle('show-trade',!pending&&good&&bad);
+  }
+  function initQuick(){
+    const board=$('board'),quick=$('quick');
+    quick.onclick=()=>{window.scrollTo(0,0);board.tabIndex=-1;board.focus({preventScroll:true})};
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(([entry])=>{
+        quick.hidden=entry.isIntersecting||entry.boundingClientRect.bottom>0;
+      }).observe(board);
+    }
   }
   let shared=false;
   const key2=key.replace(/v1$/,'v2');
@@ -668,7 +801,8 @@ main{max-width:1250px}
     const isExample=directions.every(dir=>JSON.stringify(example[dir])===JSON.stringify(state[dir]))&&
       (state.cr.mode==='off'||JSON.stringify(example.cr)===JSON.stringify(state.cr));
     $('mode').textContent=shared?'分享方案':isExample?'示例数据':'自定义数值';
-    const cur=assess(data,cr,side()),other=assess(otherData(),cr,attack()?'defend':'attack');
+    const opposite=otherData();
+    const cur=assess(data,cr,side()),other=assess(opposite,cr,attack()?'defend':'attack');
     targetLine(cur);
     const offense=attack()?cur:other,defense=attack()?other:cur;
     for(const g of ['dmg','time']){
@@ -678,31 +812,17 @@ main{max-width:1250px}
       $('gap-'+g).textContent='对比差值 '+(gap==null?'—':signed(gap));
       $('extra-'+g).hidden=!results.some(r=>r&&(isDmg?r.gap:Math.abs(r.gap))>6000);
     }
-    const metric=(id,name,box,values,more,unit)=>{
-      $(id+'Name').textContent=name;
-      result(box,values,more);
-      $(id+'Info').textContent=values.includes(null)?'待补全数据':values.map(v=>fmt(v)).join(' → ')+unit;
-    };
-    const prefix=on?'综合':'平均';
-    metric('damage',prefix+(attack()?'输出':'承伤'),el('dmg'),cur.avg,attack(),' 倍');
-    metric('reverse',prefix+(attack()?'承伤':'输出'),el('reverse'),other.avg,!attack(),' 倍');
-    metric('time',attack()?'施加时长':'受控时长',el('time'),cur.dur,attack(),' 秒');
-    $('detail-name').textContent=attack()?'输出拆解':'承伤拆解';
-    result($('raw-delta'),cur.raw,attack());result($('cr-delta'),cur.mods,attack());
-    $('cr-delta-row').hidden=!on;
+    showBoard(offense,defense,attack()?data:opposite,on);
+    $('damageName').textContent=attack()?'输出':'承伤';
+    $('reverseName').textContent=attack()?'承伤':'输出';
+    $('timeName').textContent=attack()?'控制':'受控';
+    $('quick').classList.toggle('reverse',!attack());
+    result(el('dmg'),cur.avg,attack());result(el('reverse'),other.avg,!attack());
+    result(el('time'),cur.dur,attack());
     $('combined').hidden=!on;
     $('raw-row-title').textContent=on?'战等前均伤':'平均伤害倍率';
     for(const j of [0,1])$('total-'+j).textContent=cur.avg[j]===null?'—':fmt(cur.avg[j])+' 倍';
     $('total-title').textContent=attack()?'综合输出倍率':'综合承伤倍率';
-    const checks=[['输出',change(offense.avg,true)],['承伤',change(defense.avg,false)],['施加时长',change(offense.dur,true)],['受控时长',change(defense.dur,false)]];
-    const good=checks.filter(([,s])=>s===1),bad=checks.filter(([,s])=>s===-1);
-    const pending=checks.some(([,s])=>s===null);
-    const advice=$('advice');
-    advice.textContent=pending?'待补全数据':!bad.length&&!good.length?'两套持平':!bad.length?'建议换装':!good.length?'建议保留当前':'取舍看打法';
-    advice.dataset.effect=pending||!!good.length===!!bad.length?'same':good.length?'good':'bad';
-    const captions=[['输出更高','输出更低'],['承伤更少','承伤更多'],['施加更久','施加更短'],['受控更短','受控更久']];
-    const changes=checks.flatMap(([,s],i)=>s?[captions[i][s===1?0:1]]:[]);
-    $('why').textContent=pending?'检查两个方向的输入和战等范围':changes.join('、')||'攻防和时长均无变化';
     $('other-time').textContent=(attack()?'受控时长 ':'施加时长 ')+delta(...other.dur);
   }
   function icon(name){
@@ -826,27 +946,25 @@ main{max-width:1250px}
   function reportText(){
     const data=collect();
     if(!el('error').hidden||!complete()||$('total-1').textContent==='—'||$('total-0').textContent==='—')return '';
-    const result=['战歌四维 · '+$(side()).textContent+' · '+$('mode').textContent,
-      $('damageName').textContent+' '+el('dmg').textContent+'（'+$('damageInfo').textContent+'）',
-      $('timeName').textContent+' '+el('time').textContent+'（'+$('timeInfo').textContent+'）',
-      $('reverseName').textContent+' '+el('reverse').textContent+'（'+$('reverseInfo').textContent+'）',
-      $('other-time').textContent,$('advice').textContent+' · '+$('why').textContent,
+    const result=['战歌四维 · 换装收益',
+      ...Array.from($('board').querySelectorAll('tbody tr'),tr=>tr.cells[0].textContent+' '+tr.cells[3].textContent),
+      '装备建议 '+$('advice').textContent,$('why').textContent,
       '当前 → 对比 · '+crModes[state.cr.mode]];
     if(state.cr.mode!=='off'){
       const cr=state.cr;
       for(const [i,k] of crSides.entries())result.push(crLabels[i]+' '+cr[k][0]+' → '+(cr[k][1]||cr[k][0]));
       for(const [k,title] of [['gap','我方战等差'],['out','输出修正'],['in','承伤修正']])
         result.push(title+' '+$('cr-'+k+'-0').textContent+' → '+$('cr-'+k+'-1').textContent);
-      result.push($('cr-source').textContent);
       if(!$('cr-alert').hidden)result.push($('cr-alert').textContent);
     }
+    result.push($(side()).textContent+' · 属性');
     for(const k of [...groupKeys().dmg,...groupKeys().time]){
       const [a,b]=data.map(v=>v[k]);
       const unit=k==='rate'?'%':k==='base'?' 倍':k==='seconds'?' 秒':'';
       const name=label(k).replace(/%|（秒）/g,'');
       result.push(name+' '+a+unit+(a===b?'':' → '+b+unit));
     }
-    result.push('社区曲线估算，供配装参考。');
+
     return result.join('\n');
   }
   let file=null;
@@ -880,7 +998,7 @@ main{max-width:1250px}
       if(e.name!=='AbortError')$('fallback').hidden=false;
     }
   };
-  crInit();
+  crInit();initQuick();
   $('clear-alt').onclick=clearCompare;
   load();
   root.hidden=false;
