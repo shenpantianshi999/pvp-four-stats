@@ -359,6 +359,14 @@ dialog.scanning .bar h2{color:var(--gold)}
 }
 @media(max-height:520px){.scan-actions,dialog.scanning .bar{position:static}}
 #scanDuel{display:flex;width:100%;margin:0 0 8px;color:var(--aqua);background:#193139;border-color:#365860;gap:6px}
+#frameBox{position:relative;margin:15px auto 18px;max-width:calc(100% - 10px);touch-action:none}
+#frameCanvas{width:100%;height:auto;display:block;border-radius:5px}
+#frameBox .frame-handle{position:absolute;transform:translate(-50%,-50%);width:42px;height:42px;min-height:0;padding:0;background:transparent;border:0;cursor:move;touch-action:none}
+.frame-handle:before{content:"";display:block;width:15px;height:15px;background:#ffe6b3;box-shadow:0 0 0 2px #1b2433,0 1px 6px 2px #000a;border-radius:100%}
+#frameStatus{font-size:.83rem;color:var(--gold)}
+#frameSource{width:55%;max-width:160px}
+#scanRetry{color:var(--aqua);padding:0 3px;margin-left:auto}
+@media(max-width:360px){#scanCount,#scanRetry,#scanMore{font-size:.78rem}#scanCount b{font-size:.86rem;margin:0}}
 </style>
 </head>
 <body>
@@ -437,7 +445,7 @@ dialog.scanning .bar h2{color:var(--gold)}
   <details class="card" id="guide">
    <summary><svg><use href="#info"/></svg>使用与计算说明<svg><use href="#down"/></svg></summary>
    <article class="inside">
-    <p><strong>截图识别</strong>　在「双方属性」选择我的或对手的截图，使用营地深色「属性总览」原图，保留左侧名称和右侧数字。分屏可多选同一角色的图片，核对后再填入。图片不上传，也不会存入方案。识别不准时请手动修正。</p>
+    <p><strong>截图识别</strong>　在「双方属性」选择我的或对手的截图，可选营地「属性总览」的截图或拍屏照片。保留左侧名称和右侧数字，尽量避开反光。拍照时会自动校正倾斜。如果背景复杂，可点「框选重试」，拖动四角选中要识别的区域。分屏可多选同一角色的图片，核对后再填入。图片不上传，也不会存入方案。识别不准时请手动修正。</p>
     <p><strong>第一次用</strong>　只想算换破甲，填我的破甲、暴击率和对手护甲，再填换装后的破甲。若战等也变了，请填写双方战等和调整后的战等。</p>
     <p><strong>属性对战</strong>　分别和双方战等相等、破甲与护甲相等、控强与控抗相等时比较，保留各自的暴击参数。只看属性作用，不预测胜负。</p>
     <p><strong>换装对比</strong>　保持对手不变。调整后的倍率除以当前倍率再减 1 得到变化率。绿色对你有利，红色表示损失。输出、承伤、施加和受控时长一起参与判断，有得有失时按实际玩法选择。</p>
@@ -465,7 +473,7 @@ dialog.scanning .bar h2{color:var(--gold)}
        <button id="scanMe" aria-haspopup="dialog"><svg><use href="#scan-icon"/></svg>导入我的截图</button>
        <button id="scanFoe" aria-haspopup="dialog"><svg><use href="#scan-icon"/></svg>导入对手截图</button>
       </div>
-      <div class="scan-caption">选「属性总览」原图，可多选。仅在本机识别。</div>
+      <div class="scan-caption">支持截图和拍屏照片，可多选，仅在本机识别。</div>
     </div>
     <button id="scanDuel" type="button" hidden>查看双方属性对战 <svg class="right"><use href="#down"/></svg></button>
     <p id="intro" class="hint"></p>
@@ -2012,7 +2020,235 @@ const statReader=(()=>{
      return win;
    });
  }
- return {scan};
+ function read(gray,w,h){
+   const hits=scan(gray,w,h);
+   if(new Set(hits.filter(a=>!a.weak).map(a=>a.key)).size===6)return hits;
+   const extra=photoScan(gray,w,h,null,hits.length>0);
+   // Keep the original screenshot path and only add missing values or flag
+   // conflicting readings. Duplicate fields in one picture are handled once.
+   for(const hit of extra){
+     if(hit.x2<0||hit.x3>w||hit.top<0||hit.bot>h)continue;
+     const same=hits.find(a=>a.key===hit.key&&a.value===hit.value);
+     if(same){
+       if(same.weak&&!hit.weak)Object.assign(same,hit);
+       continue;
+     }
+     const seen=hits.filter(a=>a.key===hit.key);
+     if(seen.length&&hit.weak&&seen.some(a=>!a.weak))continue;
+     hits.push(hit);
+   }
+   return hits;
+ }
+// Camera photos contain bright regions both outside and inside the display.
+// Estimate the text direction from long horizontal ridges (row separators).
+function lineSlope(gray,w,h,vertical=false){
+  if(vertical)[w,h]=[h,w];
+  const sx=vertical?h:1,sy=vertical?1:w;
+  const stride=Math.max(2,Math.round(w/170)),dy=Math.max(2,Math.round(w/480));
+  const ridges=[];
+  for(let x=stride;x<w-stride;x+=stride){
+    const ys=[];
+    for(let y=dy,i=y*sy+x*sx;y<h-dy;y++,i+=sy){
+      const v=gray[i];
+      if(v>gray[i-sy]&&v>=gray[i+sy]&&v-gray[i-dy*sy]>=9&&v-gray[i+dy*sy]>=9)ys.push(y);
+    }
+    if(ys.length&&ys.length<Math.max(42,h*.076))ridges.push({x,ys});
+  }
+  if(ridges.length<14)return 0;
+  const pad=Math.ceil(w*1.04)+6,bin=new Uint16Array(h+pad*2),radius=Math.max(1,Math.round(w/940));
+  let best=0,angle=0;
+  // Coarse-to-fine voting covers the full quadrant, including a diagonal phone.
+  for(let pass=0;pass<2;pass++){
+   const center=angle,extent=pass?12:128,step=pass?.0008:1/128;
+   for(let i=-extent;i<=extent;i++){
+    const slope=center+i*step;
+    bin.fill(0);
+    for(const {x,ys} of ridges){
+      const offset=pad-Math.round(x*slope);
+      for(let j=0;j<ys.length;j++)bin[ys[j]+offset]++;
+    }
+    let count=0,sum=0;
+    for(let j=0;j<bin.length;j++){
+      count+=bin[j];
+      if(j>radius*2)count-=bin[j-2*radius-1];
+      if(count>=14)sum+=Math.min(100,count)**2;
+    }
+    if(sum>best){angle=slope;best=sum}
+   }
+  }
+  return vertical?-angle:angle;
+}
+function straighten(gray,W,H,slope,turn){
+  const angle=Math.atan(slope)+Math.PI*turn/2;
+  const a=Math.abs(Math.cos(angle)),b=Math.abs(Math.sin(angle));
+  const width=Math.round(W*a+H*b),height=Math.round(H*a+W*b);
+  const ratio=Math.max(1,Math.sqrt(width*height/6700000));
+  const cos=ratio*Math.cos(angle),sin=ratio*Math.sin(angle);
+  const w=Math.round(width/ratio),h=Math.round(height/ratio);
+  const dx=(W-1-(w-1)*cos+(h-1)*sin)/2,dy=(H-1-(w-1)*sin-(h-1)*cos)/2;
+  const map=(x,y)=>[x*cos-y*sin+dx,x*sin+y*cos+dy];
+  if(!angle)return {gray,w,h,map,angle,ratio};
+  const buf=new Uint8Array(w*h);
+  for(let y=0,i=0;y<h;y++){
+    let sx=dx-y*sin,sy=dy+y*cos;
+    for(let x=0;x<w;x++,sx+=cos,sy+=sin,i++){
+      if(sx<0||sy<0||sx>=W-1||sy>=H-1)continue;
+      const l=sx|0,t=sy|0,fx=sx-l,fy=sy-t,p=t*W+l;
+      buf[i]=(gray[p]*(1-fx)+gray[p+1]*fx)*(1-fy)+(gray[p+W]*(1-fx)+gray[p+W+1]*fx)*fy;
+    }
+  }
+  return {gray:buf,w,h,map,angle,ratio};
+}
+// Running local mean removes slow variations in illumination, reflections and glare.
+function localInk(gray,w,h){
+  const radius=Math.max(9,Math.round(Math.min(w,h)/47)),col=new Uint32Array(w),diff=new Uint8Array(w*h);
+  for(let i=0;i<Math.min(h,radius)*w;i++)col[i%w]+=gray[i];
+  for(let y=0,i=0;y<h;y++){
+    const bot=y+radius,top=y-radius-1,rows=Math.min(y+radius+1,h)-Math.max(y-radius,0);
+    for(let x=0;x<w;x++)col[x]+=(bot<h?gray[bot*w+x]:0)-(top>=0?gray[top*w+x]:0);
+    let sum=0;
+    for(let x=0;x<Math.min(w,radius);x++)sum+=col[x];
+    for(let x=0;x<w;x++,i++){
+      if(x+radius<w)sum+=col[x+radius];
+      if(x>radius)sum-=col[x-radius-1];
+      const pixels=rows*(Math.min(w,x+radius+1)-Math.max(x-radius,0));
+      diff[i]=Math.max(0,gray[i]-sum/pixels);
+    }
+  }
+  return diff;
+}
+// Resolve connected bright strokes in place. A large component (e.g. a bright
+// table behind a phone) is discarded without keeping its entire area in memory.
+function textBoxes(source,level,w,h,mask,q){
+  for(let i=0;i<source.length;i++)mask[i]=source[i]>=level?2:0;
+  mask.fill(0,0,w);mask.fill(0,(h-1)*w);
+  for(let i=0;i<mask.length;i+=w){mask[i]=0;mask[i+w-1]=0}
+  const boxes=[],limit=q.length-1,edges=[-1,1,-w,w,-w-1,-w+1,w-1,w+1];
+  const maxH=Math.min(w*.15,h*.45),minH=Math.max(2,Math.floor(Math.min(w,h)*.0016));
+  for(let j=w;j<(h-1)*w;j++){
+    if(mask[j]!==2)continue;
+    let l=w,t=h,r=0,b=0,n=1;
+    q[0]=j;mask[j]=0;
+    for(let i=0;i<n;i++){
+      const p=q[i&limit],y=(p/w)|0,x=p-y*w;
+      if(x<l)l=x;if(x>=r)r=x+1;if(y<t)t=y;if(y>=b)b=y+1;
+      for(let k=0;k<8;k++){
+        const z=p+edges[k];
+        if(mask[z]===2){mask[z]=0;q[n++&limit]=z}
+      }
+    }
+    const ht=b-t,wd=r-l;
+    if(n<4||n>limit||ht<minH||ht>maxH||wd>ht*6||wd<ht*.055||n<ht*wd*.07||wd>w*.55)continue;
+    for(let i=0;i<n;i++)mask[q[i]]=1;
+    boxes.push({l,r,t,b,ht});
+    if(boxes.length>2600)return [];
+  }
+  return boxes;
+}
+function collectWords(boxes,w){
+  // Use spatial neighbours rather than a full-width projection. Keep punctuation
+  // and disconnected parts of Chinese characters attached to the same word.
+  boxes.sort((a,b)=>a.l-b.l);
+  const parent=boxes.map((_,i)=>i);
+  function root(j){while(parent[j]!==j){parent[j]=parent[parent[j]];j=parent[j]}return j}
+  for(let j=0;j<boxes.length;j++){
+    const a=boxes[j];
+    for(let i=j+1;i<boxes.length;i++){
+      const b=boxes[i],gap=b.l-a.r;
+      if(gap>Math.min(w*.08,a.ht*2.4+2))break;
+      const big=Math.max(a.ht,b.ht),small=Math.min(a.ht,b.ht);
+      const v=Math.max(a.t,b.t)-Math.min(a.b,b.b);
+      if(gap>big*.49||v>big*.24)continue;
+      if(gap>0&&v>small*.03)continue;
+      if(gap>0&&small<big*.12)continue;
+      parent[root(i)]=root(j);
+    }
+  }
+  const groups=new Map();
+  for(let i=0;i<boxes.length;i++){
+    const p=root(i),a=boxes[i],g=groups.get(p);
+    if(!g)groups.set(p,{...a});
+    else{g.l=Math.min(g.l,a.l);g.r=Math.max(g.r,a.r);g.t=Math.min(g.t,a.t);g.b=Math.max(g.b,a.b)}
+  }
+  return [...groups.values()].filter(g=>{
+    g.ht=g.b-g.t;g.y=(g.b+g.t)/2;g.a=(g.r-g.l)/g.ht;
+    return g.ht>=8&&g.ht<=w*.15&&g.a>.12&&g.a<7.5;
+  });
+}
+function photoScan(gray,W,H,debug,alreadyRead=false){
+  const slope=lineSlope(gray,W,H);
+  const primary=scanAxis(gray,W,H,slope,0,debug);
+  if(primary.length||alreadyRead)return primary;
+  // No dependency on EXIF rotation. Try other physical orientations only
+  // when the first pass cannot pair a label with any value.
+  const sideSlope=lineSlope(gray,W,H,true);
+  for(const turn of (W>H?[1,-1,2]:[2,1,-1])){
+    const other=scanAxis(gray,W,H,turn===2?slope:sideSlope,turn,debug);
+    if(other.length)return other;
+  }
+  return [];
+}
+function scanAxis(gray,W,H,slope,turn,debug){
+  const image=straighten(gray,W,H,slope,turn),{w,h,map,angle,ratio}=image;
+  const diff=localInk(image.gray,w,h),mask=new Uint8Array(w*h),q=new Uint32Array(131072);
+  const proj=new Uint32Array(w),out=[];
+  function project(g){
+    const {l,r,t,b}=g;proj.fill(0,l,r);
+    for(let y=t;y<b;y++)for(let x=l,j=y*w+l;x<r;x++,j++)proj[x]+=mask[j];
+    return runs(proj.subarray(l,r)).map(([a,b])=>[a+l,b+l]);
+  }
+  for(const [src,threshold] of [[diff,32],[diff,54],[diff,76],[image.gray,178],[image.gray,208]]){
+    if(turn&&threshold===76&&!out.length)break;
+    const groups=collectWords(textBoxes(src,threshold,w,h,mask,q),w);
+    if(debug)debug({threshold,slope,groups});
+    if(groups.length<2||groups.length>460)continue;
+    for(const g of groups){
+      if(g.a<1.68||g.a>5.36)continue;
+      const values=groups.filter(v=>v.l-g.r>g.ht*1.2&&v.ht/g.ht>=.52&&v.ht/g.ht<=1.34&&Math.abs(v.y-g.y)<g.ht*1.14&&v.a<5.8&&v.r<w-2&&v.l-g.l<g.ht*42);
+      if(!values.length)continue;
+      project(g);
+      const lab=label(mask,w,g,g.t,g.b,proj);
+      if(!lab)continue;
+      if(debug)debug({threshold,g,lab});
+      if(!lab.key||lab.mean<.57||lab.min<.39||lab.gap<.035)continue;
+      const candidates=values.filter(v=>v.l-g.l>g.ht*4.8&&v.ht/g.ht>.58);
+      if(!candidates.length)continue;
+      candidates.sort((a,b)=>Math.abs(a.y-g.y)-Math.abs(b.y-g.y));
+      const v=candidates[0];
+      if(candidates.slice(1).some(c=>Math.abs(c.y-v.y)<g.ht*.48&&Math.max(c.l-v.r,v.l-c.r)<g.ht*3))continue;
+      v.parts=project(v);
+      const dig=readValue(mask,w,v,v.t,v.b,lab.key==='rate');
+      if(debug)debug({threshold,g,lab,v,dig});
+      if(!dig||dig.low<.57||dig.avg<.66)continue;
+      const top=map(v.l,v.t),bot=map(v.r,v.b),opp=map(v.l,v.b),corner=map(v.r,v.t);
+      const x0=g.l,cy=g.y;
+      const xs=[top[0],bot[0],opp[0],corner[0]],ys=[top[1],bot[1],opp[1],corner[1]];
+      const tile={center:map((v.l+v.r)/2,v.y),angle,width:(v.r-v.l+v.ht*.5)*ratio,height:v.ht*1.5*ratio};
+      const weak=dig.split||lab.mean<.66||lab.min<.49||lab.gap<.075||dig.low<.67||dig.gap<.035||dig.pc<.55;
+      const weight=lab.mean+dig.avg+.3*dig.low+Math.min(.1,dig.gap)+Math.min(.1,lab.gap);
+      out.push({key:lab.key,value:dig.value,weak,weight,cy,x0,ht:g.ht,
+        top:Math.floor(Math.min(...ys)),bot:Math.ceil(Math.max(...ys)),
+        x2:Math.floor(Math.min(...xs)),x3:Math.ceil(Math.max(...xs)),photo:true,tile});
+    }
+  }
+  const lines=[];
+  for(const hit of out){
+    const peers=lines.find(row=>Math.abs(row[0].cy-hit.cy)<hit.ht*.67&&Math.abs(row[0].x0-hit.x0)<hit.ht*1.5);
+    if(peers)peers.push(hit);else lines.push([hit]);
+  }
+  return lines.map(line=>{
+    const ranked=line.map(e=>({...e,count:line.filter(a=>a.key===e.key&&a.value===e.value).length}));
+    ranked.sort((a,b)=>b.count-a.count||b.weight-a.weight);
+    const hit=ranked[0];
+    const agreeing=ranked.filter(a=>a.key===hit.key&&a.value===hit.value);
+    // One boundary estimate may join adjacent digits. Prefer an unambiguous
+    // separation of the same number; never accept a lone vote automatically.
+    hit.weak=hit.count<2||hit.count*2<=ranked.length||!agreeing.some(a=>!a.weak);
+    if(hit.x2<0||hit.x3>W||hit.top<0||hit.bot>H)hit.weak=true;
+    return hit;
+  });
+}
+ return {scan,read};
 })();
 // A session exists only while the review dialog is open. Source files and
 // thumbnails are never part of the calculator state, history or export model.
@@ -2035,7 +2271,7 @@ function bindOcr(){
     if(!current)return;
     current=null;
     dlg.classList.remove('scanning');
-    if(panel.querySelector('#scanProgress,#scanReview'))panel.replaceChildren();
+    if(panel.querySelector('#scanProgress,#scanReview,#frameView'))panel.replaceChildren();
     $('scanFiles').value='';
   }
   dlg.addEventListener('cancel',e=>{if(current){e.preventDefault();clearReview();closeDialog()}});
@@ -2052,11 +2288,131 @@ function bindOcr(){
     if(!files.length)return;
     const rows={};
     for(const k of order)rows[k]={picks:[],value:'',selected:false,manual:false,touched:false};
-    const job=current={side:target,resetDemo:isPristineExample(),rows,total:0,noMatch:0,failed:0,capped:false};
+    const job=current={side:target,resetDemo:isPristineExample(),rows,sources:[],total:0,noMatch:0,failed:0,capped:false};
     dlg.classList.add('scanning');processFiles(job,files);
   };
+// A retry is optional. Its four points are relative to the user's picture,
+  // not the device, the layout of the camp page or a specific resolution.
+  function rectify(img,points,canvas,ctx){
+    const pts=points.map(p=>[p[0]*img.naturalWidth,p[1]*img.naturalHeight]);
+    const xx=pts.map(p=>p[0]),yy=pts.map(p=>p[1]),x0=Math.min(...xx),y0=Math.min(...yy);
+    const bw=Math.max(...xx)-x0,bh=Math.max(...yy)-y0;
+    const distance=(i,j)=>Math.hypot(xx[i]-xx[j],yy[i]-yy[j]);
+    let width=(distance(0,1)+distance(2,3))/2,height=(distance(1,2)+distance(3,0))/2;
+    if(Math.min(width,height)<20)throw Error('small');
+    const zoom=Math.min(2.2,1550/width,4200/height,Math.sqrt(3800000/(width*height)));
+    const w=canvas.width=Math.round(width*zoom),h=canvas.height=Math.round(height*zoom);
+    const temp=document.createElement('canvas'),scale=Math.min(1,Math.sqrt(5200000/(bw*bh)),5100/bw,5100/bh);
+    const tw=temp.width=Math.max(2,Math.round(bw*scale)),th=temp.height=Math.max(2,Math.round(bh*scale));
+    const c=temp.getContext('2d',{alpha:false,willReadFrequently:true});
+    c.imageSmoothingQuality='high';c.drawImage(img,x0,y0,bw,bh,0,0,tw,th);
+    const raw=c.getImageData(0,0,tw,th).data,output=ctx.createImageData(w,h);
+    temp.width=temp.height=1;
+    const [[a,b],[d,e],[f,g],[k,l]]=pts.map(([x,y])=>[(x-x0)*(tw-1)/bw,(y-y0)*(th-1)/bh]);
+    const dx=d-f,dy=e-g,mx=k-f,my=l-g,px=a-d+f-k,py=b-e+g-l;
+    const det=dx*my-mx*dy;
+    if(Math.abs(det)<1)throw Error('corners');
+    const u=(px*my-py*mx)/det,v=(dx*py-dy*px)/det;
+    for(let y=0,n=0;y<h;y++){
+      const t=y/h;
+      for(let x=0;x<w;x++,n+=4){
+        const s=x/w,z=1/(1+u*s+v*t);
+        const sx=Math.max(0,Math.min(tw-1.001,(a+(d-a+d*u)*s+(k-a+k*v)*t)*z));
+        const sy=Math.max(0,Math.min(th-1.001,(b+(e-b+e*u)*s+(l-b+l*v)*t)*z));
+        const ix=sx|0,iy=sy|0,fx=sx-ix,fy=sy-iy,j=(iy*tw+ix)*4;
+        for(let k=0;k<3;k++){
+          const p=j+k,r=p+4*tw;
+          output.data[n+k]=(raw[p]*(1-fx)+raw[p+4]*fx)*(1-fy)+(raw[r]*(1-fx)+raw[r+4]*fx)*fy;
+        }
+        output.data[n+3]=255;
+      }
+    }
+    ctx.putImageData(output,0,0);
+  }
+  async function frame(job,index){
+    const choices=job.sources.map(({index:i})=>'<option value="'+i+'" '+(i===index?'selected':'')+'>第 '+i+' 张</option>').join('');
+    openDialog('框选识别范围','<div id="frameView"><div class="scan-top"><select id="frameSource" aria-label="选择图片" '+(job.sources.length<2?'hidden':'')+'>'+choices+'</select><button class="text" id="frameReset">重置范围</button></div>'+
+      '<div class="scan-hint">拖动四角框住属性名和对应数字，尽量贴合面板倾斜方向。也可以只框一行。</div>'+
+      '<div id="frameBox"><canvas id="frameCanvas"></canvas>'+['左上','右上','右下','左下'].map((a,i)=>'<button id="framePoint'+i+'" aria-label="'+a+'角" class="frame-handle"></button>').join('')+'</div>'+
+      '<div id="frameStatus" role="status"></div><div class="scan-actions"><button id="frameBack">返回核对</button><button id="frameRead" class="primary" disabled>识别框内属性</button></div></div>');
+    const box=$('frameBox'),screen=$('frameCanvas'),ctx=screen.getContext('2d');
+    const item=job.sources.find(p=>p.index===index);
+    const ok=()=>live(job)&&screen===$('frameCanvas');
+    $('frameBack').onclick=()=>review(job);
+    $('frameSource').onchange=e=>frame(job,Number(e.target.value));
+    const url=URL.createObjectURL(item.file),image=new Image(),preview=document.createElement('canvas');
+    try{
+      await new Promise((res,rej)=>{image.onload=res;image.onerror=rej;image.src=url});
+      if(!ok())return;
+      const scale=Math.min(1,1100/image.naturalWidth,1650/image.naturalHeight);
+      screen.width=preview.width=Math.round(image.naturalWidth*scale);
+      screen.height=preview.height=Math.round(image.naturalHeight*scale);
+      box.style.width='min(100%, '+(screen.width/screen.height*45)+'vh)';
+      preview.getContext('2d').drawImage(image,0,0,screen.width,screen.height);
+    }catch(e){if(ok())$('frameStatus').textContent='图片读取失败，请返回核对。';return}
+    finally{URL.revokeObjectURL(url);image.removeAttribute('src')}
+    let pts;
+    function draw(){
+      ctx.drawImage(preview,0,0);
+      ctx.beginPath();
+      pts.forEach(([x,y],i)=>{
+        const handle=$('framePoint'+i);handle.style.left=x*100+'%';handle.style.top=y*100+'%';
+        ctx.lineTo(x*screen.width,y*screen.height);
+      });
+      ctx.closePath();ctx.lineWidth=Math.max(2,screen.width/150);ctx.strokeStyle='#ffdc95';ctx.stroke();
+      ctx.rect(0,0,screen.width,screen.height);ctx.fillStyle='#040914a6';ctx.fill('evenodd');
+    }
+    function reset(){pts=[[.05,.05],[.95,.05],[.95,.95],[.05,.95]];draw()}
+    reset();$('frameReset').onclick=reset;
+    function move(i,x,y){
+      const prev=pts[i];pts[i]=[Math.max(0,Math.min(1,x)),Math.max(0,Math.min(1,y))];
+      if(pts.some(([x,y],j)=>{
+        const [a,b]=pts[(j+1)%4],[c,d]=pts[(j+2)%4];
+        return (a-x)*(d-y)-(b-y)*(c-x)<.003;
+      }))pts[i]=prev;
+      draw();
+    }
+    for(let i=0;i<4;i++){
+      const handle=$('framePoint'+i);
+      handle.onpointerdown=e=>{handle.setPointerCapture(e.pointerId);e.preventDefault()};
+      handle.onpointermove=e=>{
+        if(!handle.hasPointerCapture(e.pointerId))return;
+        const r=box.getBoundingClientRect();move(i,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
+      };
+      handle.onkeydown=e=>{
+        const step={ArrowLeft:[-.01,0],ArrowRight:[.01,0],ArrowUp:[0,-.01],ArrowDown:[0,.01]}[e.key];
+        if(step){e.preventDefault();move(i,pts[i][0]+step[0],pts[i][1]+step[1])}
+      };
+    }
+    $('frameRead').disabled=false;
+    $('frameRead').onclick=async()=>{
+      $('frameRead').disabled=true;$('frameStatus').textContent='正在识别框内属性…';
+      const points=pts.map(p=>p.slice());
+      try{
+        await yieldFrame();if(!ok())return;
+        const hits=await decode(item.file,points);
+        if(!ok())return;
+        if(hits.length){
+          if(item.empty){job.noMatch--;item.empty=false}
+          mergeHits(job,hits,index,true);
+          review(job);return;
+        }
+        $('frameStatus').textContent='没有读到完整属性，请调整四角，保留左右两列。';
+      }catch(e){if(ok())$('frameStatus').textContent='请扩大范围后重试。'}
+      if(ok())$('frameRead').disabled=false;
+    };
+  }
   function mini(canvas,hit){
     const c=document.createElement('canvas'),ctx=c.getContext('2d');
+    if(hit.tile){
+      // Draw the original number upright even when the camera was sideways.
+      const {center,angle,width,height}=hit.tile;
+      c.height=78;c.width=Math.min(360,Math.round(78*width/height));
+      ctx.imageSmoothingQuality='high';
+      ctx.translate(c.width/2,c.height/2);ctx.scale(c.width/width,c.height/height);
+      ctx.rotate(-angle);ctx.drawImage(canvas,-center[0],-center[1]);
+      return c.toDataURL('image/png');
+    }
     const ht=hit.bot-hit.top;
     const pw=Math.round(ht*.25),ph=Math.round(ht*.22);
     const x=Math.max(0,hit.x2-pw),y=Math.max(0,hit.top-ph);
@@ -2071,20 +2427,24 @@ function bindOcr(){
     ctx.putImageData(pixels,0,0);
     return c.toDataURL('image/png');
   }
-  async function decode(file){
+  async function decode(file,points=null){
     if(!file.size||file.size>32*1024*1024||!(/^(image\/(jpeg|png|webp|heic|heif|avif|jpg|bmp))$/i.test(file.type)||!file.type&&/\.(jpe?g|png|webp|heic|heif|avif|bmp)$/i.test(file.name)))throw Error('type');
     const url=URL.createObjectURL(file),img=new Image(),can=document.createElement('canvas');
     try{
       await new Promise((ok,fail)=>{img.onload=ok;img.onerror=fail;img.src=url});
       const iw=img.naturalWidth,ih=img.naturalHeight;
       if(!iw||!ih||iw*ih>64000000)throw Error('size');
-      const scale=Math.min(1,iw>ih?2600/iw:1536/iw,5400/ih,Math.sqrt(5000000/(iw*ih)));
-      const w=can.width=Math.max(1,Math.round(iw*scale)),h=can.height=Math.max(1,Math.round(ih*scale));
+      // Supersample small forwarded pictures before isolating narrow strokes.
+      // Keep the same pixel budget on low-memory phones and tall images.
+      const scale=Math.min(iw<=760?2:1,iw>ih?2600/iw:1536/iw,5400/ih,Math.sqrt(5000000/(iw*ih)));
+      if(!points){can.width=Math.max(1,Math.round(iw*scale));can.height=Math.max(1,Math.round(ih*scale))}
       const ctx=can.getContext('2d',{alpha:false,willReadFrequently:true});
-      ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,w,h);
+      if(points)rectify(img,points,can,ctx);
+      else{ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,can.width,can.height)}
+      const w=can.width,h=can.height;
       const raw=ctx.getImageData(0,0,w,h).data,gray=new Uint8Array(w*h);
       for(let n=0,j=0;n<gray.length;n++,j+=4)gray[n]=(raw[j]*3+raw[j+1]*6+raw[j+2])/10;
-      const hits=statReader.scan(gray,w,h);
+      const hits=statReader.read(gray,w,h);
       return hits.slice(0,24).map(hit=>({...hit,thumb:mini(can,hit)}));
     }finally{
       img.onload=img.onerror=null;img.removeAttribute('src');URL.revokeObjectURL(url);
@@ -2107,24 +2467,28 @@ function bindOcr(){
         const hits=await decode(files[i]);
         if(!live(job))return;
         if(!hits.length)job.noMatch++;
-        for(let hit of hits){
-          const row=job.rows[hit.key];
-          const item={text:String(hit.value),image:hit.thumb,weak:hit.weak,index:job.total};
-          const duplicate=row.picks.findIndex(p=>p.text===item.text);
-          if(duplicate>=0){
-            if(row.picks[duplicate].weak&&!item.weak)row.picks[duplicate]=item;
-            else continue;
-          }else row.picks.push(item);
-          if(!row.manual){
-            if(row.picks.length===1){
-              row.value=item.text;
-              if(!row.touched)row.selected=!item.weak;
-            }else{row.selected=false;row.value=''}
-          }
-        }
+        job.sources.push({index:job.total,file:files[i],empty:!hits.length});
+        mergeHits(job,hits,job.total);
       }catch(e){job.failed++}
     }
     if(live(job))review(job);
+  }
+  function mergeHits(job,hits,index,framed=false){
+    for(let hit of hits){
+      const row=job.rows[hit.key];
+      const item={text:String(hit.value),image:hit.thumb,weak:hit.weak,index,framed};
+      const duplicate=row.picks.findIndex(p=>p.text===item.text);
+      if(duplicate>=0){
+        if(row.picks[duplicate].weak&&!item.weak)row.picks[duplicate]=item;
+        else continue;
+      }else row.picks.push(item);
+      if(!row.manual){
+        if(row.picks.length===1){
+          row.value=item.text;
+          if(!row.touched)row.selected=!item.weak;
+        }else{row.selected=false;row.value=''}
+      }
+    }
   }
   function review(job){
     const total=order.filter(k=>job.rows[k].picks.length>0).length;
@@ -2132,11 +2496,12 @@ function bindOcr(){
     if(job.failed)error.push(job.failed+' 张无法读取，请选 32 MB 以内的 JPG 或 PNG 截图。');
     if(job.noMatch)error.push(job.noMatch+' 张未匹配到属性，请保留同一行的中文名称和完整数值。');
     if(job.capped)error.push('一次最多 8 张，多出的图片已跳过。');
-    const prompts=total===0?'请选营地「属性总览」深色原图，也可以直接在下方填写。':
-      total<6?'可补充同一角色的截图，缺少的项目也可手填。':'请对照原图核对数值，可直接修改或取消勾选。';
-    openDialog('核对截图属性',
+    const missing=order.filter(k=>!job.rows[k].picks.length).map(k=>localNames[k]);
+    const prompts=total===0?'可选「属性总览」截图或拍屏照片。尽量拍近、避开反光，也可手填。':
+      total<6?'未识别到'+missing.join('、')+'。可补图或手填，未勾选的项目不覆盖。':'请对照原图核对数值，可直接修改或取消勾选。';
+    openDialog('核对识别结果',
       '<div id="scanReview"><div class="scan-toggle" aria-label="导入对象"><button id="scan-to-me">我的属性</button><button id="scan-to-foe">对手属性</button></div>'+
-      '<div class="scan-top"><div id="scanCount"><b>识别到 '+total+' / 6 项</b> · '+job.total+' 张图</div><button class="text" id="scanMore" '+(job.total>=8?'disabled':'')+'>＋ 补充截图</button></div>'+
+      '<div class="scan-top"><div id="scanCount"><b>识别到 '+total+' / 6 项</b> · '+job.total+' 张</div><button class="text" id="scanRetry" '+(job.sources.length?'':'hidden')+'>框选重试</button><button class="text" id="scanMore" '+(job.total>=8?'disabled':'')+'>＋ 补图</button></div>'+
       '<div id="scanMsg" role="status" '+(!error.length?'hidden':'')+'>'+error.join(' ')+'</div><div id="scanInfo">'+prompts+'</div>'+
       '<div class="scan-labels"><span>选择项目</span><span>原图数字</span><span>填入数值</span></div>'+
       order.map(k=>'<div class="scan-row" id="scanRow-'+k+'"><label><input id="accept-'+k+'" type="checkbox">'+localNames[k]+'</label>'+
@@ -2159,8 +2524,8 @@ function bindOcr(){
       else thumb.textContent='未识别';
       const notes=[];
       if(row.picks.length>1){
-        const options=row.picks.map((p,i)=>'<button data-pick="'+i+'" aria-pressed="'+(p.text===row.value)+'">图 '+p.index+' · '+p.text+(k==='rate'?'%':'')+'</button>').join('');
-        notes.push((!row.manual?'<b>多张数值不同，请选择或手填</b><br>':'')+options);
+        const options=row.picks.map((p,i)=>'<button data-pick="'+i+'" aria-pressed="'+(p.text===row.value)+'">图 '+p.index+(p.framed?' 框选':'')+' · '+p.text+(k==='rate'?'%':'')+'</button>').join('');
+        notes.push((!row.manual?'<b>同一属性有不同读数，请选择或手填</b><br>':'')+options);
       }else if(pic?.weak&&!row.manual&&!row.selected)notes.push('<b>请核对，确认后勾选</b>');
       if(invalid)notes.push('<span class="bad">'+(k==='rate'?'请输入 0 到 100 的百分数':'请输入 0 到 999999 的整数')+'</span>');
       const old=s[job.side][k];
@@ -2197,6 +2562,7 @@ function bindOcr(){
     }
     refresh();
     $('scanCancel').onclick=dismiss;
+    $('scanRetry').onclick=()=>frame(job,(job.sources.find(v=>v.empty)||job.sources[job.sources.length-1]).index);
     $('scanMore').onclick=()=>$('scanAdd').click();
     $('scanAdd').onchange=e=>{const files=Array.from(e.target.files||[]);if(files.length)processFiles(job,files)};
     $('scanApply').onclick=()=>{
