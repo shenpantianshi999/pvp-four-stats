@@ -432,9 +432,465 @@ dialog.scanning .bar h2{color:var(--gold)}
  .brand .byline:before{width:13px}
 }
 @media(max-width:310px){#home header,#pvp-four-stats header{flex-wrap:wrap}}
+/* 独立入口，原有角色与战歌表单保持挂载 */
+#vNav{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #394558;margin-bottom:20px;background:#141e2ca1}
+#vNav button{border:0;background:none;border-radius:0;position:relative;min-height:51px;gap:9px;font-size:1rem;padding:0 4px;color:#b9c7dc}
+#vNav button[aria-current]{color:var(--gold);background:linear-gradient(0deg,#edd19e0e,transparent)}
+#vNav button[aria-current]:after{content:'';position:absolute;bottom:-1px;width:48%;height:2px;background:var(--gold)}
+#vFast{display:grid;grid-template-columns:1.45fr 1fr;gap:12px;margin-bottom:14px}
+#vFast #openRating{margin:0}
+.v-more,.v-morph{background:#1e2c40;color:#dae8fe;border-color:#425775;border-radius:12px}
+.v-more{font-size:1rem}
+.v-more svg,.v-morph svg{color:var(--aqua)}
+.v-about{display:flex;width:100%;justify-content:flex-start;white-space:normal;text-align:left;line-height:1.6;font-weight:400;color:#b5c3d5;background:#111a28;border:0;border-radius:0;border-top:1px solid var(--line);padding:8px var(--pad);font-size:.8rem}
+#vScope svg{color:#95c3df;width:16px;height:16px}
+#vScope svg:last-child{margin-left:auto}
+.v-intro,.v-meta,.v-resultshead,.v-favtitle,.v-name,.v-tags,.v-ctas,.v-filter,.v-split,.v-dtags{display:flex;align-items:center;gap:8px}
+.v-intro,.v-meta{justify-content:space-between}
+.v-intro h2{font-size:1.29rem;font-weight:660;letter-spacing:.03em;margin:0}
+.v-morph{min-height:42px;font-size:.91rem;border-radius:10px}
+.v-mode{display:flex;gap:3px;border:1px solid #36475e;border-radius:11px;background:#0e1623;padding:3px}
+.v-mode button{border:0;border-radius:8px;color:#b5c5df;background:none;padding:0 13px;font-size:.88rem;min-height:37px;flex:1}
+.v-mode button[aria-pressed=true]{background:#394658;color:#fff0cc;box-shadow:0 1px 3px #09122255}
+.v-search{display:flex;align-items:center;position:relative;margin:14px 0 10px}
+.v-search>svg{position:absolute;left:15px;color:var(--muted)}
+#vSearch{margin:0;font-size:16px;width:100%;height:48px;min-width:0;text-align:left;padding:0 44px;background:#0d1522;border:1px solid #3d4c64;border-radius:12px;color:var(--ink)}
+#vSearch::-webkit-search-cancel-button{display:none}
+#vSearch::placeholder{color:#98a9c1;font-size:.92rem}
+#vClear{position:absolute;right:4px;min-width:40px}
+.v-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:5px;border:1px solid var(--line);background:#151d2a;border-radius:12px}
+.v-chips button{padding:4px 2px;color:#bdcada;border:1px solid transparent;background:transparent;min-height:45px}
+.v-chips button[aria-pressed=true],.v-morph[aria-pressed=true]{background:#383330;border-color:#6c5941;color:var(--gold)}
+.v-morph[aria-pressed=true] svg{color:inherit}
+.v-filter:not(:empty),.v-pair{margin-top:10px}
+#vConditions select{width:100%;text-align:left;padding:0 10px;min-height:42px;height:42px;font-size:.91rem;background-color:#1a2432;border:1px solid #37455a;border-radius:9px;color:#e0e9f5}
+#vConditions .v-filter select{flex:1}
+.v-pair{display:grid;grid-template-columns:1fr 44px 1fr;align-items:end;gap:4px}
+.v-pair label{color:var(--muted);font-size:.84rem}
+#vConditions .v-pair select{display:block;margin-top:5px;font-size:1rem}
+.v-pair .iconbtn{color:var(--aqua)}
+.v-feature{display:grid;grid-template-columns:1fr 1fr .75fr;align-items:center;background:linear-gradient(105deg,#312d27,#202736 60%,#1a2c39);border:1px solid #514d46;border-radius:var(--radius);margin:14px 0 0;padding:15px 0}
+.v-feature button{background:none;border:0;flex-direction:column;line-height:1.25;gap:7px;padding:0;border-radius:0;color:#e6dfd3;font-weight:450;font-size:.92rem}
+.v-feature button+button{border-left:1px solid #4c535f}
+.v-feature button:last-child{color:var(--aqua);font-weight:600}
+#vResults .v-feature svg{width:24px;height:24px}
+.v-feature strong{font-size:1.8rem;line-height:1.1;color:var(--gold);font-weight:650}
+.v-feature em{font-size:1.09rem;font-style:normal;margin-left:2px}
+.v-resultshead{margin:20px 0 8px}
+.v-resultshead b,.v-subtitle{font-size:1.04rem;font-weight:650}
+.v-resultshead small{font-size:.86rem}
+.v-resultshead .text,.v-favtitle .text{margin-left:auto;min-height:28px}
+.v-small,.v-text{color:var(--muted);font-size:.86rem;line-height:1.65;font-weight:400}
+.v-small{margin:10px 0}
+.v-lead{margin:-3px 0 12px}
+.v-list,.v-mtable{background:var(--panel);border:1px solid #334155;border-radius:var(--radius);overflow:hidden}
+.v-list>button{border:0;border-radius:0;background:transparent;white-space:normal;text-align:left;width:100%;font-weight:400;padding:15px var(--pad);justify-content:flex-start}
+.v-list>button+button{border-top:1px solid var(--line)}
+.v-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#303c4e;gap:1px}
+.v-tiles>button,.v-tiles>button+button{border:0;background:var(--panel)}
+.v-entry{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:6px;align-content:center}
+.v-name{grid-area:1/1;font-size:1rem;flex-wrap:wrap;gap:3px 6px}
+.v-name b,.v-copy b{font-weight:600;color:#f1f4fc;line-height:1.5}
+.v-name small{font-size:.75rem;color:#a6b9d0;line-height:1.4}
+#vHub .v-name svg,#vSheet #vFav[aria-pressed=true] svg{color:var(--gold);fill:currentColor}
+#vHub .v-name svg{width:14px;height:14px}
+.v-tags{grid-area:1/2;gap:4px;justify-content:flex-end}
+.v-tag{font-size:.75rem;display:inline-flex;padding:3px 7px;font-weight:500;line-height:1.4;white-space:nowrap;border-radius:6px;color:#b6c2d4;background:#273141}
+.v-tag.cap{background:#3b342b;color:var(--gold)}
+.v-tag.less{color:#ffb59f;background:#3d2a2b}
+.v-tag.full{color:#90e5c5;background:#193733}
+.v-tag.blue{color:#acd5ff;background:#213652}
+.v-desc,.v-copy small{font-size:.87rem;line-height:1.55;color:#b8c6db}
+.v-desc{grid-area:2/1/3/3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#vHub .v-entry>svg,#vHub .v-line>svg,#vBody .v-line>svg{width:16px;color:#93a6be;justify-self:end}
+.v-entry>svg{grid-area:1/3/3/4}
+.v-wide{display:flex;width:100%;margin:14px 0 3px;white-space:normal;min-height:46px}
+.v-none{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:30px 12px}
+#vHub .v-none svg{height:29px;width:29px;color:#d7b985;margin-bottom:4px}
+.v-none button{margin-top:8px}
+.v-mtable{margin-top:10px}
+.v-mtable>div{display:grid;grid-template-columns:1fr 1fr 1.2fr;align-items:stretch;border-top:1px solid var(--line)}
+.v-mtable>div:first-child{background:#223145;border-top:none}
+.v-mtable>div:nth-child(even){background:#192433}
+.v-mtable button,.v-mtable b,.v-mtable span{display:flex;align-items:center;justify-content:flex-start;text-align:left;white-space:normal;line-height:1.55;padding:10px var(--pad);font-size:.94rem;min-height:47px;background:none;border:0;border-radius:0;gap:0}
+.v-mtable button{color:#e8f2ff;font-weight:500}
+.v-mtable b{color:var(--gold)}
+.v-mtable span:last-child{color:#bdcbde}
+#vResults .v-mtable svg{color:#81babc;width:14px}
+.v-mine{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;margin-top:18px}
+.v-line{gap:12px;min-height:73px}
+.v-icon{align-self:center;color:var(--gold);display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#2d3440;flex-shrink:0}
+#vBody .v-icon svg,#vHub .v-icon svg{width:21px;height:21px}
+.v-copy{display:grid;flex:1;gap:3px;font-size:1rem}
+.v-ctas{margin:12px 0 8px;flex-wrap:wrap}
+.v-ctas button{flex:1;padding:8px;min-width:120px;white-space:normal}
+.v-favtitle{margin:16px 0 10px;gap:15px}
+.v-favtitle button[data-vmine]{padding:0;min-height:37px;border:0;border-bottom:2px solid transparent;color:var(--muted);background:none;border-radius:0}
+.v-favtitle button[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+.v-subtitle{margin:0 0 12px}
+.v-sign{margin-top:20px;text-align:center;letter-spacing:.05em;font-size:.84rem;color:#c6b69e}
+.v-freeze{overflow:hidden}
+#vSheet{width:min(540px,calc(100% - 20px));scrollbar-width:thin}
+.v-sheetbar{position:sticky;top:0;z-index:3;display:flex;gap:4px;align-items:center;background:#202c3e;border-bottom:1px solid #39485d;padding:6px 9px 6px var(--pad)}
+.v-sheetbar h2{margin-right:auto;font-size:1.08rem;line-height:1.5}
+#vPrev{margin-left:-8px}
+#vPrev svg{transform:rotate(180deg)}
+#vClose,#vFav{min-width:40px}
+#vSheet .iconbtn svg{width:21px;height:21px}
+#vBody{padding:var(--pad);line-height:1.68}
+.v-meta{color:#afc3de;font-size:.86rem}
+#vSaved{color:var(--gold)}
+.v-pick{margin:0 0 14px}
+.v-limit{display:flex;align-items:center;justify-content:space-between;color:var(--gold);padding:9px 14px;border:1px solid #5a5041;border-radius:11px;background:#2c2b29;margin:12px 0 4px}
+.v-limit strong{font-size:1.7rem;line-height:1.45}
+.v-brief{font-size:1.02rem;font-weight:550;margin:9px 0}
+.v-dl{font-size:.94rem;margin:14px 0}
+.v-dl>div{display:grid;grid-template-columns:4.2em 1fr;align-items:start;gap:12px;border-top:1px solid #334054;padding:11px 0}
+.v-dl dt{color:#9fb2cc}
+.v-dl dd{margin:0;color:#e5ecf7}
+.v-callout{padding:10px 13px;background:#202f42;border-left:3px solid #749dc8;font-size:.86rem;color:#d1dded;border-radius:0 8px 8px 0}
+.v-related{display:grid;gap:8px;margin-top:16px}
+.v-related button{justify-content:space-between;white-space:normal;text-align:left}
+@media(hover:hover){.v-list>button:hover,.v-chips button:hover,#vNav button:hover,.v-mtable button:hover{background-color:#273548}}
+
+@media(max-width:880px){
+ :root{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ #home{padding-bottom:calc(95px + env(safe-area-inset-bottom))}
+ #vNav{position:fixed;inset:auto 0 0 0;z-index:6;background:#141e2d;box-shadow:0 -6px 22px #050a1244;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);margin:0;border:0;border-top:1px solid #39465a}
+ #vNav button{min-height:65px;flex-direction:column;gap:4px;line-height:1.4;font-size:.79rem}
+ #vNav button[aria-current]{background:linear-gradient(#ecd1980f,transparent)}
+ #vNav button[aria-current]:after{bottom:auto;top:-1px;width:36px}
+ #vNav svg{width:22px;height:22px}
+ #toast{bottom:calc(78px + env(safe-area-inset-bottom))}
+ #vFast{gap:8px;grid-template-columns:1.15fr 1fr;margin-bottom:12px}
+ #vFast #openRating,#vFast .v-more{min-height:46px;padding:0 8px;justify-content:center;gap:7px;font-size:.92rem}
+ #vFast #openRating span{display:none}
+ #vFast #openRating .right{width:15px;height:15px}
+ .v-about{padding:8px 11px;font-size:.76rem;gap:5px}
+ .v-intro h2{font-size:1.15rem}
+ .v-mode button{font-size:.82rem;padding:0 10px;min-height:34px}
+ .v-morph{min-height:41px}
+ .v-search{margin:12px 0 10px}
+ #vSearch{height:45px}
+ .v-chips{gap:3px;padding:4px}
+ .v-chips button{flex-direction:column;gap:4px;font-size:.84rem;min-height:60px;line-height:1.35}
+ #vHub .v-chips svg{width:20px;height:20px}
+ .v-filter{gap:6px}
+ #vConditions .v-filter select{font-size:.85rem;padding:0 6px}
+ .v-feature{padding:13px 0;grid-template-columns:1fr 1fr .73fr;margin-top:12px}
+ .v-feature button{font-size:.82rem}
+ .v-feature strong{font-size:1.62rem}
+ .v-feature em{font-size:.95rem}
+ .v-small,.v-text,.v-desc,.v-copy small{font-size:.83rem}
+ .v-resultshead{margin:15px 0 6px}
+ .v-name{font-size:.96rem}
+ .v-lead{margin-bottom:10px}
+ .v-tiles{display:block}
+ .v-tiles>button+button{border-top:1px solid var(--line)}
+ .v-list>button{padding:13px var(--pad)}
+ .v-entry{gap:5px}
+ .v-tag{padding:3px 6px}
+ .v-mtable button,.v-mtable span,.v-mtable b{font-size:.85rem;padding:9px 4px 9px 10px}
+ .v-mtable span:last-child{font-size:.8rem}
+ .v-mtable>div{grid-template-columns:1fr 1fr 1.06fr}
+ .v-mine{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:13px}
+ .v-sheetbar h2{font-size:1.02rem}
+ .v-dl{font-size:.9rem}
+}
+@media(max-width:376px){
+ .v-intro h2{font-size:1.08rem}
+ .v-mode button{font-size:.78rem;padding:0 8px}
+ .v-list>button{padding:12px 10px}
+ #vFast #openRating,#vFast .v-more{font-size:.86rem;gap:5px;padding:0 4px}
+ .v-about{font-size:.73rem}
+ .v-tag{padding:2px 4px;font-size:.7rem}
+ .v-feature button,.v-chips button{font-size:.78rem}
+ .v-name{font-size:.91rem}
+ .v-mtable button,.v-mtable span,.v-mtable b,.v-mtable span:last-child{font-size:.79rem;padding:8px 2px 8px 6px}
+ .v-dl>div{gap:8px}
+ .v-favtitle{gap:12px}
+ #vConditions .v-filter select{font-size:.8rem;padding:0 3px}
+}
+
+@media(max-width:376px){
+ .v-mtable>div{grid-template-columns:1fr 1fr 1.24fr}
+ #vConditions .v-filter select{background-position:right 5px center;padding-right:21px}
+}
+.v-name:has(small){display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:1px}
+.v-name small{grid-column:1/-1}
+.v-name:has(small) b{grid-column:1}
+.v-name:has(small) svg{grid-column:2}
+.v-copy small{overflow-wrap:anywhere}
+
+
+.excalc {display:grid;gap:12px;grid-template-columns:minmax(0,1fr);color:#edf2f8;line-height:1.55;font-size:15px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.excalc .ex-top {display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;color:#b9c9dd;font-size:13px;margin:-5px 0 -4px}
+.excalc .ex-mark {margin-right:auto}
+.excalc .ex-inline {background:transparent;min-height:35px;color:#efd09b;border:none;font-weight:600;font-size:14px;padding:0 4px}
+.excalc .ex-current {color:#f2d6a5;border-left:3px solid #dbb97c;padding:1px 0 1px 11px;font-weight:650}
+.excalc .ex-current small {display:block;font-size:13px;color:#c9d2e1;font-weight:400}
+.excalc .ex-switch {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:#101825;border:1px solid #374559;gap:3px;border-radius:11px;padding:4px}
+.excalc .ex-switch button {font-size:14px;line-height:1.4;min-height:40px;padding:5px 2px;border:none;color:#cad6e7;background:none;border-radius:7px}
+.excalc .ex-switch button[aria-pressed=true] {background:#efd09b;color:#282219}
+.excalc .ex-guide,.excalc .ex-bottom,.excalc .ex-help>div {font-size:14px;color:#c0cee1;line-height:1.65}
+.excalc .ex-attn,.excalc .ex-needed {color:#f9cc98}
+.excalc .ex-fields {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:11px}
+.excalc .ex-field,.excalc .ex-sel {color:#cfd8e6;font-size:14px;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;line-height:1.4}
+.excalc .ex-field:nth-last-child(1):nth-child(odd) {grid-column:1/-1}
+.excalc .ex-field>span {display:flex;position:relative;margin-top:5px;align-items:center;min-width:0}
+.excalc .ex-field i {position:absolute;right:11px;pointer-events:none;color:#aebed1;font-size:14px;font-style:normal}
+.excalc .ex-field input,.excalc .ex-sel select {font-size:16px;min-height:44px;border-radius:8px;margin:0;text-align:left;padding:7px 10px;color:#f1f5fb;border:1px solid #45546b;background:#0f1723;min-width:0;width:100%;text-overflow:ellipsis}
+.excalc .ex-field input:not(:last-child) {padding-right:32px}
+.excalc .ex-field input::placeholder {font-size:14px;color:#9facbf}
+.excalc .ex-sel select {font-size:15px;margin-top:6px;padding-right:21px}
+.excalc .ex-field input[aria-invalid=true]{border-color:#fea28b}
+.excalc .ex-results {border-radius:12px;background:linear-gradient(125deg,#202d3f,#162333);border:1px solid #41536a;padding:10px 14px}
+.excalc .ex-line,.excalc .ex-primary {display:flex;gap:3px 10px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;padding:8px 0;color:#c9d5e6;font-size:14px}
+.excalc .ex-primary {font-size:15px;padding:3px 0 9px;font-weight:600;color:#f3dbb2}
+.excalc .ex-primary strong {font-size:23px;line-height:1.35;letter-spacing:.01em}
+.excalc .ex-line,.excalc .ex-bottom {border-top:1px solid #374559}
+.excalc .ex-line b {color:#e2eaf7;font-size:15px;font-weight:600}
+.excalc .ex-results .better {color:#8be2bf}
+.excalc .ex-results .less {color:#ffb095}
+.excalc .ex-bottom {padding:8px 0 1px}
+.excalc .ex-needed {font-size:14px;padding:4px 0}
+.excalc .ex-help summary {min-height:42px;padding:0 2px;font-size:14px;color:#d1deef}
+.excalc .ex-help>div {padding-top:6px}
+@media(max-width:385px){
+  .excalc .ex-switch button {font-size:13px}
+  .excalc .ex-fields {gap:9px}
+  .excalc .ex-field {font-size:13px}
+  .excalc .ex-top {gap:3px}
+  .excalc .ex-switch:has(>button:nth-child(4)) {grid-auto-flow:row;grid-template-columns:1fr 1fr}
+  .excalc .ex-field input:not(:last-child) {padding-right:27px}
+  .excalc .ex-field i {right:8px}
+}
+
+
+/* 简约版。金色标记当前操作，青色和暖红仅表示结果方向。 */
+:root{--bg:#0e1520;--panel:#161f2b;--line:#2b3747;--muted:#adbacc;--gold:#f0d3a2;--radius:12px}
+body{background:var(--bg)}
+#home header{margin-bottom:17px}
+#home .tools{gap:10px}
+#home .tools button{border:none;color:#c3cfde;background:transparent;font-weight:500;padding:0 7px}
+#home .tools #share{color:var(--gold)}
+#home[data-vpage]:not([data-vpage="battle"]) #library,#home[data-vpage="mine"] #share{display:none}
+#home .brand .byline{color:#d5b783}
+#vNav{border-top:none;background:#111a27}
+#vNav button[aria-current]{background:none}
+#vNav button:not([aria-current]){font-weight:450}
+#sDock{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:20px;margin:0 0 16px}
+#tabs{grid-area:auto;gap:3px;padding:4px;background:#1b2534;border:none;border-radius:11px}
+#tabs button{color:#b6c3d5;font-weight:500;min-height:42px}
+#tabs button[aria-pressed=true]{background:#353b44;color:#ffe0aa;font-weight:650;border-radius:8px}
+#vFast{display:flex;justify-content:space-between;align-items:center;gap:0;margin:0}
+#vFast #openRating,#vFast .v-more{color:#c5d4e7;font-size:.95rem;background:none;flex:1;justify-content:center;gap:7px;border:0;min-height:44px;margin:0;border-radius:7px;font-weight:500;padding:0}
+#vFast #openRating span{display:none}
+#vFast svg:not(.right){width:18px;height:18px;color:var(--gold)}
+#vFast .right{width:13px;height:13px;color:#9caec4}
+#vFast:before{content:'';width:1px;height:16px;background:#384353;order:1}
+#vFast .v-more{order:2}
+#vBattle .layout{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:20px;align-items:flex-start}
+#vBattle .column:last-child{order:-1}
+#vBattle .layout .column{gap:14px}
+#vBattle .card{border-color:#283444}
+#vBattle .bar{background:transparent;border:0}
+#vBattle .bar h2{font-weight:600}
+#vBattle .bar h2 svg{display:none}
+#vBattle .card>.bar{min-height:48px}
+#vBattle .text{font-weight:500}
+#vBattle .bar .text.subtle{color:#a7b6ca}
+#vBattle .inside .scan-entry{margin:0 0 7px}
+#sScanNote{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px}
+#vBattle .scan-buttons button{background:#222f40;border:0;color:#dbe5f2;font-weight:500}
+#vBattle .scan-buttons svg{color:#c1d2e8}
+#vBattle #scanDuel{min-height:38px;font-size:.84rem;border:0;background:none;margin:2px 0 0}
+#vBattle #intro{border:0;padding:2px 0 0;font-size:.83rem;margin:5px 0 1px;color:var(--muted)}
+#vBattle .inside .seg{margin-top:0}
+#vBattle tbody input:not([aria-invalid=true]){background:#101924;border-color:#2e3b4d}
+#vBattle .utility{margin-top:3px}
+#vBattle .utility .text{color:#b9c7d9}
+#vBattle .utility .text:disabled{opacity:.5}
+#vBattle .ask svg{color:#8c9eb6}
+#vBattle #adjust .bar,#vBattle #insight .bar{border-bottom:1px solid var(--line)}
+#vBattle #adjust .inside{padding-top:12px}
+#vBattle #board{background:#192535;border:1px solid #344457;scroll-margin-top:10px}
+.s-top{display:flex;align-items:center;gap:10px;padding:0 var(--pad);min-height:46px;line-height:1.35}
+#sContext{font-size:.91rem;color:#bccde1}
+#sAdvice{font-size:.99rem;font-weight:600}
+#sAdvice.same{color:var(--gold)}
+#sToggle{margin-left:auto;padding:0;gap:4px;min-width:52px}
+#sToggle svg{height:15px;width:15px}
+#sToggle[aria-expanded=true] svg{transform:rotate(180deg)}
+#sCore{display:flex;flex-wrap:wrap;justify-content:space-evenly;padding:7px 0 16px;gap:7px 0}
+#sCore:empty{display:none}
+#sCore>span{flex:1 0 30%;min-width:max-content;text-align:center;display:grid;gap:4px;color:#b7c5d8;font-size:.85rem;line-height:1.4;padding-inline:5px}
+#sCore>span+span{border-left:1px solid #37465a}
+#sCore b{font-size:1.32rem;font-weight:650}
+#sNote,#sCr{padding:0 var(--pad) 12px;font-size:.84rem;color:#c1ccdd}
+#sCr{color:#ebce9e;text-align:center;font-size:.78rem}
+#sDetail{border-top:1px solid #354154}
+#sDetail .score{font-weight:400;font-size:.91rem}
+#sDetail .score svg,#sDetail .score b:before{display:none}
+#sDetail .score.focus{background:#202e40;box-shadow:none;font-weight:600}
+#sDetail .verdict{background:transparent;border-top:1px solid #354154}
+#sDetail .verdict>div{display:none}
+#sDetail .verdict p{margin:0}
+#sDetail .v-about{background:transparent;color:#b3c7df}
+#vBattle #quick{background:#192535;box-shadow:none}
+#vBattle .brand-credit{background:none}
+#vHub .v-intro h2{font-size:1.16rem;letter-spacing:0}
+#vHub .v-mode,.v-pick .v-mode{border:0;background:#1b2534}
+#vHub .v-mode button,.v-pick .v-mode button{padding:0 16px;min-height:36px}
+.v-mode button[aria-pressed=true]{background:#333e4d;box-shadow:none;color:var(--gold)}
+.v-morph{background:transparent;border:0;color:var(--gold);padding:0 4px}
+.v-morph svg{color:inherit}
+.s-find{display:flex;gap:10px;align-items:stretch;margin:12px 0 7px}
+.s-find .v-search{flex:1;margin:0;min-width:0}
+#vSearch{height:46px;background:#1c2736;border:1px solid transparent;border-radius:10px;font-weight:400}
+#sFilter{padding-inline:9px;background:transparent;border:none;font-weight:500;color:#c0cde0}
+#sFilter[aria-expanded=true]{color:var(--gold)}
+#vHub .v-chips{background:transparent;padding:0;gap:0;border:none;border-bottom:1px solid #303d4f;border-radius:0}
+#vHub .v-chips button,.v-favtitle button[data-vmine]{position:relative;background:none;padding:0 4px;min-height:45px;font-size:.94rem;border:0;border-radius:0;font-weight:450;line-height:1.45}
+#vHub .v-chips button[aria-pressed=true],.v-favtitle button[aria-pressed=true]{color:var(--gold);font-weight:650}
+#vHub .v-chips button[aria-pressed=true]:after,.v-favtitle button[aria-pressed=true]:after{content:'';position:absolute;bottom:-1px;left:50%;transform:translateX(-50%);width:2em;height:2px;border-radius:1px;background:var(--gold)}
+#vHub .v-resultshead{min-height:39px;margin:4px 0;gap:10px}
+#vHub .v-resultshead small{font-size:.82rem}
+#vHub .v-resultshead b{font-size:.92rem}
+#vHub .v-resultshead .text{font-size:.85rem;padding:0 3px;gap:1px;min-height:38px}
+#vHub .v-resultshead svg{width:15px}
+#vHub .v-list,#vBody .v-list{background:var(--panel);border:0}
+#vHub .v-tiles{gap:0 24px;border-radius:12px;padding:0 var(--pad)}
+#vHub .v-tiles>button{background:none;padding:14px 0}
+#vHub .v-tiles>button:nth-child(n+3){border-top:1px solid var(--line)}
+#vHub .v-name b,#vBody .v-copy b,#vHub .v-copy b{font-weight:570}
+#vHub .v-entry{gap:4px 6px}
+#vHub .v-entry>svg{color:#8090a5}
+#vHub .v-desc{font-size:.865rem;color:#adbbd0}
+#vHub .v-tag{background:none;padding:1px 2px}
+#vHub .v-tag.cap{font-size:.83rem}
+#vHub .v-tag.less{color:#f5bba7}
+#vHub .v-tag.full{color:#94daba}
+#vHub .v-tags:has(.cap) .v-tag:not(.cap){display:none}
+#vHub .v-tags .v-tag+.v-tag{margin-left:4px}
+#vHub .v-tags{gap:2px}
+#vHub .v-mtable{border:none;margin-top:0}
+#vHub .v-mtable>div{background:transparent}
+#vHub .v-mtable>div:first-child{background:#202d3e}
+#vHub .v-mtable button{gap:2px}
+#vHub .v-mtable svg{color:#778fab}
+#vHub .v-icon,#vBody .v-icon{background:none;width:23px;height:24px;border:none}
+#vHub .v-line{min-height:55px;padding-block:12px;gap:10px}
+#vHub .v-line>svg,#vBody .v-line>svg{color:#8394a9}
+#vHub .v-mine .v-list{border-radius:12px}
+#sBackup{border:0;border-radius:11px;background:var(--panel);margin:7px 0 0}
+#sBackup:not([open]) summary{min-height:52px}
+#sBackup summary{font-size:.94rem;font-weight:500}
+#sBackup .v-ctas,#sBackup .v-small{margin:0;padding:12px var(--pad)}
+#sBackup .v-small{padding-top:0}
+#vHub .v-subtitle{font-size:.94rem;font-weight:500;color:#b6c4d7;margin-bottom:10px}
+#vHub .v-subtitle+.v-list .v-copy{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#vHub .v-subtitle+.v-list .v-copy b{font-size:.93rem;font-weight:500}
+#vHub .v-subtitle+.v-list .v-copy small{font-size:.8rem}
+#vHub .v-none{gap:4px;padding:17px}
+#vHub .v-none>svg{display:none}
+#vHub .v-none b{font-size:.94rem;font-weight:550}
+#vHub .v-none button{background:transparent;border:none;min-height:38px;margin:0;color:var(--gold)}
+.v-sheetbar{background:#1c2838}
+#vBody .v-limit{background:#202c3c;border:none}
+#vBody .v-brief{font-size:.97rem;font-weight:500}
+#vBody .v-related button{background:transparent;border:none;padding:0;font-weight:450;color:#b8cfeb}
+#vBody .v-related{gap:0}
+#vBody .v-callout{background:transparent;border:none;padding:0;color:var(--muted)}
+#vBody .v-dl>div{border-color:var(--line)}
+#vBody .v-copy small{font-size:.85rem}
+#vBody .v-line{min-height:66px;padding:12px 5px;gap:12px}
+#vBody .ex-results{background:#202d3e;border:0}
+#vBody .ex-switch{padding:3px;border:none;background:#101825}
+#vBody .ex-switch button[aria-pressed=true]{background:#354459;color:#ffe1a8}
+#vBody .ex-guide,#vBody .ex-bottom{font-size:.85rem}
+@media(hover:hover){
+ #vHub .v-tiles>button:hover,#sDock button:hover,#home header button:hover{background:#243144}
+ #vHub .v-tiles>button:hover{box-shadow:0 0 0 6px #243144;clip-path:inset(0 -6px)}
+}
+@media(max-width:880px){
+ #vNav{background:#141e2b;box-shadow:none;border-color:#2d3948}
+ #vNav button{min-height:61px}
+ #vNav button[aria-current]:after{display:none}
+ #home{padding-top:max(env(safe-area-inset-top),12px)}
+ #home header{margin-bottom:13px}
+ #home .tools{gap:6px}
+ #home .tools button{min-height:42px;padding:0 5px}
+ #home .tools #share svg{display:none}
+ #sDock{display:block;margin:0 0 2px}
+ #vFast #openRating,#vFast .v-more{font-size:.87rem;min-height:45px;gap:5px}
+ #vFast svg:not(.right){width:16px;height:16px}
+ #tabs button{min-height:39px;font-size:.92rem}
+ #vBattle .layout{gap:12px}
+ #vBattle .column:last-child{order:0}
+ #vBattle .card>.bar{min-height:47px}
+ #vBattle .layout #board{order:1}
+ #vBattle #board .s-top{gap:7px}
+ #sContext{font-size:.82rem}
+ #sAdvice{font-size:.91rem}
+ #sCore b{font-size:1.16rem}
+ #sCore>span{font-size:.79rem}
+ #sCore{padding:2px 0 12px}
+ #sCr{padding-bottom:9px}
+ #vBattle .utility{justify-content:space-between}
+ #vBattle .utility button{font-size:.83rem}
+ #vBattle #intro{font-size:.81rem}
+ #vBattle .scan-buttons button{font-size:.86rem;min-height:43px}
+ #vBattle #duelTable th:first-child{width:29%}
+ #vHub .v-chips button{font-size:.895rem}
+ #vHub .v-tiles>button+button{border-top:1px solid var(--line)}
+ #vHub .v-tiles>button{padding:13px 0}
+ .s-find{margin:9px 0 4px;gap:6px}
+ #sFilter{gap:4px;padding-inline:4px}
+ #vHub .v-intro h2{font-size:1.1rem}
+ #vHub .v-mode button{padding:0 14px;min-height:34px}
+ #vHub .v-intro{min-height:42px}
+ #vHub .v-resultshead{margin:3px 0}
+ .v-mine{margin-top:9px;gap:18px}
+ #vHub .v-favtitle{margin:8px 0}
+ #vHub .v-favtitle button{font-size:.89rem}
+ .v-mine .v-sign{margin-top:13px}
+ #vHub .v-text{font-size:.8rem}
+}
+@media(max-width:359px){
+ #home .tools button{font-size:.81rem}
+ #sDock #tabs button{font-size:.86rem}
+ #vBattle #intro{font-size:.76rem}
+ #sCore b{font-size:1.04rem}
+ #vHub .v-chips button{font-size:.8rem}
+ #vHub .v-subtitle+.v-list .v-copy small{font-size:.74rem}
+ #vHub .v-mine .v-line{gap:5px}
+ #vHub .v-tag{font-size:.71rem}
+ #vHub .v-tiles>button{padding:12px 0}
+ #vHub .v-name b{font-size:.89rem}
+}
+
+.v-dtags:not(:empty){margin:10px 0}
+#sDetail #summary .score b{font-size:1.04rem}
+#sDetail #summary .score.focus b{font-size:1.18rem}
+
 </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+<symbol id="v-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7m-3.5-3.5v7"/></symbol>
+<symbol id="v-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="v-star" viewBox="0 0 24 24"><path d="m12 2 3 6.3 7 1-5 5 1 7-6-3.5-6 3.5 1-7-5-5 7-1z"/></symbol>
+<symbol id="v-find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.3"/><path d="m15.4 15.4 6 6"/></symbol>
+<symbol id="v-gear" viewBox="0 0 24 24"><path d="M2 9V6l6-3 4 5 4-5 6 3v3l-3 4 1 6-8 3-8-3 1-6zm6-6 4 1 4-1M5 13l7 3 7-3m-7-5v14"/></symbol>
+<symbol id="v-person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4.5"/><path d="M3 21c0-5 4-7 9-7s9 2 9 7Z"/></symbol>
+<symbol id="v-gem" viewBox="0 0 24 24"><path d="M5 4h14l4 6-11 12L1 10zm-4 6h22M9 4l-2 6 5 12 5-12-2-6"/></symbol>
+<symbol id="v-hammer" viewBox="0 0 24 24"><path d="m10 2 4 4-1 1 4 4 1-1 4 4-5 5-4-4 1-1-4-4-1 1-4-4zM10 10l-8 9 3 3 8-9"/></symbol>
+<symbol id="v-star4" viewBox="0 0 24 24"><path d="m12 1 3 8 7 3-7 3-3 8-3-8-7-3 7-3zM3 3l2 2M21 21l-2-2m2-16-2 2M3 21l2-2"/></symbol>
+<symbol id="v-file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM13 2v6h6M9 12h6M9 16h4"/></symbol>
+<symbol id="v-cal" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h1m6 0h1m-8 5h1m6 0h1"/></symbol>
+</svg>
+
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="sword" viewBox="0 0 24 24"><path d="M8 13 18 3l4-1-1 4-10 10M4 12l8 8M8 16l-5 5m-1-2 3 3"/></symbol>
  <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 9 4v5c0 5-5 10-9 11-4-1-9-6-9-11V6zM12 6v11"/></symbol>
@@ -472,20 +928,48 @@ dialog.scanning .bar h2{color:var(--gold)}
 </svg><div class="brand-type"><h1>小恶魔不朽工具箱</h1><p class="byline">小恶魔出品</p></div></div>
  <div class="tools"><button id="library" aria-label="我的方案"><svg><use href="#i-book"/></svg><span><i>我的</i>方案</span></button><button class="primary" id="share"><svg><use href="#out"/></svg>分享</button></div>
 </header>
-<button id="openRating" aria-controls="ratingPanel"><svg><use href="#i-crown"/></svg>战等增减伤<span>只填战等或差值</span><svg class="right"><use href="#down"/></svg></button>
+<nav id="vNav" aria-label="工具箱导航">
+<button data-vtab="battle" aria-current="page"><svg aria-hidden="true"><use href="#sword"/></svg>战歌计算</button>
+<button data-vtab="stats"><svg aria-hidden="true"><use href="#i-book"/></svg>属性百科</button>
+<button data-vtab="gear"><svg aria-hidden="true"><use href="#v-gear"/></svg>配装图鉴</button>
+<button data-vtab="mine"><svg aria-hidden="true"><use href="#v-person"/></svg>我的</button>
+</nav>
+<div id="vHub" hidden></div>
+<dialog id="vSheet" aria-labelledby="vTitle">
+<div class="v-sheetbar"><button id="vPrev" class="iconbtn" aria-label="返回" hidden><svg><use href="#v-right"/></svg></button><h2 id="vTitle"></h2><button id="vFav" aria-label="收藏" class="iconbtn" hidden><svg><use href="#v-star"/></svg></button><button id="vClose" class="iconbtn" aria-label="关闭详情"><svg><use href="#close"/></svg></button></div>
+<div id="vBody"></div>
+</dialog>
+<input hidden type="file" id="vImport" accept="application/json,.json">
+
+<div id="vBattle"><div id="sDock"> <div class="tabs" id="tabs" role="group" aria-label="分析方式">
+  <button id="tab-duel" data-mode="duel">属性对战</button>
+  <button id="tab-gear" data-mode="gear">换装对比</button>
+  <button id="tab-up" data-mode="up">提升分析</button>
+ </div>
+<div id="vFast"><button id="openRating" aria-controls="ratingPanel"><svg><use href="#i-crown"/></svg>战等增减伤<span>只填战等或差值</span><svg class="right"><use href="#down"/></svg></button><button class="v-more" id="vMore"><svg><use href="#v-grid"/></svg>更多计算器<svg class="right"><use href="#down"/></svg></button></div></div>
 <div class="layout">
 <div class="column">
  <section class="card" id="board" aria-label="综合评估" tabindex="-1">
-  <div class="bar"><h2>综合评估</h2><span id="tag">待填写</span><span id="yieldTitle">换装收益</span></div>
-  <div id="summary" aria-live="polite"></div>
-  <div class="verdict"><div><svg><use href="#i-helm"/></svg><strong id="adviceTitle">装备建议</strong><b id="advice"></b></div><p id="reason"></p></div>
+  <div class="s-top">
+    <span id="sContext"></span><b id="sAdvice"></b>
+    <button class="text" id="sToggle" aria-expanded="false" aria-controls="sDetail"><span>明细</span><svg><use href="#down"/></svg></button>
+  </div>
+  <div id="sCore" aria-live="polite"></div>
+  <p id="sNote" role="status" hidden></p>
+  <p id="sCr" hidden></p>
+  <div id="sDetail" hidden>
+    <span hidden id="tag"></span><span hidden id="yieldTitle"></span>
+    <div id="summary"></div>
+    <div class="verdict"><div><strong id="adviceTitle"></strong><b id="advice"></b></div><p id="reason"></p></div>
+    <button class="v-about" id="vScope"><svg><use href="#info"/></svg>计算范围与限制<svg><use href="#v-right"/></svg></button>
+  </div>
  </section>
  <div id="analysis">
   <section class="card" id="insight">
-   <div class="bar"><h2><svg><use href="#i-book"/></svg>收益解读</h2><button class="text" id="backBoard">查看总览</button></div>
+   <div class="bar"><h2><svg><use href="#i-book"/></svg><span id="sGuide">收益解读</span></h2><button class="text" id="backBoard">查看总览</button></div>
    <div class="inside" id="notes"></div>
    <details id="breakdown"><summary>查看攻防明细<small>属性差与暴击倍率</small><svg><use href="#down"/></svg></summary>
-    <div class="inside"><p class="hint">这里显示各自相对零差值的加成。看换装前后相差多少，请看综合评估。</p><table id="detailTable" aria-label="双方攻防明细"></table></div>
+    <div class="inside"><p class="hint">按试算模型显示各自相对零差值的加成。看换装前后相差多少，请看综合评估。</p><table id="detailTable" aria-label="双方攻防明细"></table></div>
    </details>
   </section>
   <details class="card" id="multi">
@@ -521,7 +1005,7 @@ dialog.scanning .bar h2{color:var(--gold)}
     <p><strong>属性对战</strong>　分别和双方战等相等、破甲与护甲相等、控强与控抗相等时比较，保留各自的暴击参数。只看属性作用，不预测胜负。</p>
     <p><strong>换装对比</strong>　保持对手不变。调整后的倍率除以当前倍率再减 1 得到变化率。绿色对你有利，红色表示损失。输出、承伤、施加和受控时长一起参与判断，有得有失时按实际玩法选择。</p>
     <p><strong>提升分析</strong>　每次只改一项，均以我的当前面板为基准。伤害和时长的百分数用途不同，请分开看。曲线上的每一点也只改变选中的属性。</p>
-    <p><strong>破甲</strong>　攻击方破甲减去防守方护甲得到差值 D，最小取 0。额外暴伤为 60% × D ÷（D + 160）。均伤倍率为 1 + 暴击率 ×（基础暴击倍率 + 额外暴伤 − 1）。破甲单项固定当前暴击参数，综合项按调整后的参数计算。</p>
+    <p><strong>计算范围</strong>　四维和默认战等曲线仅用于换装试算，未验证为完整的国服结算公式。下列原始属性请填战歌内数值。暴伤上限与破甲额外暴伤之间的关系未纳入模型。</p><p><strong>破甲</strong>　攻击方破甲减去防守方护甲得到差值 D，最小取 0。额外暴伤为 60% × D ÷（D + 160）。均伤倍率为 1 + 暴击率 ×（基础暴击倍率 + 额外暴伤 − 1）。破甲单项固定当前暴击参数，综合项按调整后的参数计算。</p>
     <p><strong>战等</strong>　分别将输出和承伤乘以对应的战等倍率。领先时提高输出、降低承伤，落后时交换方向。每 50 点插值，增伤从 700 点起计 10%，减伤在 1,000 点为 9.8%，末段延伸到 1,100 点按 10% 封顶。校准模式只在录入范围内计算。</p>
     <p><strong>负面时长</strong>　控强领先 D 点时，延长 50% × D ÷（D + 800）。控抗领先 D 点时，缩短 35% × D ÷（D + 600）。仅用于受四维影响的效果，战等不改变控制时长。</p>
     <p><strong>范围</strong>　使用相同基础伤害比较可暴击的攻击。格挡、免控、额外减伤、宝石触发与技能机制不在计算范围内。解读里的伤害以设置的均伤为例。</p>
@@ -530,21 +1014,16 @@ dialog.scanning .bar h2{color:var(--gold)}
  </div>
 </div>
 <div class="column">
- <div class="tabs" id="tabs" role="group" aria-label="分析方式">
-  <button id="tab-duel" data-mode="duel">属性对战</button>
-  <button id="tab-gear" data-mode="gear">换装对比</button>
-  <button id="tab-up" data-mode="up">提升分析</button>
- </div>
  <section id="entry">
   <div class="card">
-   <div class="bar"><h2><svg><use href="#i-users"/></svg>双方属性</h2><button class="text" id="example">载入示例</button><button class="text subtle" id="clearAll">清空</button></div>
+   <div class="bar"><h2><svg><use href="#i-users"/></svg>双方属性</h2><button class="text" id="example">试用示例</button><button class="text subtle" id="clearAll">清空</button></div>
    <div class="inside">
     <div class="scan-entry">
       <div class="scan-buttons">
-       <button id="scanMe" aria-haspopup="dialog"><svg><use href="#scan-icon"/></svg>导入我的截图</button>
-       <button id="scanFoe" aria-haspopup="dialog"><svg><use href="#scan-icon"/></svg>导入对手截图</button>
+       <button id="scanMe" aria-label="导入我的截图" aria-describedby="sScanNote" aria-haspopup="dialog"><svg><use href="#scan-icon"/></svg>我的截图</button>
+       <button id="scanFoe" aria-label="导入对手截图" aria-describedby="sScanNote" aria-haspopup="dialog"><svg><use href="#scan-icon"/></svg>对手截图</button>
       </div>
-      <div class="scan-caption">支持截图和拍屏照片，可多选，仅在本机识别。</div>
+      <div id="sScanNote" class="scan-caption">截图或拍屏均可，仅在本机识别。</div>
     </div>
     <button id="scanDuel" type="button" hidden>查看双方属性对战 <svg class="right"><use href="#down"/></svg></button>
     <p id="intro" class="hint"></p>
@@ -600,7 +1079,7 @@ dialog.scanning .bar h2{color:var(--gold)}
   </div>
  </details>
 </div>
-<button id="quick" hidden aria-label="查看完整结果"></button>
+<button id="quick" hidden aria-label="查看完整结果"></button></div>
 </main>
 <main id="ratingPanel" hidden aria-label="战等增减伤">
  <header>
@@ -675,6 +1154,7 @@ dialog.scanning .bar h2{color:var(--gold)}
 <input type="file" id="scanFiles" hidden multiple accept="image/*" aria-label="选择属性截图">
 <dialog id="modal" aria-labelledby="modalTitle"><div class="bar"><h2 id="modalTitle"></h2><button class="iconbtn" id="dismiss" aria-label="关闭"><svg><use href="#close"/></svg></button></div><div id="dialogBody" class="inside"></div></dialog>
 <div id="toast" role="status" hidden></div>
+<script type="application/json" id="vDB">{"stats":[{"id":"stat1","name":"增益持续时间","group":"常用属性","brief":"可延长的增益最多延长 100%","rows":[["生效上限","上限 100%"],["属性说明","胸、腿、腰、鞋各 6%，仙法每件 3%，头肩 19 或 34 号每枚 4.5%。维图 2 件写 30%，祝福石写 12%。"],["使用提示","只看适用的自身增益。场内延长率已计入的项目，不再叠一次。"],["重铸前缀","仙法"],["举例","原有 80% 时，新增有效值 30 个百分点，仍只能延长至 100%。"],["战歌判定","按玩家表，仅适用于普通词条和重铸。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"增益延长 维图 buff 增益时间延长率 仙法","calc":"cap","cap":"buff","job":""},{"id":"stat2","name":"暴击伤害加成率","group":"常用属性","brief":"纷争上限 100% · 非纷争上限 120%","rows":[["生效上限","纷争 100% · 非纷争 120%"],["属性说明","头、肩和主副手可见 6%，领悟每件 3%，主手 25 号每枚 6%。另有使魔与战团效果。"],["使用提示","8 条领悟原值 24%，只说明重铸部分。战歌先查进场后的暴伤。"],["重铸前缀","领悟"],["举例","纷争下已有 95%，再加 15 个有效百分点，实际只多 5 个百分点。"],["战歌判定","按玩家表，仅适用于普通词条和重铸。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"yes","tags":"爆伤 暴伤 暴击伤害 领悟","calc":"cap","cap":"cdmg","job":""},{"id":"stat3","name":"暴击率","group":"常用属性","brief":"判定几率还受目标抗暴与技能影响","rows":[["适用条件","看抗暴与技能"],["属性说明","基础示例 3%，头、肩及主副手常见 4%，部分高档 5%。副手 22 号每枚 4%。"],["使用提示","单次暴击概率至多 100%。不能据此断定面板加到多少就浪费。"],["战歌判定","按玩家表，仅适用于普通词条。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"yes","tags":"爆率 爆击率 暴率","calc":"crit","cap":"","job":""},{"id":"stat4","name":"格挡率","group":"常用属性","brief":"触发几率和每次挡掉的伤害分开算","rows":[["适用条件","格挡与减伤分开"],["属性说明","胸、腿、腰可见 4%，盾墙每件 2%，头肩 34 号、胸 23 号每枚 2%。另有战团及多重。"],["使用提示","先判断攻击能否被格挡，再看格挡几率和挡掉多少。"],["重铸前缀","盾墙"],["战歌判定","按玩家表，仅适用于普通词条和重铸。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"格档 盾墙","calc":"decay","cap":"","job":""},{"id":"stat5","name":"急速","group":"常用属性","brief":"与普攻攻速、冷却缩减分别查看","rows":[["参考上限","玩家参考约 100%"],["属性说明","头肩、主手可见 4%，决心每件 2%。19、33 号符文每枚 2%。"],["使用提示","急速、普攻攻速加成率和技能冷却缩减分别查看。 以上参考值并非国服已确认的生效上限。"],["重铸前缀","决心"],["战歌判定","按玩家表，仅适用于普通词条和重铸。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"攻速 决心","calc":"decay","cap":"","job":""},{"id":"stat6","name":"冷却缩减","group":"常用属性","brief":"固定减秒、刷新、充能另算","rows":[["参考上限","玩家参考约 30%"],["属性说明","项链、护手、双戒常见 4%，高档可见 5%。头肩 24 号每枚 4%，能量之源写 6%。"],["使用提示","按实际技能计时，固定减秒、刷新和充能需另外核对。 以上参考值并非国服已确认的生效上限。"],["战歌判定","按玩家表，仅适用于普通词条。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"减CD 缩减冷却 cd","calc":"cover","cap":"","job":""},{"id":"stat7","name":"移动速度","group":"速度与攻防","brief":"区分常驻与临时加速","rows":[["适用条件","分常驻与临时"],["属性说明","主手 30 号每枚 3%，斗志翡翠写 10%。常驻约 20%、含临时共约 70% 为玩家参考。"],["使用提示","这里的“不衰减”只指普通移速词条。临时加速能否同时生效要看技能。"],["战歌判定","按玩家表，仅适用于普通词条。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"移速 跑速","calc":"decay","cap":"","job":""},{"id":"stat8","name":"普攻攻速加成率","group":"速度与攻防","brief":"虚荣之获可把部分溢出攻速转为普攻增伤","rows":[["适用条件","按触发层数"],["属性说明","沙巴斯 4 件满层写 25%。虚荣之获 4 件每层 15%，最多 3 层，状态内超出的普攻攻速可转为普攻增伤，最多 36%。"]],"decay":"","summon":"","tags":"普攻速度 攻速 平A","calc":"","cap":"","job":""},{"id":"stat9","name":"负面状态时间延长率","group":"速度与攻防","brief":"先看双方控强和控抗，再看是否连续受控","rows":[["适用条件","看目标和状态"],["属性说明","男爵 2 件写 30%。控强与控抗影响可变时长的负面状态。硬控还有连续递减，固定结算需单独核对。"]],"decay":"","summon":"","tags":"负面时间 控强 控制时长 男爵 debuff","calc":"control","cap":"","job":""},{"id":"stat10","name":"对玩家增伤","group":"速度与攻防","brief":"只对玩家生效，按具体词条核对","rows":[["适用条件","目标须为玩家"],["属性说明","项链、护手、双戒各 2%，无情每件 1.5%，主手 35 号每枚 2%。使魔另核。"],["使用提示","无情 8 条原值 12%。保留该项也不代表换装后总伤害一定多 12%。"],["重铸前缀","无情"],["战歌判定","按玩家表，仅适用于普通词条和重铸。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"PVP 对人增伤 无情","calc":"decay","cap":"","job":""},{"id":"stat11","name":"来自玩家减伤","group":"速度与攻防","brief":"与受控期间减伤分开判断","rows":[["适用条件","攻击者须为玩家"],["属性说明","项链、护手、双戒和双腕各 2%，灵巧每件 1%，头肩 34 号每枚 2%。"],["使用提示","灵巧与受控减伤「禅护」是不同词条，后者有条件且会衰减。"],["重铸前缀","灵巧"],["战歌判定","按玩家表，仅适用于普通词条和重铸。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"PVP 对人免伤 灵巧","calc":"decay","cap":"","job":""},{"id":"stat12","name":"最大生命","group":"速度与攻防","brief":"人物生命压缩与词条衰减分开看","rows":[["适用条件","最大生命百分比"],["属性说明","胸、腿、腰、鞋和双腕各 2%，守护每件 1%，29 号符文每枚 1.5%。还可查使魔与战团。"],["使用提示","词条保留与整个人物的生命压缩是两件事。"],["重铸前缀","守护"],["战歌判定","按玩家表，仅适用于普通词条和重铸。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"生命值 血量 守护","calc":"decay","cap":"","job":""},{"id":"stat13","name":"技能伤害","group":"目标增伤","brief":"先判定该次命中是否属于技能伤害","rows":[["适用条件","技能命中"],["属性说明","业火·卓越每件 2%，主手 35 号每枚 3%，部分攻击类多重每件 2%。先判断本次伤害是否算技能命中。"],["重铸前缀","卓越"],["战歌判定","按玩家表，仅适用于普通词条和重铸。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"卓越","calc":"decay","cap":"","job":""},{"id":"stat14","name":"普攻伤害","group":"目标增伤","brief":"额外触发的伤害需单独归类","rows":[["适用条件","普攻命中"],["属性说明","业火·智慧每件 4%，32 号符文每枚 4.5%，沙巴斯 2 件写 15%。额外触发的伤害要单独分辨类型。"],["重铸前缀","智慧"],["战歌判定","按玩家表，仅适用于普通词条和重铸。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"yes","tags":"智慧","calc":"decay","cap":"","job":""},{"id":"stat15","name":"对受控敌人增伤","group":"目标增伤","brief":"伤害命中时目标必须正在受控","rows":[["适用条件","目标受控"],["属性说明","戒律·狩猎每件 5%，32 号符文每枚 10%。命中时敌人必须处于符合条件的受控状态。"],["重铸前缀","狩猎"],["战歌判定","按玩家表，仅适用于普通词条和重铸。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"狩猎","calc":"decay","cap":"","job":""},{"id":"stat16","name":"对护盾目标增伤","group":"目标增伤","brief":"护盾破裂后不再满足条件","rows":[["适用条件","目标有盾"],["属性说明","戒律·戒律每件 6%，副手 27 号每枚 8%。护盾破裂后，后续命中不再符合这个条件。"],["重铸前缀","戒律"],["战歌判定","按玩家表，仅适用于普通词条和重铸。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"戒律","calc":"decay","cap":"","job":""},{"id":"stat17","name":"格挡减伤","group":"速度与攻防","brief":"只对能触发格挡的攻击计算","rows":[["适用条件","成功格挡时"],["属性说明","只看可格挡伤害。相同格挡率遇到不同破甲，挡下的伤害可能不同。"]],"decay":"","summon":"","tags":"护甲 格档减伤","calc":"","cap":"","job":""},{"id":"stat18","name":"闪避率","group":"命中与技能","brief":"看附近敌人数与技能触发条件","rows":[["适用条件","按敌人数"],["属性说明","胸甲 28 号，附近每个敌人提供 0.8%，10 个达到该效果 8% 上限。风之殇触发另看。"]],"decay":"","summon":"","tags":"","calc":"","cap":"","job":""},{"id":"stat19","name":"命中率","group":"命中与技能","brief":"总上限待核，面板不能保证必定命中","rows":[["总上限","尚未确认"],["属性说明","命中率影响命中判定。缺少可靠的国服总上限，不能仅凭面板推断命中必定成功。"],["战歌判定","按玩家表，仅适用于普通词条。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"yes","tags":"","calc":"decay","cap":"","job":""},{"id":"stat20","name":"暴击抵抗率","group":"命中与技能","brief":"降低被暴击的可能性","rows":[["总上限","尚未确认"],["属性说明","抗暴影响对手暴击的机会。暴击已经发生后，受到的暴击伤害还要看暴伤减免。"]],"decay":"","summon":"","tags":"抗暴 暴抗","calc":"crit","cap":"","job":""},{"id":"stat21","name":"装备基础伤害","group":"命中与技能","brief":"只放大带有该词条的装备","rows":[["适用条件","逐件计算"],["属性说明","只放大写有基础伤害词条的那件装备。如单件基础 1,000，加成 5%，只多 50 点，不能对全身乘 1.05。"],["战歌判定","按玩家表，仅适用于普通词条。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"","calc":"decay","cap":"","job":""},{"id":"stat22","name":"对恶魔增伤","group":"怪物与召唤","brief":"仅对恶魔生效","rows":[["适用条件","恶魔"],["属性说明","重铸戒律·憎恨，8 件各 6%。仅对符合恶魔类型的敌人计算。"],["重铸前缀","憎恨"],["战歌判定","按玩家表，仅适用于普通词条和重铸。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"憎恨","calc":"decay","cap":"","job":""},{"id":"stat23","name":"对野兽增伤","group":"怪物与召唤","brief":"按怪物类型判断","rows":[["总上限","尚未确认"],["属性说明","按野兽类型检查目标。当前没有足够的国服数据给出可靠小计。"],["战歌判定","按玩家表，仅适用于普通词条。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"","calc":"decay","cap":"","job":""},{"id":"stat24","name":"对亡灵增伤","group":"怪物与召唤","brief":"仅对亡灵生效","rows":[["适用条件","亡灵"],["属性说明","重铸屏障·信仰，8 件各 6%。仅对符合亡灵类型的敌人计算。"],["重铸前缀","信仰"],["战歌判定","按玩家表，仅适用于普通词条和重铸。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"信仰","calc":"decay","cap":"","job":""},{"id":"stat25","name":"对精英增伤","group":"怪物与召唤","brief":"精英与玩家分类要分清","rows":[["适用条件","精英"],["属性说明","重铸 8 × 6%，双 35 号 4%，副手 22 或 27 号合计 8%。"],["重铸前缀","诅咒"],["战歌判定","按玩家表，仅适用于普通词条和重铸。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"诅咒","calc":"decay","cap":"","job":""},{"id":"stat26","name":"对残血目标增伤","group":"目标增伤","brief":"追猎要求目标生命低于 30%","rows":[["适用条件","生命低于 30%"],["属性说明","业火·追猎每件 4%，主手 25 或 30 号每枚 4%。只在命中时血量满足条件的阶段计算。"],["重铸前缀","追猎"],["战歌判定","按玩家表，仅适用于普通词条和重铸。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"低血量 30% 追猎","calc":"decay","cap":"","job":""},{"id":"stat27","name":"对未受伤目标增伤","group":"目标增伤","brief":"区分未受伤与回满血","rows":[["适用条件","首次命中"],["属性说明","普通词条要求此前未受伤。主手 35 号和副手 22 号各写对满血目标增伤 5%。回血回满后须分别判断。"],["战歌判定","按玩家表，仅适用于普通词条。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"满血","calc":"decay","cap":"","job":""},{"id":"stat28","name":"每名附近队友增伤","group":"目标增伤","brief":"召唤物受益，但不增加队友人数","rows":[["适用条件","每位队友"],["属性说明","攻击类多重示例每名队友 1%。普通词条的队友计数不含召唤物，召唤物可受益。"],["战歌判定","按玩家表，仅适用于普通词条。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"yes","tags":"","calc":"decay","cap":"","job":""},{"id":"stat29","name":"普攻降低敌方受治疗量","group":"治疗与消耗","brief":"降低被命中目标的受治疗量","rows":[["适用条件","普攻命中"],["属性说明","重铸地裂·重击，8 件各 6%。减少敌人获得的治疗量，自身治疗不受这条影响。"],["重铸前缀","重击"],["战歌判定","按玩家表，仅适用于普通词条和重铸。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"重击","calc":"decay","cap":"","job":""},{"id":"stat30","name":"普攻降低移速与攻速","group":"治疗与消耗","brief":"概率和实际减速幅度分开算","rows":[["适用条件","触发概率"],["属性说明","地裂·威惧的加成是普攻触发概率。触发后降低移速和攻速，不能把累计概率当成两项减速幅度。"],["重铸前缀","威惧"],["战歌判定","按玩家表，仅适用于普通词条和重铸。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"yes","tags":"威惧","calc":"decay","cap":"","job":""},{"id":"stat31","name":"移动时减伤","group":"减伤与护盾","brief":"命中时需满足移动判定","rows":[["适用条件","移动时"],["属性说明","头肩 24 号及裤子 31 号每枚 3%。先看是否处于移动状态，符文和多重的保留比例另核。"],["战歌判定","按玩家表，仅适用于普通词条。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"","calc":"decay","cap":"","job":""},{"id":"stat32","name":"受控时减伤","group":"减伤与护盾","brief":"只计算被控制期间的来伤","rows":[["适用条件","受控制时"],["属性说明","震颤·禅护每件 4%，胸 23 号、裤 26 号每枚 4%。只算处于控制状态时受到的伤害。"],["重铸前缀","禅护"],["战歌判定","按玩家表，仅适用于普通词条和重铸。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"禅护","calc":"decay","cap":"","job":""},{"id":"stat33","name":"致命抵抗率","group":"控制抵抗","brief":"与暴击抵抗、暴伤减免区分","rows":[["适用条件","对应判定"],["属性说明","重铸震颤·修行，8 件各 6%。只算致命抵抗这一项。"],["重铸前缀","修行"],["战歌判定","按玩家表，仅适用于普通词条和重铸。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"修行","calc":"decay","cap":"","job":""},{"id":"stat34","name":"昏迷抵抗率","group":"控制抵抗","brief":"只看昏迷抵抗判定","rows":[["适用条件","对应判定"],["属性说明","重铸地裂·刚毅，8 件各 6%。胸 28 号和裤 21 号各加 4%。"],["重铸前缀","刚毅"],["战歌判定","按玩家表，仅适用于普通词条和重铸。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"刚毅","calc":"decay","cap":"","job":""},{"id":"stat35","name":"击退抵抗率","group":"控制抵抗","brief":"针对击退，不能套用到全部控制","rows":[["适用条件","对应判定"],["属性说明","重铸地裂·魁梧，8 件各 6%。只算击退抵抗这一项。"],["重铸前缀","魁梧"],["战歌判定","按玩家表，仅适用于普通词条和重铸。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"魁梧","calc":"decay","cap":"","job":""},{"id":"stat36","name":"恐惧抵抗率","group":"控制抵抗","brief":"只看恐惧抵抗判定","rows":[["适用条件","对应判定"],["属性说明","重铸屏障·意志，8 件各 6%。只算恐惧抵抗这一项。"],["重铸前缀","意志"],["战歌判定","按玩家表，仅适用于普通词条和重铸。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"意志","calc":"decay","cap":"","job":""},{"id":"stat37","name":"减速抵抗率","group":"控制抵抗","brief":"只看减速抵抗判定","rows":[["适用条件","对应判定"],["属性说明","重铸震颤·疾步，8 件各 6%。只算减速抵抗这一项。"],["重铸前缀","疾步"],["战歌判定","按玩家表，仅适用于普通词条和重铸。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"疾步","calc":"decay","cap":"","job":""},{"id":"stat38","name":"全伤害减免","group":"减伤与护盾","brief":"不同减伤项不能一概相加","rows":[["适用条件","按减伤类型"],["属性说明","副手 27 号每枚 1.5%，另有使魔、多重。与受控减伤、近敌减伤同时出现时，须确认实际结算方式。"],["战歌判定","按玩家表，仅适用于普通词条。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"yes","tags":"","calc":"decay","cap":"","job":""},{"id":"stat39","name":"近敌减伤","group":"减伤与护盾","brief":"先判定敌人的实际距离","rows":[["适用条件","敌人靠近"],["属性说明","屏障·铁壁每件 2%，29 号符文每枚 4%。确认伤害来自对应距离内的敌人。"],["重铸前缀","铁壁"],["战歌判定","按玩家表，仅适用于普通词条和重铸。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"近战 铁壁","calc":"decay","cap":"","job":""},{"id":"stat40","name":"装备基础生命","group":"命中与技能","brief":"只增加该件装备的基础生命","rows":[["适用条件","逐件计算"],["属性说明","先用各件基础生命乘该件的加成比例，再把增加的生命点数相加。与最大生命百分比分开。"],["战歌判定","按玩家表，仅适用于普通词条。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"","calc":"decay","cap":"","job":""},{"id":"stat41","name":"持续伤害减免","group":"减伤与护盾","brief":"分开看首次命中与后续持续伤害","rows":[["适用条件","持续伤害"],["属性说明","地裂·护佑每件 6%，头肩 29 号、腿 21 号每枚 4%。同一技能的首段直伤和后续持续伤害要分开。"],["重铸前缀","护佑"],["战歌判定","按玩家表，仅适用于普通词条和重铸。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"持续伤害 DOT 护佑","calc":"decay","cap":"","job":""},{"id":"stat42","name":"阵亡治疗队友","group":"治疗与消耗","brief":"角色阵亡才触发","rows":[["适用条件","阵亡时"],["属性说明","重铸业火·牺牲，8 件各 2%。触发时治疗队友，无法作为自己的常驻恢复。"],["重铸前缀","牺牲"],["战歌判定","按玩家表，仅适用于普通词条和重铸。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"牺牲","calc":"decay","cap":"","job":""},{"id":"stat43","name":"药水冷却缩减","group":"治疗与消耗","brief":"不缩短战斗技能的冷却","rows":[["适用条件","仅治疗药水"],["属性说明","重铸破坏·研究，8 件各 2%。只缩短药水的冷却时间，不能用来缩短技能冷却。"],["重铸前缀","研究"],["战歌判定","按玩家表，仅适用于普通词条和重铸。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"研究","calc":"decay","cap":"","job":""},{"id":"stat44","name":"召唤物增伤","group":"怪物与召唤","brief":"先确认伤害属于召唤物","rows":[["适用条件","召唤物输出"],["属性说明","破坏·石魔每件 4%，牧羊人 2 件写 15%。先确认伤害由召唤物造成，再查各项能否作用于它。"],["重铸前缀","石魔"],["战歌判定","按玩家表，仅适用于普通词条和重铸。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"yes","tags":"石魔","calc":"decay","cap":"","job":""},{"id":"stat45","name":"召唤物减伤","group":"怪物与召唤","brief":"减免召唤物实际受到的伤害","rows":[["适用条件","召唤物承伤"],["属性说明","破坏·遗言每件 4%，另有多重效果。减免的是召唤物承受的伤害，角色自身不能照搬。"],["重铸前缀","遗言"],["战歌判定","按玩家表，仅适用于普通词条和重铸。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"yes","tags":"遗言","calc":"decay","cap":"","job":""},{"id":"stat46","name":"生命恢复","group":"治疗与消耗","brief":"与每秒恢复最大生命比例区分","rows":[["适用条件","生命恢复"],["属性说明","重铸破坏·永生，8 件各 2%。这项加成不能直接换算成每秒回复最大生命的比例。"],["重铸前缀","永生"],["战歌判定","按玩家表，仅适用于重铸。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"永生","calc":"decay","cap":"","job":""},{"id":"stat47","name":"持续伤害加成","group":"状态联动","brief":"持续、引导和地面伤害均需核对类型","rows":[["适用条件","苦行者 2 件"],["属性说明","持续伤害、引导伤害和持续地面伤害提高 15%。先确认技能是否属于其中一类。"]],"decay":"","summon":"","tags":"","calc":"","cap":"","job":""},{"id":"stat48","name":"点燃时间延长","group":"状态联动","brief":"看自身施加的点燃","rows":[["适用条件","点燃套 2 件"],["属性说明","套装写自身点燃时长增加 30%。若基础 3 秒且该项完整生效，单看这一项为 3.9 秒。"]],"decay":"","summon":"","tags":"","calc":"control","cap":"","job":""},{"id":"stat49","name":"对状态目标增伤","group":"状态联动","brief":"目标需要有自己施加的伤害状态","rows":[["适用条件","魔眼 2 件"],["属性说明","敌人须带有自己施加的伤害状态，例如点燃、撕裂或腐蚀。单有控制效果未必触发。"]],"decay":"","summon":"","tags":"","calc":"","cap":"","job":""},{"id":"stat50","name":"控制易伤","group":"状态联动","brief":"男爵 4 件须先成功控制","rows":[["适用条件","男爵 4 件"],["属性说明","技能成功控制敌人后触发易伤。只穿 2 件时，得到的是负面状态延时。"]],"decay":"","summon":"","tags":"","calc":"control","cap":"","job":""},{"id":"stat51","name":"生命汲取","group":"减伤与护盾","brief":"看维图法阵的范围和空档","rows":[["适用条件","维图 6 件"],["属性说明","处在维图法阵内获得 12% 生命汲取。法阵持续 12 秒，有 40 秒冷却。"]],"decay":"","summon":"","tags":"","calc":"","cap":"","job":""},{"id":"stat52","name":"护盾吸收量","group":"减伤与护盾","brief":"护盾改值不能把两档相加","rows":[["适用条件","生命值占比"],["属性说明","江湖游商 4 件使护盾吸收量从最大生命的 13% 改为 33%。两档不叠加。"]],"decay":"","summon":"","tags":"","calc":"","cap":"","job":""},{"id":"stat53","name":"引导增伤","group":"状态联动","brief":"引导命中同一目标才能叠加","rows":[["适用条件","引导套 2 件"],["属性说明","持续引导命中同一个敌人，增伤逐步提高，最多 30%。换目标时要重新检查条件。"]],"decay":"","summon":"","tags":"","calc":"","cap":"","job":""},{"id":"stat54","name":"对冰冻目标增伤","group":"状态联动","brief":"寒冷和冻结只取对应的档位","rows":[["适用条件","冰冻套 2 件"],["属性说明","词条写寒冷时增伤 15%，冻结时 30%。按目标实际状态看对应档位，不能合计成 45%。"]],"decay":"","summon":"","tags":"","calc":"","cap":"","job":""},{"id":"stat55","name":"引导消耗降低","group":"治疗与消耗","brief":"先确认技能是否有引导消耗","rows":[["总上限","尚未确认"],["属性说明","影响持续引导能维持多久。需先看技能是否有引导消耗，再核对专属词条。"]],"decay":"","summon":"","tags":"","calc":"","cap":"","job":""},{"id":"stat56","name":"受到治疗加成","group":"治疗与消耗","brief":"护盾、生命恢复与治疗分别核对","rows":[["总上限","尚未确认"],["属性说明","影响自身收到的治疗量。不能直接当成所有护盾或生命恢复的加成。"]],"decay":"","summon":"","tags":"","calc":"","cap":"","job":""},{"id":"stat57","name":"定身抵抗率","group":"控制抵抗","brief":"定身和击退分别判定","rows":[["总上限","尚未确认"],["属性说明","仅用于定身判定。其他硬控或击退需要分别核对。"]],"decay":"","summon":"","tags":"禁锢","calc":"","cap":"","job":""},{"id":"stat58","name":"暴击伤害减免","group":"控制抵抗","brief":"只减少已触发的暴击伤害","rows":[["总上限","尚未确认"],["属性说明","降低受到的暴击伤害。攻击方暴伤加成有上限，不能反推出防守方减免也有相同上限。"]],"decay":"","summon":"","tags":"","calc":"crit","cap":"","job":""},{"id":"stat59","name":"技能独立减冷却","group":"命中与技能","brief":"逃脱的受伤减秒与解控加时要分开","rows":[["适用条件","单独计时"],["属性说明","猎魔人逃脱的减冷却词缀、受伤减秒和解控加时分开算。受伤每次减 1 秒，最多减 3 秒。特定状态下使用会让下一次冷却增加 3 秒。"]],"decay":"","summon":"","tags":"","calc":"cover","cap":"","job":""},{"id":"stat60","name":"受控时间缩短","group":"控制抵抗","brief":"受控时间缩短与控抗点数分开看","rows":[["适用条件","触发后"],["属性说明","先见者的圣盾触发后可缩短受控时间。受控时间缩短与控抗点数应分别核对。"]],"decay":"","summon":"","tags":"控抗","calc":"control","cap":"","job":""},{"id":"stat61","name":"技能专属暴伤","group":"命中与技能","brief":"暴风刃舞按消耗幻象数判断","rows":[["适用条件","看触发条件"],["属性说明","雾刃暴风刃舞每消耗 1 个幻象，单条写该技能暴伤增加 12%。战歌保留比例待核。"],["使用提示","同样 4 条按每个幻象共 48% 的技能暴伤原值。未暴击的伤害不受这项加成。"]],"decay":"","summon":"","tags":"暴风刃舞","calc":"crit","cap":"","job":""},{"id":"stat62","name":"来自精英减伤","group":"怪物与召唤","brief":"按精英身份判定，单条只算一次","rows":[["适用条件","仅精英"],["属性说明","头肩 34 号每枚写 2%。同一条对玩家和精英有效，打精英时只计算一次。"]],"decay":"","summon":"","tags":"","calc":"","cap":"","job":""},{"id":"stat63","name":"位移后增伤","group":"状态联动","brief":"引路鬼在位移后短时生效","rows":[["适用条件","引路鬼 2 件"],["属性说明","使用位移技能后 3 秒增伤 15%。穿到 4 件还会增加暴击率。"]],"decay":"","summon":"","tags":"","calc":"cover","cap":"","job":""}],"reforge":[{"id":"reforge29","name":"地裂·重击","group":"地裂","brief":"普攻降低目标受治疗量 · 单条 6%","rows":[["效果","普攻使目标受到的治疗效果降低"],["场外单条","6%（高档示例）"],["判定提示","降低被命中目标的受治疗量"],["战歌判定","按玩家表，仅适用于此重铸词条。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"重铸 洗炼 洗练 普攻降低敌方受治疗量","calc":"decay","cap":"","job":"","value":6.0},{"id":"reforge30","name":"地裂·威惧","group":"地裂","brief":"普攻概率降移速和攻速 · 单条 6%","rows":[["效果","普攻有概率降低目标移速和攻速"],["场外单条","6%（高档示例）"],["判定提示","概率和实际减速幅度分开算"],["战歌判定","按玩家表，仅适用于此重铸词条。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"yes","tags":"重铸 洗炼 洗练 普攻减移速和攻速概率","calc":"decay","cap":"","job":"","value":6.0},{"id":"reforge41","name":"地裂·护佑","group":"地裂","brief":"持续伤害减免 · 单条 6%","rows":[["效果","受到的持续性伤害降低"],["场外单条","6%（高档示例）"],["判定提示","分开看首次命中与后续持续伤害"],["战歌判定","按玩家表，仅适用于此重铸词条。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"重铸 洗炼 洗练 持续伤害减免 持续伤害 DOT","calc":"decay","cap":"","job":"","value":6.0},{"id":"reforge34","name":"地裂·刚毅","group":"地裂","brief":"昏迷抵抗率 · 单条 6%","rows":[["效果","昏迷抵抗率"],["场外单条","6%（高档示例）"],["判定提示","只看昏迷抵抗判定"],["战歌判定","按玩家表，仅适用于此重铸词条。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"重铸 洗炼 洗练 昏迷抵抗率","calc":"decay","cap":"","job":"","value":6.0},{"id":"reforge35","name":"地裂·魁梧","group":"地裂","brief":"击退抵抗率 · 单条 6%","rows":[["效果","击退抵抗率"],["场外单条","6%（高档示例）"],["判定提示","针对击退，不能套用到全部控制"],["战歌判定","按玩家表，仅适用于此重铸词条。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"重铸 洗炼 洗练 击退抵抗率","calc":"decay","cap":"","job":"","value":6.0},{"id":"reforge14","name":"业火·智慧","group":"业火","brief":"普攻伤害 · 单条 4%","rows":[["效果","普攻伤害提高"],["场外单条","4%（高档示例）"],["判定提示","额外触发的伤害需单独归类"],["战歌判定","按玩家表，仅适用于此重铸词条。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"yes","tags":"重铸 洗炼 洗练 普攻伤害","calc":"decay","cap":"","job":"","value":4.0},{"id":"reforge13","name":"业火·卓越","group":"业火","brief":"技能伤害 · 单条 2%","rows":[["效果","技能伤害提高"],["场外单条","2%（高档示例）"],["判定提示","先判定该次命中是否属于技能伤害"],["战歌判定","按玩家表，仅适用于此重铸词条。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"重铸 洗炼 洗练 技能伤害","calc":"decay","cap":"","job":"","value":2.0},{"id":"reforge26","name":"业火·追猎","group":"业火","brief":"对生命低于 30% 的目标增伤 · 单条 4%","rows":[["效果","对生命低于30%的敌人伤害提高"],["场外单条","4%（高档示例）"],["判定提示","追猎要求目标生命低于 30%"],["战歌判定","按玩家表，仅适用于此重铸词条。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"重铸 洗炼 洗练 对低于30%生命敌人增伤 低血量 30%","calc":"decay","cap":"","job":"","value":4.0},{"id":"reforge2","name":"业火·领悟","group":"业火","brief":"暴击伤害加成率 · 单条 3%","rows":[["效果","暴击伤害加成率"],["场外单条","3%（高档示例）"],["判定提示","纷争上限 100% · 非纷争上限 120%"],["战歌判定","按玩家表，仅适用于此重铸词条。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"yes","tags":"重铸 洗炼 洗练 暴击伤害 爆伤 暴伤 暴击伤害","calc":"cap","cap":"cdmg","job":"","value":3.0},{"id":"reforge42","name":"业火·牺牲","group":"业火","brief":"阵亡时治疗队友 · 单条 2%","rows":[["效果","阵亡时为队友回复其最大生命"],["场外单条","2%（高档示例）"],["判定提示","角色阵亡才触发"],["战歌判定","按玩家表，仅适用于此重铸词条。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"重铸 洗炼 洗练 阵亡治疗队友","calc":"decay","cap":"","job":"","value":2.0},{"id":"reforge24","name":"屏障·信仰","group":"屏障","brief":"对亡灵增伤 · 单条 6%","rows":[["效果","对亡灵造成的伤害提高"],["场外单条","6%（高档示例）"],["判定提示","仅对亡灵生效"],["战歌判定","按玩家表，仅适用于此重铸词条。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"重铸 洗炼 洗练 对亡灵增伤","calc":"decay","cap":"","job":"","value":6.0},{"id":"reforge12","name":"屏障·守护","group":"屏障","brief":"最大生命 · 单条 1%","rows":[["效果","最大生命"],["场外单条","1%（高档示例）"],["判定提示","人物生命压缩与词条衰减分开看"],["战歌判定","按玩家表，仅适用于此重铸词条。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"重铸 洗炼 洗练 最大生命 生命值 血量","calc":"decay","cap":"","job":"","value":1.0},{"id":"reforge39","name":"屏障·铁壁","group":"屏障","brief":"近距离来伤减免 · 单条 2%","rows":[["效果","附近的敌人对你的伤害减少"],["场外单条","2%（高档示例）"],["判定提示","先判定敌人的实际距离"],["战歌判定","按玩家表，仅适用于此重铸词条。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"重铸 洗炼 洗练 近敌减伤 近战","calc":"decay","cap":"","job":"","value":2.0},{"id":"reforge4","name":"屏障·盾墙","group":"屏障","brief":"格挡率 · 单条 2%","rows":[["效果","格挡率"],["场外单条","2%（高档示例）"],["判定提示","触发几率和每次挡掉的伤害分开算"],["战歌判定","按玩家表，仅适用于此重铸词条。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"重铸 洗炼 洗练 格挡率 格档","calc":"decay","cap":"","job":"","value":2.0},{"id":"reforge36","name":"屏障·意志","group":"屏障","brief":"恐惧抵抗率 · 单条 6%","rows":[["效果","恐惧抵抗率"],["场外单条","6%（高档示例）"],["判定提示","只看恐惧抵抗判定"],["战歌判定","按玩家表，仅适用于此重铸词条。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"重铸 洗炼 洗练 恐惧抵抗率","calc":"decay","cap":"","job":"","value":6.0},{"id":"reforge11","name":"震颤·灵巧","group":"震颤","brief":"来自玩家的伤害降低 · 单条 1%","rows":[["效果","受到来自玩家的伤害降低"],["场外单条","1%（高档示例）"],["判定提示","与受控期间减伤分开判断"],["战歌判定","按玩家表，仅适用于此重铸词条。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"重铸 洗炼 洗练 来自玩家减伤 PVP 对人免伤","calc":"decay","cap":"","job":"","value":1.0},{"id":"reforge32","name":"震颤·禅护","group":"震颤","brief":"受控时减伤 · 单条 4%","rows":[["效果","在控制类状态下受到的伤害降低"],["场外单条","4%（高档示例）"],["判定提示","只计算被控制期间的来伤"],["战歌判定","按玩家表，仅适用于此重铸词条。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"重铸 洗炼 洗练 受控时减伤","calc":"decay","cap":"","job":"","value":4.0},{"id":"reforge33","name":"震颤·修行","group":"震颤","brief":"致命抵抗率 · 单条 6%","rows":[["效果","致命抵抗率"],["场外单条","6%（高档示例）"],["判定提示","与暴击抵抗、暴伤减免区分"],["战歌判定","按玩家表，仅适用于此重铸词条。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"重铸 洗炼 洗练 致命抵抗率","calc":"decay","cap":"","job":"","value":6.0},{"id":"reforge1","name":"震颤·仙法","group":"震颤","brief":"增益延长 · 单条 3%","rows":[["效果","增益状态持续时间增加"],["场外单条","3%（高档示例）"],["判定提示","可延长的增益最多延长 100%"],["战歌判定","按玩家表，仅适用于此重铸词条。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"重铸 洗炼 洗练 增益持续时间 增益延长 维图 buff 增益时间延长率","calc":"cap","cap":"buff","job":"","value":3.0},{"id":"reforge37","name":"震颤·疾步","group":"震颤","brief":"减速抵抗率 · 单条 6%","rows":[["效果","减速抵抗率"],["场外单条","6%（高档示例）"],["判定提示","只看减速抵抗判定"],["战歌判定","按玩家表，仅适用于此重铸词条。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"重铸 洗炼 洗练 减速抵抗率","calc":"decay","cap":"","job":"","value":6.0},{"id":"reforge5","name":"戒律·决心","group":"戒律","brief":"急速 · 单条 2%","rows":[["效果","急速"],["场外单条","2%（高档示例）"],["判定提示","与普攻攻速、冷却缩减分别查看"],["战歌判定","按玩家表，仅适用于此重铸词条。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"重铸 洗炼 洗练 急速 攻速","calc":"decay","cap":"","job":"","value":2.0},{"id":"reforge10","name":"戒律·无情","group":"戒律","brief":"对玩家增伤 · 单条 1.5%","rows":[["效果","对玩家造成的伤害提高"],["场外单条","1.5%（高档示例）"],["判定提示","只对玩家生效，按具体词条核对"],["战歌判定","按玩家表，仅适用于此重铸词条。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"重铸 洗炼 洗练 对玩家增伤 PVP 对人增伤","calc":"decay","cap":"","job":"","value":1.5},{"id":"reforge22","name":"戒律·憎恨","group":"戒律","brief":"对恶魔增伤 · 单条 6%","rows":[["效果","对恶魔造成的伤害提高"],["场外单条","6%（高档示例）"],["判定提示","仅对恶魔生效"],["战歌判定","按玩家表，仅适用于此重铸词条。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"重铸 洗炼 洗练 对恶魔增伤","calc":"decay","cap":"","job":"","value":6.0},{"id":"reforge15","name":"戒律·狩猎","group":"戒律","brief":"对受控敌人增伤 · 单条 5%","rows":[["效果","对控制类状态下的敌人伤害提高"],["场外单条","5%（高档示例）"],["判定提示","伤害命中时目标必须正在受控"],["战歌判定","按玩家表，仅适用于此重铸词条。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"重铸 洗炼 洗练 对受控敌人增伤","calc":"decay","cap":"","job":"","value":5.0},{"id":"reforge16","name":"戒律·戒律","group":"戒律","brief":"对护盾目标增伤 · 单条 6%","rows":[["效果","对有护盾的目标造成的伤害提高"],["场外单条","6%（高档示例）"],["判定提示","护盾破裂后不再满足条件"],["战歌判定","按玩家表，仅适用于此重铸词条。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"重铸 洗炼 洗练 对护盾目标增伤","calc":"decay","cap":"","job":"","value":6.0},{"id":"reforge43","name":"破坏·研究","group":"破坏","brief":"治疗药水冷却缩减 · 单条 2%","rows":[["效果","治疗药水的冷却时间减少"],["场外单条","2%（高档示例）"],["判定提示","不缩短战斗技能的冷却"],["战歌判定","按玩家表，仅适用于此重铸词条。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"重铸 洗炼 洗练 药水冷却缩减","calc":"decay","cap":"","job":"","value":2.0},{"id":"reforge46","name":"破坏·永生","group":"破坏","brief":"生命恢复 · 单条 2%","rows":[["效果","生命恢复"],["场外单条","2%（高档示例）"],["判定提示","与每秒恢复最大生命比例区分"],["战歌判定","按玩家表，仅适用于此重铸词条。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"重铸 洗炼 洗练 生命恢复","calc":"decay","cap":"","job":"","value":2.0},{"id":"reforge25","name":"破坏·诅咒","group":"破坏","brief":"对精英增伤 · 单条 6%","rows":[["效果","对精英敌人造成的伤害提高"],["场外单条","6%（高档示例）"],["判定提示","精英与玩家分类要分清"],["战歌判定","按玩家表，仅适用于此重铸词条。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"重铸 洗炼 洗练 对精英增伤","calc":"decay","cap":"","job":"","value":6.0},{"id":"reforge44","name":"破坏·石魔","group":"破坏","brief":"召唤物增伤 · 单条 4%","rows":[["效果","你的召唤物造成的伤害提高"],["场外单条","4%（高档示例）"],["判定提示","先确认伤害属于召唤物"],["战歌判定","按玩家表，仅适用于此重铸词条。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"yes","tags":"重铸 洗炼 洗练 召唤物增伤","calc":"decay","cap":"","job":"","value":4.0},{"id":"reforge45","name":"破坏·遗言","group":"破坏","brief":"召唤物减伤 · 单条 4%","rows":[["效果","你的召唤物受到的伤害降低"],["场外单条","4%（高档示例）"],["判定提示","减免召唤物实际受到的伤害"],["战歌判定","按玩家表，仅适用于此重铸词条。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"yes","tags":"重铸 洗炼 洗练 召唤物减伤","calc":"decay","cap":"","job":"","value":4.0}],"magic":[{"id":"magic2","name":"暴击伤害加成率","group":"常用属性","brief":"纷争上限 100% · 非纷争上限 120%","rows":[["词条效果","暴击伤害加成率"],["传奇魔法","头、肩、双主手、双副手 · 高档示例 6%"],["战歌判定","按玩家表，仅适用于该普通魔法属性。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"yes","tags":"魔法属性 暴击伤害 爆伤 暴伤 暴击伤害","calc":"cap","cap":"cdmg","job":""},{"id":"magic3","name":"暴击率","group":"常用属性","brief":"判定几率还受目标抗暴与技能影响","rows":[["词条效果","暴击率"],["传奇魔法","头、肩、双主手、双副手 · 高档示例 5%"],["战歌判定","按玩家表，仅适用于该普通魔法属性。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"yes","tags":"魔法属性 暴击率 爆率 爆击率 暴率","calc":"crit","cap":"","job":""},{"id":"magic14","name":"普攻伤害","group":"目标增伤","brief":"额外触发的伤害需单独归类","rows":[["词条效果","普攻伤害提高"],["海外部位参考","头、肩、双主手、双副手。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"yes","tags":"魔法属性 普攻伤害","calc":"decay","cap":"","job":""},{"id":"magic13","name":"技能伤害","group":"目标增伤","brief":"先判定该次命中是否属于技能伤害","rows":[["词条效果","技能伤害提高"],["海外部位参考","头、肩、双主手、双副手。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"魔法属性 技能伤害","calc":"decay","cap":"","job":""},{"id":"magic12","name":"最大生命","group":"速度与攻防","brief":"人物生命压缩与词条衰减分开看","rows":[["词条效果","最大生命"],["传奇魔法","胸、腿 · 高档示例 2%"],["绿装魔法","腰、鞋、双腕 · 高档示例 2%"],["战歌判定","按玩家表，仅适用于该普通魔法属性。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"魔法属性 最大生命 生命值 血量","calc":"decay","cap":"","job":""},{"id":"magic38","name":"全伤害减免","group":"减伤与护盾","brief":"不同减伤项不能一概相加","rows":[["词条效果","受到的所有伤害降低"],["海外部位参考","胸、腿、腰、鞋、双腕。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"yes","tags":"魔法属性 全伤害减免","calc":"decay","cap":"","job":""},{"id":"magic1","name":"增益延长","group":"常用属性","brief":"可延长的增益最多延长 100%","rows":[["词条效果","增益状态持续时间增加"],["传奇魔法","胸、腿 · 高档示例 6%"],["绿装魔法","腰、鞋 · 高档示例 6%"],["战歌判定","按玩家表，仅适用于该普通魔法属性。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"魔法属性 增益持续时间 增益延长 维图 buff 增益时间延长率","calc":"cap","cap":"buff","job":""},{"id":"magic10","name":"对玩家增伤","group":"速度与攻防","brief":"只对玩家生效，按具体词条核对","rows":[["词条效果","对玩家造成的伤害提高"],["绿装魔法","项链、护手、双戒 · 高档示例 2%"],["战歌判定","按玩家表，仅适用于该普通魔法属性。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"魔法属性 对玩家增伤 PVP 对人增伤","calc":"decay","cap":"","job":""},{"id":"magic11","name":"来自玩家的伤害降低","group":"速度与攻防","brief":"与受控期间减伤分开判断","rows":[["词条效果","受到来自玩家的伤害降低"],["绿装魔法","项链、护手、双戒、双腕 · 高档示例 2%"],["战歌判定","按玩家表，仅适用于该普通魔法属性。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"魔法属性 来自玩家减伤 PVP 对人免伤","calc":"decay","cap":"","job":""},{"id":"magic7","name":"移动速度","group":"速度与攻防","brief":"区分常驻与临时加速","rows":[["词条效果","移动速度"],["海外部位参考","项链、护手、双戒。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"魔法属性 移动速度 移速 跑速","calc":"decay","cap":"","job":""},{"id":"magic6","name":"冷却缩减","group":"常用属性","brief":"固定减秒、刷新、充能另算","rows":[["词条效果","冷却缩减"],["绿装魔法","项链、护手、双戒 · 高档示例 5%"],["战歌判定","按玩家表，仅适用于该普通魔法属性。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"魔法属性 冷却缩减 减CD 缩减冷却 cd","calc":"cover","cap":"","job":""},{"id":"magic43","name":"治疗药水冷却缩减","group":"治疗与消耗","brief":"不缩短战斗技能的冷却","rows":[["词条效果","治疗药水的冷却时间减少"],["海外部位参考","项链、鞋、双腕。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"魔法属性 药水冷却缩减","calc":"decay","cap":"","job":""},{"id":"magic21","name":"该件基础伤害","group":"命中与技能","brief":"只放大带有该词条的装备","rows":[["词条效果","装备基础伤害"],["海外部位参考","头、肩、双主手、双副手。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"魔法属性 装备基础伤害","calc":"decay","cap":"","job":""},{"id":"magic40","name":"该件基础生命","group":"命中与技能","brief":"只增加该件装备的基础生命","rows":[["词条效果","装备基础生命"],["海外部位参考","胸、腿、腰、鞋、双腕。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"魔法属性 装备基础生命","calc":"decay","cap":"","job":""},{"id":"magic34","name":"昏迷抵抗率","group":"控制抵抗","brief":"只看昏迷抵抗判定","rows":[["词条效果","昏迷抵抗率"],["海外部位参考","双副手、胸、项链、鞋、双腕。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"魔法属性 昏迷抵抗率","calc":"decay","cap":"","job":""},{"id":"magic35","name":"击退抵抗率","group":"控制抵抗","brief":"针对击退，不能套用到全部控制","rows":[["词条效果","击退抵抗率"],["海外部位参考","双副手、胸、项链、鞋、双腕。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"魔法属性 击退抵抗率","calc":"decay","cap":"","job":""},{"id":"magic37","name":"减速抵抗率","group":"控制抵抗","brief":"只看减速抵抗判定","rows":[["词条效果","减速抵抗率"],["海外部位参考","双副手、胸、项链、鞋、双腕。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"魔法属性 减速抵抗率","calc":"decay","cap":"","job":""},{"id":"magic5","name":"急速","group":"常用属性","brief":"与普攻攻速、冷却缩减分别查看","rows":[["词条效果","急速"],["传奇魔法","头、肩、双主手 · 高档示例 4%"],["战歌判定","按玩家表，仅适用于该普通魔法属性。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"魔法属性 急速 攻速","calc":"decay","cap":"","job":""},{"id":"magic42","name":"阵亡时治疗队友","group":"治疗与消耗","brief":"角色阵亡才触发","rows":[["词条效果","阵亡时为队友回复其最大生命"],["海外部位参考","胸、项链、鞋、双腕。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"魔法属性 阵亡治疗队友","calc":"decay","cap":"","job":""},{"id":"magic36","name":"恐惧抵抗率","group":"控制抵抗","brief":"只看恐惧抵抗判定","rows":[["词条效果","恐惧抵抗率"],["海外部位参考","双副手、胸、项链、鞋、双腕。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"魔法属性 恐惧抵抗率","calc":"decay","cap":"","job":""},{"id":"magic22","name":"对恶魔增伤","group":"怪物与召唤","brief":"仅对恶魔生效","rows":[["词条效果","对恶魔造成的伤害提高"],["海外部位参考","双主手、双副手、护手。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"魔法属性 对恶魔增伤","calc":"decay","cap":"","job":""},{"id":"magic23","name":"对野兽增伤","group":"怪物与召唤","brief":"按怪物类型判断","rows":[["词条效果","对野兽造成的伤害提高"],["海外部位参考","双主手、双副手、护手。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"魔法属性 对野兽增伤","calc":"decay","cap":"","job":""},{"id":"magic24","name":"对亡灵增伤","group":"怪物与召唤","brief":"仅对亡灵生效","rows":[["词条效果","对亡灵造成的伤害提高"],["海外部位参考","双主手、双副手、护手。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"魔法属性 对亡灵增伤","calc":"decay","cap":"","job":""},{"id":"magic27","name":"对未受伤目标增伤","group":"目标增伤","brief":"区分未受伤与回满血","rows":[["词条效果","对未受过伤的敌人伤害提高"],["海外部位参考","头、肩、双主手、双副手、护手。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"魔法属性 对满血敌人增伤 满血","calc":"decay","cap":"","job":""},{"id":"magic19","name":"命中率","group":"命中与技能","brief":"总上限待核，面板不能保证必定命中","rows":[["词条效果","命中率"],["海外部位参考","头、肩、双主手。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"yes","tags":"魔法属性 命中率","calc":"decay","cap":"","job":""},{"id":"magic15","name":"对受控敌人增伤","group":"目标增伤","brief":"伤害命中时目标必须正在受控","rows":[["词条效果","对控制类状态下的敌人伤害提高"],["海外部位参考","双主手、双副手、护手。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"魔法属性 对受控敌人增伤","calc":"decay","cap":"","job":""},{"id":"magic29","name":"普攻降低目标受治疗量","group":"治疗与消耗","brief":"降低被命中目标的受治疗量","rows":[["词条效果","普攻使目标受到的治疗效果降低"],["海外部位参考","头、肩、双主手、双副手。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"魔法属性 普攻降低敌方受治疗量","calc":"decay","cap":"","job":""},{"id":"magic30","name":"普攻概率降移速和攻速","group":"治疗与消耗","brief":"概率和实际减速幅度分开算","rows":[["词条效果","普攻5%概率降低目标移速和攻速"],["海外部位参考","头、肩、双主手、双副手。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"yes","tags":"魔法属性 普攻减移速和攻速概率","calc":"decay","cap":"","job":""},{"id":"magic31","name":"移动时减伤","group":"减伤与护盾","brief":"命中时需满足移动判定","rows":[["词条效果","移动时受到的伤害降低"],["海外部位参考","双副手、胸、腿、腰。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"魔法属性 移动时减伤","calc":"decay","cap":"","job":""},{"id":"magic41","name":"持续伤害减免","group":"减伤与护盾","brief":"分开看首次命中与后续持续伤害","rows":[["词条效果","受到的持续性伤害降低"],["海外部位参考","胸、项链、鞋、双腕。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"魔法属性 持续伤害减免 持续伤害 DOT","calc":"decay","cap":"","job":""},{"id":"magic39","name":"近距离来伤减免","group":"减伤与护盾","brief":"先判定敌人的实际距离","rows":[["词条效果","3米内的敌人对你造成的伤害降低"],["海外部位参考","胸、腿、腰、鞋、双腕。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"魔法属性 近敌减伤 近战","calc":"decay","cap":"","job":""},{"id":"magic32","name":"受控时减伤","group":"减伤与护盾","brief":"只计算被控制期间的来伤","rows":[["词条效果","在控制类状态下受到的伤害降低"],["海外部位参考","双副手、胸、腿、腰。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"魔法属性 受控时减伤","calc":"decay","cap":"","job":""},{"id":"magic4","name":"格挡率","group":"常用属性","brief":"触发几率和每次挡掉的伤害分开算","rows":[["词条效果","格挡率"],["传奇魔法","胸、腿 · 高档示例 4%"],["绿装魔法","腰 · 高档示例 4%"],["战歌判定","按玩家表，仅适用于该普通魔法属性。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"魔法属性 格挡率 格档","calc":"decay","cap":"","job":""},{"id":"magic33","name":"致命抵抗率","group":"控制抵抗","brief":"与暴击抵抗、暴伤减免区分","rows":[["词条效果","致命抵抗率"],["海外部位参考","双副手、胸、腿、腰。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"魔法属性 致命抵抗率","calc":"decay","cap":"","job":""},{"id":"magic25","name":"对精英增伤","group":"怪物与召唤","brief":"精英与玩家分类要分清","rows":[["词条效果","对精英敌人造成的伤害提高"],["海外部位参考","双主手、双副手、护手。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。此项保留原值，仍需满足目标与触发条件。"]],"decay":"no","summon":"no","tags":"魔法属性 对精英增伤","calc":"decay","cap":"","job":""},{"id":"magic28","name":"每位队友带来的增伤","group":"目标增伤","brief":"召唤物受益，但不增加队友人数","rows":[["词条效果","你的每个队友使你的伤害提高"],["海外部位参考","双主手、双副手、护手。国服部位与数值待核。"],["召唤物","召唤物享受增伤，但不增加队友数量。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"yes","tags":"魔法属性 每名附近队友增伤","calc":"decay","cap":"","job":""},{"id":"magic44","name":"召唤物增伤","group":"怪物与召唤","brief":"先确认伤害属于召唤物","rows":[["词条效果","你的召唤物造成的伤害提高"],["海外部位参考","项链、护手、双戒。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"yes","tags":"魔法属性 召唤物增伤","calc":"decay","cap":"","job":""},{"id":"magic45","name":"召唤物减伤","group":"怪物与召唤","brief":"减免召唤物实际受到的伤害","rows":[["词条效果","你的召唤物受到的伤害降低"],["海外部位参考","项链、护手、双戒。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"yes","tags":"魔法属性 召唤物减伤","calc":"decay","cap":"","job":""},{"id":"magic26","name":"对低血量目标增伤","group":"目标增伤","brief":"追猎要求目标生命低于 30%","rows":[["词条效果","对生命低于X的敌人伤害提高"],["海外部位参考","头、肩、双主手、双戒。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"魔法属性 对低于30%生命敌人增伤 低血量 30%","calc":"decay","cap":"","job":""},{"id":"magic16","name":"对护盾目标增伤","group":"目标增伤","brief":"护盾破裂后不再满足条件","rows":[["词条效果","对有护盾的目标造成的伤害提高"],["海外部位参考","双主手、双戒。国服部位与数值待核。"],["战歌判定","按玩家表，仅适用于该普通魔法属性。衰减比例未单独确认，优先读战歌内面板。"]],"decay":"yes","summon":"no","tags":"魔法属性 对护盾目标增伤","calc":"decay","cap":"","job":""}],"sets":[{"id":"set1","name":"维图的心境","group":"辅助","brief":"自身施加且可延长的增益时间 +30%。","rows":[["2 件","自身施加且可延长的增益时间 +30%。"],["4 件","给自己加增益时，急速 +30%，持续 3 秒。"],["6 件","法阵内生命汲取 12%，持续 12 秒，冷却 40 秒。"],["叠加规则","两件套计入增益延长属性，已体现在面板中的部分不要再乘 1.3。"],["战歌","按套装描述列示。绿装随机词条另算，按实际生效时段判断收益。"]],"decay":"","summon":"","tags":"绿装 套装 维图 维托","calc":"cover","cap":"","job":""},{"id":"set2","name":"盛宴男爵的随从","group":"辅助","brief":"负面状态时间 +30%。","rows":[["2 件","负面状态时间 +30%。"],["4 件","控制敌人后附加 20% 易伤。"],["6 件","击败受控目标后范围冰冻 4 秒，冷却 40 秒。"],["战歌","按套装描述列示。绿装随机词条另算，按实际生效时段判断收益。"]],"decay":"","summon":"","tags":"绿装 套装 男爵 控强","calc":"control","cap":"","job":""},{"id":"set3","name":"鲜血偿还","group":"爆发","brief":"索命 2.5 秒，对标记敌人增伤 35%。","rows":[["2 件","索命 2.5 秒，对标记敌人增伤 35%。"],["4 件","目标每损失 1% 生命，结算增伤 4%，最多 +360%。"],["限制","同目标 15 秒一次，同时最多 4 个标记。"],["结算示例","若敌人剩一半生命，结算一击的伤害增加 200%，即原值的 3 倍。该增幅只作用于结算一击。"],["战歌","按套装描述列示。绿装随机词条另算，按实际生效时段判断收益。"]],"decay":"","summon":"","tags":"绿装 套装 索命","calc":"","cap":"","job":""},{"id":"set4","name":"霍尔加的盛宴","group":"爆发","brief":"受击暴击率 +18%，持续 5 秒并扣血。","rows":[["2 件","受击暴击率 +18%，持续 5 秒并扣血。"],["4 件","10 怒回复 8% 生命，暴伤 +36%，持续 5 秒。"],["6 件","改为 15 怒，效果增强一半。二次迸发另加急速和移速各 40%，持续 12 秒，冷却 40 秒。"],["战歌","按套装描述列示。绿装随机词条另算，按实际生效时段判断收益。"]],"decay":"","summon":"","tags":"绿装 套装 霍加 霍尔加","calc":"crit","cap":"","job":""},{"id":"set5","name":"引路鬼的索取","group":"位移","brief":"位移后增伤 15%。","rows":[["2 件","位移后增伤 15%。"],["4 件","位移后暴击率 +22.5%。两项都持续 3 秒。"],["战歌","按套装描述列示。绿装随机词条另算，按实际生效时段判断收益。"]],"decay":"","summon":"","tags":"绿装 套装 引路鬼 位移","calc":"crit","cap":"","job":""},{"id":"set6","name":"魔眼的款待","group":"爆发","brief":"对身中自己伤害状态的敌人增伤 15%。","rows":[["2 件","对身中自己伤害状态的敌人增伤 15%。"],["4 件","附近每个合格状态增加 2.5% 暴击率，最多 25%。"],["战歌","按套装描述列示。绿装随机词条另算，按实际生效时段判断收益。"]],"decay":"","summon":"","tags":"绿装 套装","calc":"crit","cap":"","job":""},{"id":"set7","name":"沙巴斯","group":"普攻","brief":"普攻伤害 +15%。","rows":[["2 件","普攻伤害 +15%。"],["4 件","普攻叠加普攻攻速，最多 +25%。"],["战歌","按套装描述列示。绿装随机词条另算，按实际生效时段判断收益。"]],"decay":"","summon":"","tags":"绿装 套装","calc":"","cap":"","job":""},{"id":"set8","name":"虚荣之获","group":"普攻","brief":"普攻叠 3 层裂痕引爆，同目标冷却 0.5 秒。","rows":[["2 件","普攻叠 3 层裂痕引爆，同目标冷却 0.5 秒。"],["4 件","每次触发加 15% 普攻攻速，3 层共 45%。溢出转普攻伤害最多 36%。"],["战歌","按套装描述列示。绿装随机词条另算，按实际生效时段判断收益。"]],"decay":"","summon":"","tags":"绿装 套装 普攻攻速","calc":"","cap":"","job":""},{"id":"set9","name":"江湖游商","group":"生存","brief":"受击概率获得 13% 生命盾。","rows":[["2 件","受击概率获得 13% 生命盾。"],["4 件","护盾改为 33%，并可穿过敌人。"],["战歌","按套装描述列示。绿装随机词条另算，按实际生效时段判断收益。"]],"decay":"","summon":"","tags":"绿装 套装","calc":"","cap":"","job":""},{"id":"set10","name":"牧羊人","group":"召唤","brief":"召唤物伤害 +15%。","rows":[["2 件","召唤物伤害 +15%。"],["4 件","每个召唤物加 3% 暴击率，6 个封顶 18%。"],["战歌","按套装描述列示。绿装随机词条另算，按实际生效时段判断收益。"]],"decay":"","summon":"","tags":"绿装 套装 召唤物","calc":"crit","cap":"","job":""},{"id":"set11","name":"苦行者","group":"持续","brief":"持续、引导和持续地面伤害 +15%。","rows":[["2 件","持续、引导和持续地面伤害 +15%。"],["4 件","对同一个目标造成 5 次伤害后追加一击。"],["战歌","按套装描述列示。绿装随机词条另算，按实际生效时段判断收益。"]],"decay":"","summon":"","tags":"绿装 套装 苦行 持续伤害","calc":"","cap":"","job":""},{"id":"set12","name":"伊沙塔","group":"移速","brief":"击败敌人加 30% 移速，持续 3 秒。","rows":[["2 件","击败敌人加 30% 移速，持续 3 秒。"],["4 件","每 5% 额外移速转 2.5% 增伤，上限 25%。"],["战歌","按套装描述列示。绿装随机词条另算，按实际生效时段判断收益。"]],"decay":"","summon":"","tags":"绿装 套装","calc":"","cap":"","job":""},{"id":"set13","name":"千风套","group":"移速","brief":"千风状态下移速 +15%。","rows":[["2 件","千风状态下移速 +15%。"],["4 件","千风有效时增伤 20%，受击会暂时失效。"],["战歌","按套装描述列示。绿装随机词条另算，按实际生效时段判断收益。"]],"decay":"","summon":"","tags":"绿装 套装","calc":"","cap":"","job":""},{"id":"set14","name":"引导套","group":"持续","brief":"对同一敌人持续引导，增伤最多 30%。","rows":[["2 件","对同一敌人持续引导，增伤最多 30%。"],["4 件","停止引导时，按已造成伤害的 30% 爆发。"],["战歌","按套装描述列示。绿装随机词条另算，按实际生效时段判断收益。"]],"decay":"","summon":"","tags":"绿装 套装","calc":"cover","cap":"","job":""},{"id":"set15","name":"点燃套","group":"元素","brief":"自己施加的点燃时间 +30%。","rows":[["2 件","自己施加的点燃时间 +30%。"],["4 件","普攻和技能有概率点燃，最多叠 3 层。"],["战歌","按套装描述列示。绿装随机词条另算，按实际生效时段判断收益。"]],"decay":"","summon":"","tags":"绿装 套装","calc":"","cap":"","job":""},{"id":"set16","name":"冰冻套","group":"元素","brief":"对寒冷敌人增伤 15%，冻结时 30%。","rows":[["2 件","对寒冷敌人增伤 15%，冻结时 30%。"],["4 件","追加寒冷有 30% 概率冰冻 3 秒。"],["战歌","按套装描述列示。绿装随机词条另算，按实际生效时段判断收益。"]],"decay":"","summon":"","tags":"绿装 套装","calc":"","cap":"","job":""},{"id":"set17","name":"野火套","group":"元素","brief":"火风暴加成由 50% 提至 70%。","rows":[["2 件","火风暴加成由 50% 提至 70%。"],["4 件","额外产生牵引与伤害。加成净增 20 个百分点。"],["战歌","按套装描述列示。绿装随机词条另算，按实际生效时段判断收益。"]],"decay":"","summon":"","tags":"绿装 套装","calc":"","cap":"","job":""},{"id":"set18","name":"感电套","group":"元素","brief":"造成伤害时附加感电 3 秒。","rows":[["2 件","造成伤害时附加感电 3 秒。"],["4 件","接近感电目标时，追加连锁伤害。"],["战歌","按套装描述列示。绿装随机词条另算，按实际生效时段判断收益。"]],"decay":"","summon":"","tags":"绿装 套装","calc":"","cap":"","job":""}],"gems":[{"id":"gem1","name":"咆哮之果","group":"暴击","brief":"暴击 +42%，点燃目标另 +12%","rows":[["满级主效果","暴击 +42%，点燃目标另 +12%"],["触发与限制","触发持续 6 秒。对点燃目标的额外加成需要单独满足条件。"],["战歌","以上为宝石描述，进场请核对实际数值。镶在多重或星轨不另加一份主效果。"]],"decay":"","summon":"","tags":"传奇宝石 大宝石","calc":"crit","cap":"","job":""},{"id":"gem2","name":"嗜血结晶","group":"暴击","brief":"伤害 +20%，暴伤 +40%","rows":[["满级主效果","伤害 +20%，暴伤 +40%"],["触发与限制","暴击后 6 秒，每个撕裂目标 +4% 暴击，至多 +16%"],["战歌","以上为宝石描述，进场请核对实际数值。镶在多重或星轨不另加一份主效果。"]],"decay":"","summon":"","tags":"传奇宝石 大宝石","calc":"crit","cap":"","job":""},{"id":"gem3","name":"莉莉丝的哀叹","group":"暴击","brief":"暴击 +32%","rows":[["满级主效果","暴击 +32%"],["触发与限制","造成伤害概率触发，持续 6 秒"],["战歌","以上为宝石描述，进场请核对实际数值。镶在多重或星轨不另加一份主效果。"]],"decay":"","summon":"","tags":"传奇宝石 大宝石","calc":"crit","cap":"","job":""},{"id":"gem4","name":"能量之源","group":"增益","brief":"冷却 −6%，伤害与移速 +24%","rows":[["满级主效果","冷却 −6%，伤害与移速 +24%"],["触发与限制","后两项随增益触发，持续 6 秒"],["战歌","以上为宝石描述，进场请核对实际数值。镶在多重或星轨不另加一份主效果。"]],"decay":"","summon":"","tags":"传奇宝石 大宝石 能量","calc":"cover","cap":"","job":""},{"id":"gem5","name":"斗志翡翠","group":"增伤","brief":"增伤 12% 至 24%，移速 +10%","rows":[["满级主效果","增伤 12% 至 24%，移速 +10%"],["触发与限制","伤害随生命变化，低血减伤 8%"],["战歌","以上为宝石描述，进场请核对实际数值。镶在多重或星轨不另加一份主效果。"]],"decay":"","summon":"","tags":"传奇宝石 大宝石 斗志","calc":"","cap":"","job":""},{"id":"gem6","name":"地狱魔晶","group":"增伤","brief":"伤害 +18%，移速 +10%","rows":[["满级主效果","伤害 +18%，移速 +10%"],["触发与限制","另有魔晶增伤和对方增益缩短，不计常驻全伤"],["战歌","以上为宝石描述，进场请核对实际数值。镶在多重或星轨不另加一份主效果。"]],"decay":"","summon":"","tags":"传奇宝石 大宝石 魔晶","calc":"","cap":"","job":""},{"id":"gem7","name":"时之种","group":"增益","brief":"时间加速 10%，回响概率 32%","rows":[["满级主效果","时间加速 10%，回响概率 32%"],["触发与限制","领域 9 秒，移动 8 米减 0.8 秒，至多两次。不能直接写为通用冷却 −10%"],["战歌","以上为宝石描述，进场请核对实际数值。镶在多重或星轨不另加一份主效果。"]],"decay":"","summon":"","tags":"传奇宝石 大宝石","calc":"","cap":"","job":""},{"id":"gem8","name":"巨人之心","group":"增伤","brief":"技能伤害 +50%","rows":[["满级主效果","技能伤害 +50%"],["触发与限制","触发期间，免击飞和击退 4.8 秒另计"],["战歌","以上为宝石描述，进场请核对实际数值。镶在多重或星轨不另加一份主效果。"]],"decay":"","summon":"","tags":"传奇宝石 大宝石","calc":"","cap":"","job":""},{"id":"gem9","name":"萦怨之魂","group":"增伤","brief":"主姿态增伤，次姿态减伤","rows":[["满级主效果","主姿态增伤，次姿态减伤"],["触发与限制","命中有 10% 概率标记 6 秒，同一目标 20 秒一次。每 2 秒发出一次悲鸣，同目标 2 秒内多次受到悲鸣伤害会衰减。"],["战歌","以上为宝石描述，进场请核对实际数值。镶在多重或星轨不另加一份主效果。"]],"decay":"","summon":"","tags":"传奇宝石 大宝石 怨魂 亡魂","calc":"","cap":"","job":""},{"id":"gem10","name":"狼之心","group":"攻速","brief":"急速 +14%","rows":[["满级主效果","急速 +14%"],["触发与限制","条件触发，按实际覆盖时长查看。"],["战歌","以上为宝石描述，进场请核对实际数值。镶在多重或星轨不另加一份主效果。"]],"decay":"","summon":"","tags":"传奇宝石 大宝石","calc":"","cap":"","job":""},{"id":"gem10b","name":"虚空火花","group":"攻速","brief":"急速 +16%","rows":[["满级主效果","急速 +16%"],["触发与限制","条件触发，按实际覆盖时长查看。"],["战歌","以上为宝石描述，进场请核对实际数值。镶在多重或星轨不另加一份主效果。"]],"decay":"","summon":"","tags":"传奇宝石 大宝石","calc":"","cap":"","job":""},{"id":"gem11","name":"祝福石","group":"增益","brief":"增益时间 +12%","rows":[["满级主效果","增益时间 +12%"],["触发与限制","若面板已计入，不再重复加。核对有效值与上限。"],["战歌","以上为宝石描述，进场请核对实际数值。镶在多重或星轨不另加一份主效果。"]],"decay":"","summon":"","tags":"传奇宝石 大宝石","calc":"cap","cap":"buff","job":""},{"id":"gem12","name":"先见者","group":"防御","brief":"正面格挡 +48%","rows":[["满级主效果","正面格挡 +48%"],["触发与限制","受击触发，侧后方不按此项计入"],["战歌","以上为宝石描述，进场请核对实际数值。镶在多重或星轨不另加一份主效果。"]],"decay":"","summon":"","tags":"传奇宝石 大宝石","calc":"","cap":"","job":""},{"id":"gem13","name":"危难回响","group":"防御","brief":"格挡 +30%","rows":[["满级主效果","格挡 +30%"],["触发与限制","海外对照，受暴击后触发。"],["战歌","以上为宝石描述，进场请核对实际数值。镶在多重或星轨不另加一份主效果。"]],"decay":"","summon":"","tags":"传奇宝石 大宝石","calc":"","cap":"","job":""},{"id":"gem13b","name":"坚韧宝石","group":"防御","brief":"格挡 +6%","rows":[["满级主效果","格挡 +6%"],["触发与限制","海外对照，要求生命低于一半。"],["战歌","以上为宝石描述，进场请核对实际数值。镶在多重或星轨不另加一份主效果。"]],"decay":"","summon":"","tags":"传奇宝石 大宝石","calc":"","cap":"","job":""},{"id":"gem14","name":"风之殇","group":"防御","brief":"闪避 +12%","rows":[["满级主效果","闪避 +12%"],["触发与限制","触发期效果，不作常驻"],["战歌","以上为宝石描述，进场请核对实际数值。镶在多重或星轨不另加一份主效果。"]],"decay":"","summon":"","tags":"传奇宝石 大宝石 风之伤","calc":"","cap":"","job":""},{"id":"gem15","name":"冷酷律动","group":"攻速","brief":"每层攻速 2.4%，10 层 24%","rows":[["满级主效果","每层攻速 2.4%，10 层 24%"],["触发与限制","国际服攻速译名，未并入国服急速小计"],["战歌","以上为宝石描述，进场请核对实际数值。镶在多重或星轨不另加一份主效果。"]],"decay":"","summon":"","tags":"传奇宝石 大宝石","calc":"","cap":"","job":""}],"runes":[{"id":"rune19","name":"19 提尔","group":"头肩","brief":"急速 2%，增益延长 4.5%，移动减伤 1.5%","rows":[["部位","头肩"],["单枚属性","急速 2%，增益延长 4.5%，移动减伤 1.5%"],["限制","每件只能放一枚。这里列主要属性原值，不代表战歌已生效的数值。"]],"decay":"","summon":"","tags":"符文 19号","calc":"cover","cap":"","job":""},{"id":"rune24","name":"24 欧斯","group":"头肩","brief":"急速 2%，冷却缩减 4%，移动减伤 3%","rows":[["部位","头肩"],["单枚属性","急速 2%，冷却缩减 4%，移动减伤 3%"],["举例","双 19 号换双 24 号，冷却缩减原值多 8 个百分点，增益延长原值少 9 个百分点，急速不变。"],["限制","每件只能放一枚。这里列主要属性原值，不代表战歌已生效的数值。"]],"decay":"","summon":"","tags":"符文 24号","calc":"cover","cap":"","job":""},{"id":"rune29","name":"29 托","group":"头肩","brief":"持续减伤 4%，生命 1.5%，近敌减伤 4%","rows":[["部位","头肩"],["单枚属性","持续减伤 4%，生命 1.5%，近敌减伤 4%"],["限制","每件只能放一枚。这里列主要属性原值，不代表战歌已生效的数值。"]],"decay":"","summon":"","tags":"符文 29号","calc":"","cap":"","job":""},{"id":"rune34","name":"34 塔特","group":"头肩","brief":"格挡率 2%，增益延长 4.5%，来自玩家和精英的伤害降低 2%","rows":[["部位","头肩"],["单枚属性","格挡率 2%，增益延长 4.5%，来自玩家和精英的伤害降低 2%"],["举例","玩家与精英分开判断，同一条不能重复计算。"],["限制","每件只能放一枚。这里列主要属性原值，不代表战歌已生效的数值。"]],"decay":"","summon":"","tags":"符文 34号","calc":"cover","cap":"","job":""},{"id":"rune23","name":"23 非","group":"衣服","brief":"受控减伤 4%，格挡率 2%","rows":[["部位","衣服"],["单枚属性","受控减伤 4%，格挡率 2%"],["限制","每件只能放一枚。这里列主要属性原值，不代表战歌已生效的数值。"]],"decay":"","summon":"","tags":"符文 23号","calc":"","cap":"","job":""},{"id":"rune28","name":"28 科特","group":"衣服","brief":"昏迷抵抗 4%，闪避时回复 2% 最大生命，附近敌人可提高闪避率","rows":[["部位","衣服"],["单枚属性","昏迷抵抗 4%，闪避时回复 2% 最大生命，附近敌人可提高闪避率"],["举例","附近每个敌人还可提供 0.8% 闪避率，最多按 10 个计。"],["限制","每件只能放一枚。这里列主要属性原值，不代表战歌已生效的数值。"]],"decay":"","summon":"","tags":"符文 28号","calc":"","cap":"","job":""},{"id":"rune33","name":"33 道","group":"衣服","brief":"急速 2%","rows":[["部位","衣服"],["单枚属性","急速 2%"],["限制","每件只能放一枚。这里列主要属性原值，不代表战歌已生效的数值。"]],"decay":"","summon":"","tags":"符文 33号","calc":"","cap":"","job":""},{"id":"rune21","name":"21 拉兹","group":"裤子","brief":"昏迷抵抗 4%，持续伤害减免 4%","rows":[["部位","裤子"],["单枚属性","昏迷抵抗 4%，持续伤害减免 4%"],["限制","每件只能放一枚。这里列主要属性原值，不代表战歌已生效的数值。"]],"decay":"","summon":"","tags":"符文 21号","calc":"","cap":"","job":""},{"id":"rune26","name":"26 丁","group":"裤子","brief":"受控减伤 4%","rows":[["部位","裤子"],["单枚属性","受控减伤 4%"],["限制","每件只能放一枚。这里列主要属性原值，不代表战歌已生效的数值。"]],"decay":"","summon":"","tags":"符文 26号","calc":"","cap":"","job":""},{"id":"rune31","name":"31 欧恩","group":"裤子","brief":"移动减伤 3%","rows":[["部位","裤子"],["单枚属性","移动减伤 3%"],["限制","每件只能放一枚。这里列主要属性原值，不代表战歌已生效的数值。"]],"decay":"","summon":"","tags":"符文 31号","calc":"","cap":"","job":""},{"id":"rune25","name":"25 勒夫","group":"主手","brief":"暴伤 6%，对生命低于 30% 的敌人增伤 4%","rows":[["部位","主手"],["单枚属性","暴伤 6%，对生命低于 30% 的敌人增伤 4%"],["限制","每件只能放一枚。这里列主要属性原值，不代表战歌已生效的数值。"]],"decay":"","summon":"","tags":"符文 25号","calc":"crit","cap":"","job":""},{"id":"rune30","name":"30 埃斯特","group":"主手","brief":"对生命低于 30%的敌人增伤 4%，移速 3%","rows":[["部位","主手"],["单枚属性","对生命低于 30%的敌人增伤 4%，移速 3%"],["限制","每件只能放一枚。这里列主要属性原值，不代表战歌已生效的数值。"]],"decay":"","summon":"","tags":"符文 30号","calc":"","cap":"","job":""},{"id":"rune35","name":"35 拉姆","group":"主手","brief":"对满血增伤 5%，技能伤害 3%，对玩家和精英增伤 2%","rows":[["部位","主手"],["单枚属性","对满血增伤 5%，技能伤害 3%，对玩家和精英增伤 2%"],["举例","玩家与精英分开判断，同一条不能重复计算。"],["限制","每件只能放一枚。这里列主要属性原值，不代表战歌已生效的数值。"]],"decay":"","summon":"","tags":"符文 35号","calc":"","cap":"","job":""},{"id":"rune22","name":"22 祖","group":"副手","brief":"暴击率 4%，对精英增伤 4%，对满血增伤 5%","rows":[["部位","副手"],["单枚属性","暴击率 4%，对精英增伤 4%，对满血增伤 5%"],["限制","每件只能放一枚。这里列主要属性原值，不代表战歌已生效的数值。"]],"decay":"","summon":"","tags":"符文 22号","calc":"crit","cap":"","job":""},{"id":"rune27","name":"27 松","group":"副手","brief":"对精英增伤 4%，全减伤 1.5%，对盾增伤 8%","rows":[["部位","副手"],["单枚属性","对精英增伤 4%，全减伤 1.5%，对盾增伤 8%"],["限制","每件只能放一枚。这里列主要属性原值，不代表战歌已生效的数值。"]],"decay":"","summon":"","tags":"符文 27号","calc":"","cap":"","job":""},{"id":"rune32","name":"32 瑞","group":"副手","brief":"普攻伤害 4.5%，对受控目标增伤 10%","rows":[["部位","副手"],["单枚属性","普攻伤害 4.5%，对受控目标增伤 10%"],["限制","每件只能放一枚。这里列主要属性原值，不代表战歌已生效的数值。"]],"decay":"","summon":"","tags":"符文 32号","calc":"","cap":"","job":""}],"skills":[{"id":"skill1x1","name":"寒冰护甲","group":"法师","brief":"护甲生效时提高移速","rows":[["可出部位","主手、衣服、裤子"],["旧图参考","移速提高 8%～32%。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"法师 魔法师 恐惧 转职 主手、衣服、裤子","calc":"","cap":"","job":"法师","slots":["主手","衣服","裤子"]},{"id":"skill1x2","name":"传送","group":"法师","brief":"按实际位移距离减少传送冷却","rows":[["可出部位","主手、肩膀、裤子"],["旧图参考","每位移 1 米，冷却缩短 0.02～0.08 秒。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"法师 魔法师 恐惧 转职 主手、肩膀、裤子","calc":"cover","cap":"","job":"法师","slots":["主手","肩膀","裤子"]},{"id":"skill1x3","name":"奥术洪流","group":"法师","brief":"引导期间飞弹在身旁环绕并攻击","rows":[["可出部位","主手、头盔、肩膀"],["旧图参考","环绕飞弹 1～4 个，每次按自身伤害的 21.37% 再加 100 计算。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"法师 魔法师 恐惧 转职 主手、头盔、肩膀","calc":"","cap":"","job":"法师","slots":["主手","头盔","肩膀"]},{"id":"skill1x4","name":"奥术旋风","group":"法师","brief":"扩大旋风范围","rows":[["可出部位","主手、头盔、衣服"],["旧图参考","范围增加 8%～32%。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"法师 魔法师 恐惧 转职 主手、头盔、衣服","calc":"","cap":"","job":"法师","slots":["主手","头盔","衣服"]},{"id":"skill1x5","name":"陨石术","group":"法师","brief":"造成伤害后，目标短时更易受伤","rows":[["可出部位","副手、衣服、裤子"],["旧图参考","命中后目标受伤增加 8%～32%，持续 3 秒。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"法师 魔法师 恐惧 转职 副手、衣服、裤子","calc":"","cap":"","job":"法师","slots":["副手","衣服","裤子"]},{"id":"skill1x6","name":"瓦解射线","group":"法师","brief":"射线增多，同目标多束只结算一次","rows":[["可出部位","副手、肩膀、裤子"],["旧图参考","额外 1～4 束，同一目标只受一次伤害。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"法师 魔法师 恐惧 转职 副手、肩膀、裤子","calc":"","cap":"","job":"法师","slots":["副手","肩膀","裤子"]},{"id":"skill1x7","name":"冰棱水晶","group":"法师","brief":"增加折射的射线数量","rows":[["可出部位","副手、头盔、肩膀"],["旧图参考","多折射 1～4 束。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"法师 魔法师 恐惧 转职 副手、头盔、肩膀","calc":"","cap":"","job":"法师","slots":["副手","头盔","肩膀"]},{"id":"skill1x8","name":"闪电新星","group":"法师","brief":"施放后短时提高攻速","rows":[["可出部位","副手、头盔、衣服"],["旧图参考","攻速提高 8%～32%，持续 3 秒。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"法师 魔法师 恐惧 转职 副手、头盔、衣服","calc":"","cap":"","job":"法师","slots":["副手","头盔","衣服"]},{"id":"skill1x9","name":"灼烧之球","group":"法师","brief":"命中追加火焰范围爆炸，每 3 秒最多一次","rows":[["可出部位","主手、衣服、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"法师 魔法师 恐惧 转职 主手、衣服、裤子","calc":"","cap":"","job":"法师","slots":["主手","衣服","裤子"]},{"id":"skill1x10","name":"霜冻领域","group":"法师","brief":"命中处生成持续 3 秒的冰旋风，造成伤害与寒冷","rows":[["可出部位","主手、头盔、衣服"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"法师 魔法师 恐惧 转职 主手、头盔、衣服","calc":"","cap":"","job":"法师","slots":["主手","头盔","衣服"]},{"id":"skill1x11","name":"冰霜射线","group":"法师","brief":"额外增加一束，同次多束击中一人只算一次","rows":[["可出部位","主手、肩膀、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"法师 魔法师 恐惧 转职 主手、肩膀、裤子","calc":"","cap":"","job":"法师","slots":["主手","肩膀","裤子"]},{"id":"skill1x12","name":"黑洞","group":"法师","brief":"黑洞中心发射飞弹攻击附近随机目标","rows":[["可出部位","副手、头盔、肩膀"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"法师 魔法师 恐惧 转职 副手、头盔、肩膀","calc":"","cap":"","job":"法师","slots":["副手","头盔","肩膀"]},{"id":"skill1x13","name":"时间延缓","group":"法师","brief":"离开技能区域后仍残留 1.5 秒效果","rows":[["可出部位","副手、衣服、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"法师 魔法师 恐惧 转职 副手、衣服、裤子","calc":"","cap":"","job":"法师","slots":["副手","衣服","裤子"]},{"id":"skill2x1","name":"旋风击","group":"野蛮人","brief":"旋风击范围增加 12%","rows":[["可出部位","主手、衣服、裤子"],["调整后单条","攻击范围增加 12%。按国服 2024 年 12 月调整，未折算战歌效果。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"野蛮人 蛮子 恐惧 转职 主手、衣服、裤子","calc":"","cap":"","job":"野蛮人","slots":["主手","衣服","裤子"]},{"id":"skill2x2","name":"不灭之怒","group":"野蛮人","brief":"状态期间新受到的负面效果时长减少 10%","rows":[["可出部位","主手、肩膀、裤子"],["调整后单条","状态中获得的负面效果时长缩短 10%。按国服 2024 年 12 月调整，未折算战歌效果。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"野蛮人 蛮子 恐惧 转职 主手、肩膀、裤子","calc":"control","cap":"","job":"野蛮人","slots":["主手","肩膀","裤子"]},{"id":"skill2x3","name":"疾奔","group":"野蛮人","brief":"期间有 12.5% 概率免疫击退、寒冷或减速","rows":[["可出部位","主手、头盔、肩膀"],["调整后单条","对击退、寒冷、减速有 12.5% 免疫概率。按国服 2024 年 12 月调整，未折算战歌效果。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"野蛮人 蛮子 恐惧 转职 主手、头盔、肩膀","calc":"","cap":"","job":"野蛮人","slots":["主手","头盔","肩膀"]},{"id":"skill2x4","name":"斗者之怒","group":"野蛮人","brief":"每 0.5 秒有机会自爆，对周围造成伤害","rows":[["可出部位","主手、头盔、衣服"],["调整后单条","每 0.5 秒有 20% 概率自爆，伤害按自身伤害的 40% 计算。按国服 2024 年 12 月调整，未折算战歌效果。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"野蛮人 蛮子 恐惧 转职 主手、头盔、衣服","calc":"","cap":"","job":"野蛮人","slots":["主手","头盔","衣服"]},{"id":"skill2x5","name":"跃击","group":"野蛮人","brief":"施放后减伤 12%，持续 3 秒","rows":[["可出部位","副手、衣服、裤子"],["调整后单条","施放后减伤 12%，持续 3 秒。按国服 2024 年 12 月调整，未折算战歌效果。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"野蛮人 蛮子 恐惧 转职 副手、衣服、裤子","calc":"","cap":"","job":"野蛮人","slots":["副手","衣服","裤子"]},{"id":"skill2x6","name":"先祖之锤","group":"野蛮人","brief":"提高对昏迷目标的技能暴伤","rows":[["可出部位","副手、肩膀、裤子"],["旧图参考","对昏迷目标的先祖之锤暴伤提高 40%～160%。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"野蛮人 蛮子 恐惧 转职 副手、肩膀、裤子","calc":"crit","cap":"","job":"野蛮人","slots":["副手","肩膀","裤子"]},{"id":"skill2x7","name":"狂暴冲锋","group":"野蛮人","brief":"按实际位移距离减少冲锋冷却","rows":[["可出部位","副手、头盔、肩膀"],["旧图参考","每位移 1 米，冷却缩短 0.02～0.08 秒。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"野蛮人 蛮子 恐惧 转职 副手、头盔、肩膀","calc":"cover","cap":"","job":"野蛮人","slots":["副手","头盔","肩膀"]},{"id":"skill2x8","name":"顺劈","group":"野蛮人","brief":"普攻命中可减少技能冷却","rows":[["可出部位","副手、头盔、衣服"],["旧图参考","普攻命中时冷却缩短 0.1～0.4 秒。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"野蛮人 蛮子 恐惧 转职 副手、头盔、衣服","calc":"cover","cap":"","job":"野蛮人","slots":["副手","头盔","衣服"]},{"id":"skill2x9","name":"锁链长矛","group":"野蛮人","brief":"攻击附加 15% 减速，持续 6 秒","rows":[["可出部位","主手、衣服、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"野蛮人 蛮子 恐惧 转职 主手、衣服、裤子","calc":"","cap":"","job":"野蛮人","slots":["主手","衣服","裤子"]},{"id":"skill2x10","name":"挫志咆哮","group":"野蛮人","brief":"周围敌人移速降低 20%，持续 3 秒","rows":[["可出部位","主手、头盔、衣服"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"野蛮人 蛮子 恐惧 转职 主手、头盔、衣服","calc":"","cap":"","job":"野蛮人","slots":["主手","头盔","衣服"]},{"id":"skill2x11","name":"大地践踏","group":"野蛮人","brief":"施放后 3 秒内每移动 2 米引起一次范围震击","rows":[["可出部位","主手、肩膀、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"野蛮人 蛮子 恐惧 转职 主手、肩膀、裤子","calc":"","cap":"","job":"野蛮人","slots":["主手","肩膀","裤子"]},{"id":"skill2x12","name":"抓取","group":"野蛮人","brief":"施放后获得 3 秒护盾，有盾时免疫击退和击飞","rows":[["可出部位","副手、头盔、肩膀"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"野蛮人 蛮子 恐惧 转职 副手、头盔、肩膀","calc":"","cap":"","job":"野蛮人","slots":["副手","头盔","肩膀"]},{"id":"skill2x13","name":"裂地破","group":"野蛮人","brief":"额外发出一道地震波","rows":[["可出部位","副手、衣服、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"野蛮人 蛮子 恐惧 转职 副手、衣服、裤子","calc":"","cap":"","job":"野蛮人","slots":["副手","衣服","裤子"]},{"id":"skill3x1","name":"金钟破","group":"武行者","brief":"与目标距离小于 3 米时，技能暴伤提高 30%","rows":[["可出部位","主手、衣服、裤子"],["调整后单条","距离小于 3 米时，金钟破暴伤提高 30%。按国服 2024 年 12 月调整，未折算战歌效果。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"武行者 和尚 武僧 恐惧 转职 主手、衣服、裤子","calc":"crit","cap":"","job":"武行者","slots":["主手","衣服","裤子"]},{"id":"skill3x2","name":"精神体","group":"武行者","brief":"精神体消失时有机会重生","rows":[["可出部位","主手、肩膀、裤子"],["旧图参考","消失时重生概率 15%～60%。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"武行者 和尚 武僧 恐惧 转职 主手、肩膀、裤子","calc":"","cap":"","job":"武行者","slots":["主手","肩膀","裤子"]},{"id":"skill3x3","name":"七相拳","group":"武行者","brief":"攻击时有机会触发额外一击","rows":[["可出部位","主手、头盔、肩膀"],["旧图参考","额外连击概率 15%～60%。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"武行者 和尚 武僧 恐惧 转职 主手、头盔、肩膀","calc":"","cap":"","job":"武行者","slots":["主手","头盔","肩膀"]},{"id":"skill3x4","name":"幻身击","group":"武行者","brief":"按位移距离减少冷却","rows":[["可出部位","主手、头盔、衣服"],["旧图参考","每位移 1 米，冷却缩短 0.02～0.08 秒。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"武行者 和尚 武僧 恐惧 转职 主手、头盔、衣服","calc":"cover","cap":"","job":"武行者","slots":["主手","头盔","衣服"]},{"id":"skill3x5","name":"禅护","group":"武行者","brief":"提高禅护的护盾量","rows":[["可出部位","副手、衣服、裤子"],["旧图参考","护盾值提高 10%～40%。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"武行者 和尚 武僧 恐惧 转职 副手、衣服、裤子","calc":"","cap":"","job":"武行者","slots":["副手","衣服","裤子"]},{"id":"skill3x6","name":"踢击","group":"武行者","brief":"普攻命中可减少技能冷却","rows":[["可出部位","副手、肩膀、裤子"],["旧图参考","普攻命中时冷却缩短 0.1～0.4 秒。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"武行者 和尚 武僧 恐惧 转职 副手、肩膀、裤子","calc":"cover","cap":"","job":"武行者","slots":["副手","肩膀","裤子"]},{"id":"skill3x7","name":"金轮阵","group":"武行者","brief":"阵内自身闪避率增加 5%","rows":[["可出部位","副手、头盔、肩膀"],["调整后单条","阵内自身闪避率提高 5%。按国服 2024 年 12 月调整，未折算战歌效果。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"武行者 和尚 武僧 恐惧 转职 副手、头盔、肩膀","calc":"","cap":"","job":"武行者","slots":["副手","头盔","肩膀"]},{"id":"skill3x8","name":"爆裂掌","group":"武行者","brief":"攻击带有内伤的敌人有 10% 概率引爆并保留内伤","rows":[["可出部位","副手、头盔、衣服"],["调整后单条","攻击内伤目标时有 10% 概率引爆并保留内伤。按国服 2024 年 12 月调整，未折算战歌效果。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"武行者 和尚 武僧 恐惧 转职 副手、头盔、衣服","calc":"","cap":"","job":"武行者","slots":["副手","头盔","衣服"]},{"id":"skill3x9","name":"飓风破","group":"武行者","brief":"攻击范围增加 8%","rows":[["可出部位","主手、衣服、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"武行者 和尚 武僧 恐惧 转职 主手、衣服、裤子","calc":"","cap":"","job":"武行者","slots":["主手","衣服","裤子"]},{"id":"skill3x10","name":"波动拳","group":"武行者","brief":"施放时多一次周围波动攻击，每 0.5 秒最多一次","rows":[["可出部位","主手、头盔、衣服"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"武行者 和尚 武僧 恐惧 转职 主手、头盔、衣服","calc":"","cap":"","job":"武行者","slots":["主手","头盔","衣服"]},{"id":"skill3x11","name":"翔龙","group":"武行者","brief":"多发两枚自动攻击附近目标的弹体","rows":[["可出部位","主手、肩膀、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"武行者 和尚 武僧 恐惧 转职 主手、肩膀、裤子","calc":"","cap":"","job":"武行者","slots":["主手","肩膀","裤子"]},{"id":"skill3x12","name":"禁锢之拳","group":"武行者","brief":"击中受控敌人追加爆炸，每 0.5 秒最多一次","rows":[["可出部位","副手、头盔、肩膀"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"武行者 和尚 武僧 恐惧 转职 副手、头盔、肩膀","calc":"","cap":"","job":"武行者","slots":["副手","头盔","肩膀"]},{"id":"skill3x13","name":"回天息","group":"武行者","brief":"自己与附近队友急速提高 8%，持续 3 秒","rows":[["可出部位","副手、衣服、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"武行者 和尚 武僧 恐惧 转职 副手、衣服、裤子","calc":"","cap":"","job":"武行者","slots":["副手","衣服","裤子"]},{"id":"skill4x1","name":"绳索射击","group":"猎魔人","brief":"每移动 1 米减少技能冷却","rows":[["可出部位","主手、衣服、裤子"],["旧图参考","每位移 1 米，冷却缩短 0.02～0.08 秒。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"猎魔人 猎魔 DH 恐惧 转职 主手、衣服、裤子","calc":"cover","cap":"","job":"猎魔人","slots":["主手","衣服","裤子"]},{"id":"skill4x2","name":"推射","group":"猎魔人","brief":"与目标相距越远，额外伤害越高，存在上限","rows":[["可出部位","主手、肩膀、裤子"],["旧图参考","每相距 1 米，额外伤害 3%～12%，最多 18%～72%。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"猎魔人 猎魔 DH 恐惧 转职 主手、肩膀、裤子","calc":"","cap":"","job":"猎魔人","slots":["主手","肩膀","裤子"]},{"id":"skill4x3","name":"多重射击","group":"猎魔人","brief":"普攻命中可减少技能冷却","rows":[["可出部位","主手、头盔、肩膀"],["旧图参考","普攻命中时冷却缩短 0.1～0.4 秒。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"猎魔人 猎魔 DH 恐惧 转职 主手、头盔、肩膀","calc":"cover","cap":"","job":"猎魔人","slots":["主手","头盔","肩膀"]},{"id":"skill4x4","name":"暗影飞刀","group":"猎魔人","brief":"增加飞刀数量，同目标多刀不能直接按多次计伤","rows":[["可出部位","主手、头盔、衣服"],["旧图参考","多 1～4 把飞刀，同一目标只受一次伤害。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"猎魔人 猎魔 DH 恐惧 转职 主手、头盔、衣服","calc":"","cap":"","job":"猎魔人","slots":["主手","头盔","衣服"]},{"id":"skill4x5","name":"扫射","group":"猎魔人","brief":"攻击有机会额外发射激光","rows":[["可出部位","副手、衣服、裤子"],["旧图参考","每次命中有 15%～60% 概率追加激光，按自身伤害的 22.65% 再加 108 计算。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"猎魔人 猎魔 DH 恐惧 转职 副手、衣服、裤子","calc":"","cap":"","job":"猎魔人","slots":["副手","衣服","裤子"]},{"id":"skill4x6","name":"憎恨之雨","group":"猎魔人","brief":"增加攻击范围","rows":[["可出部位","副手、肩膀、裤子"],["旧图参考","范围增加 8%～32%。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"猎魔人 猎魔 DH 恐惧 转职 副手、肩膀、裤子","calc":"","cap":"","job":"猎魔人","slots":["副手","肩膀","裤子"]},{"id":"skill4x7","name":"飞轮刃","group":"猎魔人","brief":"施放时产生环绕自身的小飞轮","rows":[["可出部位","副手、头盔、肩膀"],["旧图参考","产生 1～4 个小飞轮，按自身伤害的 24.7% 再加 133 计算。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"猎魔人 猎魔 DH 恐惧 转职 副手、头盔、肩膀","calc":"","cap":"","job":"猎魔人","slots":["副手","头盔","肩膀"]},{"id":"skill4x8","name":"箭塔","group":"猎魔人","brief":"箭塔攻击有机会额外发射激光","rows":[["可出部位","副手、头盔、衣服"],["旧图参考","每次命中有 15%～60% 概率追加激光，按自身伤害的 48.38% 再加 230 计算。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"猎魔人 猎魔 DH 恐惧 转职 副手、头盔、衣服","calc":"","cap":"","job":"猎魔人","slots":["副手","头盔","衣服"]},{"id":"skill4x9","name":"狩猎之眼","group":"猎魔人","brief":"自己与附近队友急速提高 8%，持续 3 秒","rows":[["可出部位","主手、衣服、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"猎魔人 猎魔 DH 恐惧 转职 主手、衣服、裤子","calc":"","cap":"","job":"猎魔人","slots":["主手","衣服","裤子"]},{"id":"skill4x10","name":"刀扇陷阱","group":"猎魔人","brief":"命中后降低目标移速和急速，持续 3 秒","rows":[["可出部位","主手、头盔、衣服"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"猎魔人 猎魔 DH 恐惧 转职 主手、头盔、衣服","calc":"","cap":"","job":"猎魔人","slots":["主手","头盔","衣服"]},{"id":"skill4x11","name":"烟雾弹","group":"猎魔人","brief":"命中时让对方丢失视野 1 秒","rows":[["可出部位","主手、肩膀、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"猎魔人 猎魔 DH 恐惧 转职 主手、肩膀、裤子","calc":"","cap":"","job":"猎魔人","slots":["主手","肩膀","裤子"]},{"id":"skill4x12","name":"逃脱","group":"猎魔人","brief":"使用后获得吸收伤害的护盾","rows":[["可出部位","副手、头盔、肩膀"],["区别","本条是护盾。受伤减冷却、解控时延长下一次冷却需看相应传奇精华。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"猎魔人 猎魔 DH 恐惧 转职 副手、头盔、肩膀","calc":"","cap":"","job":"猎魔人","slots":["副手","头盔","肩膀"]},{"id":"skill4x13","name":"憎恨","group":"猎魔人","brief":"印记持续 3 秒，每 3 次憎恨攻击引爆一次，间隔至少 0.5 秒","rows":[["可出部位","副手、衣服、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"猎魔人 猎魔 DH 恐惧 转职 副手、衣服、裤子","calc":"","cap":"","job":"猎魔人","slots":["副手","衣服","裤子"]},{"id":"skill5x1","name":"战马拖行","group":"圣教军","brief":"状态期间每移动 2 米有机会引爆","rows":[["可出部位","主手、衣服、裤子"],["旧图参考","每移动 2 米有 10%～40% 概率爆炸，按自身伤害的 31.36% 再加 168 计算。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"圣教军 豆角 恐惧 转职 主手、衣服、裤子","calc":"","cap":"","job":"圣教军","slots":["主手","衣服","裤子"]},{"id":"skill5x2","name":"天罚之剑","group":"圣教军","brief":"施放后出现跟随自身、追击敌人的天罚剑","rows":[["可出部位","主手、肩膀、裤子"],["旧图参考","额外 1～4 把剑，间隔 3 秒。伤害按自身伤害的 59.4% 再加 320 计算。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"圣教军 豆角 恐惧 转职 主手、肩膀、裤子","calc":"","cap":"","job":"圣教军","slots":["主手","肩膀","裤子"]},{"id":"skill5x3","name":"奉献","group":"圣教军","brief":"范围中的敌人造成的伤害降低","rows":[["可出部位","主手、头盔、肩膀"],["旧图参考","范围内敌人输出降低 5%～20%。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"圣教军 豆角 恐惧 转职 主手、头盔、肩膀","calc":"","cap":"","job":"圣教军","slots":["主手","头盔","肩膀"]},{"id":"skill5x4","name":"萨卡兰姆圣旗","group":"圣教军","brief":"受圣旗增益的友方获得急速","rows":[["可出部位","主手、头盔、衣服"],["旧图参考","受益友方急速提高 5%～20%。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"圣教军 豆角 恐惧 转职 主手、头盔、衣服","calc":"","cap":"","job":"圣教军","slots":["主手","头盔","衣服"]},{"id":"skill5x5","name":"天谴","group":"圣教军","brief":"对生命低于 30% 的敌人提高技能暴伤","rows":[["可出部位","副手、衣服、裤子"],["旧图参考","对生命低于 30% 的敌人，天谴暴伤提高 25%～100%。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"圣教军 豆角 恐惧 转职 副手、衣服、裤子","calc":"crit","cap":"","job":"圣教军","slots":["副手","衣服","裤子"]},{"id":"skill5x6","name":"盾牌冲锋","group":"圣教军","brief":"按位移距离减少冷却","rows":[["可出部位","副手、肩膀、裤子"],["旧图参考","每位移 1 米，冷却缩短 0.02～0.08 秒。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"圣教军 豆角 恐惧 转职 副手、肩膀、裤子","calc":"cover","cap":"","job":"圣教军","slots":["副手","肩膀","裤子"]},{"id":"skill5x7","name":"回旋盾","group":"圣教军","brief":"普攻命中可减少技能冷却","rows":[["可出部位","副手、头盔、肩膀"],["旧图参考","普攻命中时冷却缩短 0.1～0.4 秒。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"圣教军 豆角 恐惧 转职 副手、头盔、肩膀","calc":"cover","cap":"","job":"圣教军","slots":["副手","头盔","肩膀"]},{"id":"skill5x8","name":"圣光护体","group":"圣教军","brief":"技能生效时提高自身移速","rows":[["可出部位","副手、头盔、衣服"],["旧图参考","移速提高 8%～32%。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"圣教军 豆角 恐惧 转职 副手、头盔、衣服","calc":"","cap":"","job":"圣教军","slots":["副手","头盔","衣服"]},{"id":"skill5x9","name":"横扫","group":"圣教军","brief":"命中位置追加范围链枷，每 3 秒最多一次","rows":[["可出部位","主手、衣服、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"圣教军 豆角 恐惧 转职 主手、衣服、裤子","calc":"","cap":"","job":"圣教军","slots":["主手","衣服","裤子"]},{"id":"skill5x10","name":"盾闪","group":"圣教军","brief":"攻击范围增加 8%","rows":[["可出部位","主手、头盔、衣服"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"圣教军 豆角 恐惧 转职 主手、头盔、衣服","calc":"","cap":"","job":"圣教军","slots":["主手","头盔","衣服"]},{"id":"skill5x11","name":"神圣之链","group":"圣教军","brief":"印记持续 3 秒，每受 3 次攻击触发伤害，间隔至少 0.5 秒","rows":[["可出部位","主手、肩膀、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"圣教军 豆角 恐惧 转职 主手、肩膀、裤子","calc":"","cap":"","job":"圣教军","slots":["主手","肩膀","裤子"]},{"id":"skill5x12","name":"天堂之拳","group":"圣教军","brief":"施放后额外产生一个环绕自身的天堂之拳，持续 3 秒","rows":[["可出部位","副手、头盔、肩膀"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"圣教军 豆角 恐惧 转职 副手、头盔、肩膀","calc":"","cap":"","job":"圣教军","slots":["副手","头盔","肩膀"]},{"id":"skill5x13","name":"审判","group":"圣教军","brief":"命中带负面效果的玩家后出现锁链，挣脱时可触发昏迷","rows":[["可出部位","副手、衣服、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"圣教军 豆角 恐惧 转职 副手、衣服、裤子","calc":"control","cap":"","job":"圣教军","slots":["副手","衣服","裤子"]},{"id":"skill6x1","name":"号令石魔","group":"死灵法师","brief":"石魔体积增加，普攻及技能范围提升","rows":[["可出部位","主手、衣服、裤子"],["旧图参考","体积、普攻与技能范围增加 10%～40%。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"死灵法师 亡灵法师 恐惧 转职 主手、衣服、裤子","calc":"","cap":"","job":"死灵法师","slots":["主手","衣服","裤子"]},{"id":"skill6x2","name":"亡者战士","group":"死灵法师","brief":"战士重生时有机会额外生成一名","rows":[["可出部位","主手、肩膀、裤子"],["旧图参考","重生时有 10%～40% 概率额外召唤一名，数量上限随之调整。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"死灵法师 亡灵法师 恐惧 转职 主手、肩膀、裤子","calc":"","cap":"","job":"死灵法师","slots":["主手","肩膀","裤子"]},{"id":"skill6x3","name":"邪矛","group":"死灵法师","brief":"施放后短时提高移速","rows":[["可出部位","主手、头盔、肩膀"],["旧图参考","移速提高 10%～40%，持续 3 秒。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"死灵法师 亡灵法师 恐惧 转职 主手、头盔、肩膀","calc":"","cap":"","job":"死灵法师","slots":["主手","头盔","肩膀"]},{"id":"skill6x4","name":"亡者之墙","group":"死灵法师","brief":"扩大技能范围","rows":[["可出部位","主手、头盔、衣服"],["旧图参考","范围增加 8%～32%。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"死灵法师 亡灵法师 恐惧 转职 主手、头盔、衣服","calc":"","cap":"","job":"死灵法师","slots":["主手","头盔","衣服"]},{"id":"skill6x5","name":"亡魂","group":"死灵法师","brief":"扩大攻击范围","rows":[["可出部位","副手、衣服、裤子"],["旧图参考","范围增加 8%～32%。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"死灵法师 亡灵法师 恐惧 转职 副手、衣服、裤子","calc":"","cap":"","job":"死灵法师","slots":["副手","衣服","裤子"]},{"id":"skill6x6","name":"尖硬地刺","group":"死灵法师","brief":"命中附加减速","rows":[["可出部位","副手、肩膀、裤子"],["旧图参考","减速 15%～60%，持续 6 秒。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"死灵法师 亡灵法师 恐惧 转职 副手、肩膀、裤子","calc":"","cap":"","job":"死灵法师","slots":["副手","肩膀","裤子"]},{"id":"skill6x7","name":"亡者法师","group":"死灵法师","brief":"召唤时法师获得护盾","rows":[["可出部位","副手、头盔、肩膀"],["旧图参考","护盾按自身伤害的 218.7% 加 110 至 874.8% 加 440 计算。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"死灵法师 亡灵法师 恐惧 转职 副手、头盔、肩膀","calc":"","cap":"","job":"死灵法师","slots":["副手","头盔","肩膀"]},{"id":"skill6x8","name":"鬼行术","group":"死灵法师","brief":"按位移距离减少冷却","rows":[["可出部位","副手、头盔、衣服"],["旧图参考","每位移 1 米，冷却缩短 0.02～0.08 秒。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"死灵法师 亡灵法师 恐惧 转职 副手、头盔、衣服","calc":"cover","cap":"","job":"死灵法师","slots":["副手","头盔","衣服"]},{"id":"skill6x9","name":"镰刀切割","group":"死灵法师","brief":"攻击附加 15% 减速，持续 6 秒","rows":[["可出部位","主手、衣服、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"死灵法师 亡灵法师 恐惧 转职 主手、衣服、裤子","calc":"","cap":"","job":"死灵法师","slots":["主手","衣服","裤子"]},{"id":"skill6x10","name":"以命续命","group":"死灵法师","brief":"使用后 1 秒内减伤 40%","rows":[["可出部位","主手、头盔、衣服"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"死灵法师 亡灵法师 恐惧 转职 主手、头盔、衣服","calc":"","cap":"","job":"死灵法师","slots":["主手","头盔","衣服"]},{"id":"skill6x11","name":"精魂引爆","group":"死灵法师","brief":"每份精魂有 10% 机会不消耗","rows":[["可出部位","主手、肩膀、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"死灵法师 亡灵法师 恐惧 转职 主手、肩膀、裤子","calc":"","cap":"","job":"死灵法师","slots":["主手","肩膀","裤子"]},{"id":"skill6x12","name":"亡者之甲","group":"死灵法师","brief":"状态期间将自身受到的部分伤害分给附近召唤物","rows":[["可出部位","副手、头盔、肩膀"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"死灵法师 亡灵法师 恐惧 转职 副手、头盔、肩膀","calc":"","cap":"","job":"死灵法师","slots":["副手","头盔","肩膀"]},{"id":"skill6x13","name":"黑暗诅咒","group":"死灵法师","brief":"每命中一个敌人产生一个冤魂，最多 9 个","rows":[["可出部位","副手、衣服、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"死灵法师 亡灵法师 恐惧 转职 副手、衣服、裤子","calc":"","cap":"","job":"死灵法师","slots":["副手","衣服","裤子"]},{"id":"skill7x1","name":"潜行怒袭","group":"狂骑士","brief":"按位移距离减少冷却","rows":[["可出部位","主手、衣服、裤子"],["旧图参考","每位移 1 米，冷却缩短 0.02～0.08 秒。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"狂骑士 血骑 恐惧 转职 主手、衣服、裤子","calc":"cover","cap":"","job":"狂骑士","slots":["主手","衣服","裤子"]},{"id":"skill7x2","name":"蚀灵狂魔","group":"狂骑士","brief":"变身期间缩短新受到的负面状态","rows":[["可出部位","主手、肩膀、裤子"],["旧图参考","负面状态时长减少 20%～80%。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"狂骑士 血骑 恐惧 转职 主手、肩膀、裤子","calc":"control","cap":"","job":"狂骑士","slots":["主手","肩膀","裤子"]},{"id":"skill7x3","name":"引渡吞噬","group":"狂骑士","brief":"技能期间提高移速","rows":[["可出部位","主手、头盔、肩膀"],["旧图参考","移速提高 8%～32%。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"狂骑士 血骑 恐惧 转职 主手、头盔、肩膀","calc":"","cap":"","job":"狂骑士","slots":["主手","头盔","肩膀"]},{"id":"skill7x4","name":"暗影长枪","group":"狂骑士","brief":"普攻命中可减少冷却","rows":[["可出部位","主手、头盔、衣服"],["旧图参考","普攻命中时冷却缩短 0.1～0.4 秒。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"狂骑士 血骑 恐惧 转职 主手、头盔、衣服","calc":"cover","cap":"","job":"狂骑士","slots":["主手","头盔","衣服"]},{"id":"skill7x5","name":"蝠声掠影","group":"狂骑士","brief":"扩大技能范围","rows":[["可出部位","副手、衣服、裤子"],["旧图参考","范围增加 8%～32%。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"狂骑士 血骑 恐惧 转职 副手、衣服、裤子","calc":"","cap":"","job":"狂骑士","slots":["副手","衣服","裤子"]},{"id":"skill7x6","name":"如影随形","group":"狂骑士","brief":"技能期间提高急速","rows":[["可出部位","副手、肩膀、裤子"],["旧图参考","急速提高 8%～32%。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"狂骑士 血骑 恐惧 转职 副手、肩膀、裤子","calc":"","cap":"","job":"狂骑士","slots":["副手","肩膀","裤子"]},{"id":"skill7x7","name":"无畏挑击","group":"狂骑士","brief":"提高目标被暴击的概率","rows":[["可出部位","副手、头盔、肩膀"],["旧图参考","目标受暴击概率提高 8%～32%，持续 3 秒。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"狂骑士 血骑 恐惧 转职 副手、头盔、肩膀","calc":"crit","cap":"","job":"狂骑士","slots":["副手","头盔","肩膀"]},{"id":"skill7x8","name":"横扫千军","group":"狂骑士","brief":"扩大技能范围","rows":[["可出部位","副手、头盔、衣服"],["旧图参考","范围增加 8%～32%。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"狂骑士 血骑 恐惧 转职 副手、头盔、衣服","calc":"","cap":"","job":"狂骑士","slots":["副手","头盔","衣服"]},{"id":"skill7x9","name":"突刺连进","group":"狂骑士","brief":"使用后移速提高 10%，持续 3 秒","rows":[["可出部位","主手、衣服、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"狂骑士 血骑 恐惧 转职 主手、衣服、裤子","calc":"","cap":"","job":"狂骑士","slots":["主手","衣服","裤子"]},{"id":"skill7x10","name":"怒涛狂澜","group":"狂骑士","brief":"技能范围增加 8%","rows":[["可出部位","主手、头盔、衣服"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"狂骑士 血骑 恐惧 转职 主手、头盔、衣服","calc":"","cap":"","job":"狂骑士","slots":["主手","头盔","衣服"]},{"id":"skill7x11","name":"索魂链","group":"狂骑士","brief":"降低目标急速，自身按命中人数提升急速","rows":[["可出部位","主手、肩膀、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"狂骑士 血骑 恐惧 转职 主手、肩膀、裤子","calc":"","cap":"","job":"狂骑士","slots":["主手","肩膀","裤子"]},{"id":"skill7x12","name":"暗影雾","group":"狂骑士","brief":"降低范围内敌人移速","rows":[["可出部位","副手、头盔、肩膀"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"狂骑士 血骑 恐惧 转职 副手、头盔、肩膀","calc":"","cap":"","job":"狂骑士","slots":["副手","头盔","肩膀"]},{"id":"skill7x13","name":"暗影注能","group":"狂骑士","brief":"短时间内可抵抗一次击退或击飞","rows":[["可出部位","副手、衣服、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"狂骑士 血骑 恐惧 转职 副手、衣服、裤子","calc":"","cap":"","job":"狂骑士","slots":["副手","衣服","裤子"]},{"id":"skill8x1","name":"踏浪闪","group":"雾刃","brief":"施放时获得一个 4 秒护盾","rows":[["可出部位","主手、衣服、裤子"],["调整后单条","施放时获得 4 秒护盾，吸收量为自身伤害的 90%。按国服 2024 年 12 月调整，未折算战歌效果。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"雾刃 恐惧 转职 主手、衣服、裤子","calc":"","cap":"","job":"雾刃","slots":["主手","衣服","裤子"]},{"id":"skill8x2","name":"潮汐漩涡","group":"雾刃","brief":"扩大技能范围","rows":[["可出部位","主手、肩膀、裤子"],["旧图参考","范围增加 8%～32%。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"雾刃 恐惧 转职 主手、肩膀、裤子","calc":"","cap":"","job":"雾刃","slots":["主手","肩膀","裤子"]},{"id":"skill8x3","name":"飞流幻刃","group":"雾刃","brief":"期间普攻额外发出水刃","rows":[["可出部位","主手、头盔、肩膀"],["调整后单条","期间普攻追加一道水刃，伤害按自身伤害的 10% 计算。按国服 2024 年 12 月调整，未折算战歌效果。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"雾刃 恐惧 转职 主手、头盔、肩膀","calc":"","cap":"","job":"雾刃","slots":["主手","头盔","肩膀"]},{"id":"skill8x4","name":"碧波寒涛","group":"雾刃","brief":"技能范围增加 12%","rows":[["可出部位","主手、头盔、衣服"],["调整后单条","攻击范围增加 12%。按国服 2024 年 12 月调整，未折算战歌效果。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"雾刃 恐惧 转职 主手、头盔、衣服","calc":"","cap":"","job":"雾刃","slots":["主手","头盔","衣服"]},{"id":"skill8x5","name":"雾影步","group":"雾刃","brief":"技能期间每 0.5 秒回复最大生命的 2%，最多 6 次","rows":[["可出部位","副手、衣服、裤子"],["调整后单条","每 0.5 秒回复最大生命的 2%，最多 6 次。按国服 2024 年 12 月调整，未折算战歌效果。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"雾刃 恐惧 转职 副手、衣服、裤子","calc":"","cap":"","job":"雾刃","slots":["副手","衣服","裤子"]},{"id":"skill8x6","name":"风怒","group":"雾刃","brief":"施放后提高普攻攻速，持续 3 秒","rows":[["可出部位","副手、肩膀、裤子"],["旧图参考","普攻攻速提高 15%～60%，持续 3 秒。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"雾刃 恐惧 转职 副手、肩膀、裤子","calc":"","cap":"","job":"雾刃","slots":["副手","肩膀","裤子"]},{"id":"skill8x7","name":"疾风链影","group":"雾刃","brief":"命中后使目标短时更易被暴击","rows":[["可出部位","副手、头盔、肩膀"],["旧图参考","目标受暴击概率提高 8%～32%，持续 3 秒。仅供核对原图，当前以游戏内词条为准，不用于战歌自动折算。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"雾刃 恐惧 转职 副手、头盔、肩膀","calc":"crit","cap":"","job":"雾刃","slots":["副手","头盔","肩膀"]},{"id":"skill8x8","name":"暴风刃舞","group":"雾刃","brief":"每消耗一个幻象，该技能的暴伤提高 12%","rows":[["可出部位","副手、头盔、衣服"],["调整后单条","每个消耗的幻象让该技能暴伤提高 12%。按国服 2024 年 12 月调整，未折算战歌效果。"],["每个幻象","4 条标称 4 × 12% = 48%，只对该技能暴击生效。不是总输出增加 48%。"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"雾刃 恐惧 转职 副手、头盔、衣服","calc":"crit","cap":"","job":"雾刃","slots":["副手","头盔","衣服"]},{"id":"skill8x9","name":"破浪袭","group":"雾刃","brief":"生成幻象时有 10% 机会多出一个","rows":[["可出部位","主手、衣服、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"雾刃 恐惧 转职 主手、衣服、裤子","calc":"","cap":"","job":"雾刃","slots":["主手","衣服","裤子"]},{"id":"skill8x10","name":"多重风刃","group":"雾刃","brief":"施放时增加一枚跟随自身的风刃","rows":[["可出部位","主手、头盔、衣服"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"雾刃 恐惧 转职 主手、头盔、衣服","calc":"","cap":"","job":"雾刃","slots":["主手","头盔","衣服"]},{"id":"skill8x11","name":"狂风斩","group":"雾刃","brief":"每位移 1 米减少 0.02 秒冷却","rows":[["可出部位","主手、肩膀、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"雾刃 恐惧 转职 主手、肩膀、裤子","calc":"cover","cap":"","job":"雾刃","slots":["主手","肩膀","裤子"]},{"id":"skill8x12","name":"移形换影","group":"雾刃","brief":"自己与幻象同时命中同一敌人时使其易伤 3 秒","rows":[["可出部位","副手、头盔、肩膀"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"雾刃 恐惧 转职 副手、头盔、肩膀","calc":"","cap":"","job":"雾刃","slots":["副手","头盔","肩膀"]},{"id":"skill8x13","name":"海潮吞噬","group":"雾刃","brief":"技能范围增加 8%","rows":[["可出部位","副手、衣服、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"雾刃 恐惧 转职 副手、衣服、裤子","calc":"","cap":"","job":"雾刃","slots":["副手","衣服","裤子"]},{"id":"skill9x1","name":"变形术·狼","group":"德鲁伊","brief":"狼形态攻击半血以下目标时附加恐惧，单目标间隔 12 秒","rows":[["可出部位","主手、衣服、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"德鲁伊 小德 恐惧 转职 主手、衣服、裤子","calc":"","cap":"","job":"德鲁伊","slots":["主手","衣服","裤子"]},{"id":"skill9x2","name":"变形术·熊","group":"德鲁伊","brief":"熊形态每损失 25% 生命获得护盾","rows":[["可出部位","主手、肩膀、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"德鲁伊 小德 恐惧 转职 主手、肩膀、裤子","calc":"","cap":"","job":"德鲁伊","slots":["主手","肩膀","裤子"]},{"id":"skill9x3","name":"熔火漩涡","group":"德鲁伊","brief":"增大熔火漩涡的覆盖范围","rows":[["可出部位","主手、头盔、肩膀"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"德鲁伊 小德 恐惧 转职 主手、头盔、肩膀","calc":"","cap":"","job":"德鲁伊","slots":["主手","头盔","肩膀"]},{"id":"skill9x4","name":"裂地震击","group":"德鲁伊","brief":"扩大震击范围","rows":[["可出部位","主手、头盔、衣服"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"德鲁伊 小德 恐惧 转职 主手、头盔、衣服","calc":"","cap":"","job":"德鲁伊","slots":["主手","头盔","衣服"]},{"id":"skill9x5","name":"荆棘铠甲","group":"德鲁伊","brief":"得盾时按盾量比例回复生命","rows":[["可出部位","副手、衣服、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"德鲁伊 小德 恐惧 转职 副手、衣服、裤子","calc":"","cap":"","job":"德鲁伊","slots":["副手","衣服","裤子"]},{"id":"skill9x6","name":"棘柱狂潮","group":"德鲁伊","brief":"减少自然能量消耗","rows":[["可出部位","副手、肩膀、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"德鲁伊 小德 恐惧 转职 副手、肩膀、裤子","calc":"","cap":"","job":"德鲁伊","slots":["副手","肩膀","裤子"]},{"id":"skill9x7","name":"角鹿踏跃","group":"德鲁伊","brief":"踏跃时降低所受伤害","rows":[["可出部位","副手、头盔、肩膀"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"德鲁伊 小德 恐惧 转职 副手、头盔、肩膀","calc":"","cap":"","job":"德鲁伊","slots":["副手","头盔","肩膀"]},{"id":"skill9x8","name":"渡鸦幻遁","group":"德鲁伊","brief":"施放时回复额外自然能量","rows":[["可出部位","副手、头盔、衣服"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"德鲁伊 小德 恐惧 转职 副手、头盔、衣服","calc":"","cap":"","job":"德鲁伊","slots":["副手","头盔","衣服"]},{"id":"skill9x9","name":"生命领域","group":"德鲁伊","brief":"提高对生命低于 50% 目标的治疗量","rows":[["可出部位","主手、衣服、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"德鲁伊 小德 恐惧 转职 主手、衣服、裤子","calc":"","cap":"","job":"德鲁伊","slots":["主手","衣服","裤子"]},{"id":"skill9x10","name":"野蛮生长","group":"德鲁伊","brief":"受影响的目标在技能期间提高输出","rows":[["可出部位","主手、头盔、衣服"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"德鲁伊 小德 恐惧 转职 主手、头盔、衣服","calc":"","cap":"","job":"德鲁伊","slots":["主手","头盔","衣服"]},{"id":"skill9x11","name":"自然契约·狼群","group":"德鲁伊","brief":"狼群攻击时有机会进入狂暴并加快攻速","rows":[["可出部位","主手、肩膀、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"德鲁伊 小德 恐惧 转职 主手、肩膀、裤子","calc":"","cap":"","job":"德鲁伊","slots":["主手","肩膀","裤子"]},{"id":"skill9x12","name":"自然契约·暴熊","group":"德鲁伊","brief":"延长暴熊存在时间","rows":[["可出部位","副手、头盔、肩膀"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"德鲁伊 小德 恐惧 转职 副手、头盔、肩膀","calc":"","cap":"","job":"德鲁伊","slots":["副手","头盔","肩膀"]},{"id":"skill9x13","name":"自然契约·树精","group":"德鲁伊","brief":"树精在场时逐秒回血，按树精数叠至 3 层","rows":[["可出部位","副手、衣服、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"德鲁伊 小德 恐惧 转职 副手、衣服、裤子","calc":"","cap":"","job":"德鲁伊","slots":["副手","衣服","裤子"]},{"id":"skill10x1","name":"恶魔之门","group":"术士","brief":"有机会多召唤一个未选中的恶魔","rows":[["可出部位","主手、衣服、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"术士 恐惧 转职 主手、衣服、裤子","calc":"","cap":"","job":"术士","slots":["主手","衣服","裤子"]},{"id":"skill10x2","name":"原初降临","group":"术士","brief":"原初恶魔攻击可缩短本技能冷却","rows":[["可出部位","主手、肩膀、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"术士 恐惧 转职 主手、肩膀、裤子","calc":"cover","cap":"","job":"术士","slots":["主手","肩膀","裤子"]},{"id":"skill10x3","name":"炼狱苦刑","group":"术士","brief":"命中半血以下目标时有禁锢效果，单个目标有触发间隔","rows":[["可出部位","主手、头盔、肩膀"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"术士 恐惧 转职 主手、头盔、肩膀","calc":"","cap":"","job":"术士","slots":["主手","头盔","肩膀"]},{"id":"skill10x4","name":"地狱烈焰","group":"术士","brief":"附近点燃中的敌人或友方恶魔可提高伤害，存在上限","rows":[["可出部位","主手、头盔、衣服"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"术士 恐惧 转职 主手、头盔、衣服","calc":"","cap":"","job":"术士","slots":["主手","头盔","衣服"]},{"id":"skill10x5","name":"腐化虫群","group":"术士","brief":"使受击敌人急速降低，可叠数层","rows":[["可出部位","副手、衣服、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"术士 恐惧 转职 副手、衣服、裤子","calc":"","cap":"","job":"术士","slots":["副手","衣服","裤子"]},{"id":"skill10x6","name":"暗影箭","group":"术士","brief":"命中造成伤害时回复献咒之力，有触发间隔","rows":[["可出部位","副手、肩膀、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"术士 恐惧 转职 副手、肩膀、裤子","calc":"","cap":"","job":"术士","slots":["副手","肩膀","裤子"]},{"id":"skill10x7","name":"暗影爆破","group":"术士","brief":"扩大技能覆盖范围","rows":[["可出部位","副手、头盔、肩膀"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"术士 恐惧 转职 副手、头盔、肩膀","calc":"","cap":"","job":"术士","slots":["副手","头盔","肩膀"]},{"id":"skill10x8","name":"黑暗仪式","group":"术士","brief":"友军受到此技能影响时生成领域，持续伤害并减速","rows":[["可出部位","副手、头盔、衣服"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"术士 恐惧 转职 副手、头盔、衣服","calc":"","cap":"","job":"术士","slots":["副手","头盔","衣服"]},{"id":"skill10x9","name":"毁灭之爪","group":"术士","brief":"成功控制、压制或击退后，使目标暂时更易受伤","rows":[["可出部位","主手、衣服、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"术士 恐惧 转职 主手、衣服、裤子","calc":"","cap":"","job":"术士","slots":["主手","衣服","裤子"]},{"id":"skill10x10","name":"深渊裂隙","group":"术士","brief":"自身或队友通过裂隙后获得短时加速","rows":[["可出部位","主手、头盔、衣服"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"术士 恐惧 转职 主手、头盔、衣服","calc":"","cap":"","job":"术士","slots":["主手","头盔","衣服"]},{"id":"skill10x11","name":"魔影掠空","group":"术士","brief":"使用时解减速并短时免控，有触发间隔","rows":[["可出部位","主手、肩膀、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"术士 恐惧 转职 主手、肩膀、裤子","calc":"","cap":"","job":"术士","slots":["主手","肩膀","裤子"]},{"id":"skill10x12","name":"血之契约","group":"术士","brief":"延长施加的增益效果","rows":[["可出部位","副手、头盔、肩膀"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"术士 恐惧 转职 副手、头盔、肩膀","calc":"","cap":"","job":"术士","slots":["副手","头盔","肩膀"]},{"id":"skill10x13","name":"魔血殉爆","group":"术士","brief":"为召唤物施加状态时短时增加其普攻攻速，单个目标有触发间隔","rows":[["可出部位","副手、衣服、裤子"],["适用范围","仅限对应的恐惧类魔法属性。转职对应技能的效果需单独查看。"]],"decay":"","summon":"","tags":"术士 恐惧 转职 副手、衣服、裤子","calc":"","cap":"","job":"术士","slots":["副手","衣服","裤子"]}],"guides":[{"id":"guide1","name":"进战歌后该看哪个数？","group":"进场折算","brief":"场内高级属性已折算，不用二次打折。","rows":[["场内面板","直接读取背包中的高级属性。同一项已经计入面板的加成不要再算。"],["场外装备","分别查普通魔法属性、重铸、套装和宝石的具体条件。没有核实保留比例时，先测换装前后的场内差值。"],["特殊情况","触发效果、同目标限制和血量压缩需另看模式规则。"]],"decay":"","summon":"","tags":"","calc":"decay","cap":"","job":""},{"id":"guide2","name":"哪些效果可以按三分之一算？","group":"进场折算","brief":"两条抵抗属性有明确数值，不能套给所有词条。","rows":[["得盾抵挡","获得护盾后抵挡后续两次伤害。按 2024 年 12 月调整，单条每次抵挡上限从自身伤害的 50% 折到 16.7%。多条叠抵挡量，次数仍是两次。"],["闪避护盾","闪避时获得的护盾，单条从最大生命的 5% 折到 1.67%。多条叠护盾量。两条各有 12 秒的触发间隔。"],["核对方法","如果游戏只写会衰减，未给保留比例，不应套用这两个例子。"]],"decay":"","summon":"","tags":"魔狱 纷争 衰减","calc":"decay","cap":"","job":""},{"id":"guide3","name":"为什么第二次控制更短？","group":"控制与触发","brief":"战歌新模式下，换人接控也会递减。","rows":[["早期规则","2024 年 1 月的同一人连控示例中，6 秒内依次保留 100%、70%、49%、34.3%。"],["战歌新模式","2025 年 9 月公告将判断范围改为 6 秒内任意人施加的硬控。不要把旧示例当作所有模式的实测比例。"],["控制保护","8 秒内的硬控、击退与击飞按失控时间积累进度。满条立即解控并保护 2.5 秒，增益时间加成不能延长这段保护。"]],"decay":"","summon":"","tags":"硬控 控强 控抗 连控 递减","calc":"control","cap":"","job":""},{"id":"guide4","name":"重复命中为何会少算？","group":"控制与触发","brief":"麻痹时长与怨魂的重复伤害分别处理。","rows":[["破空霹雳","两件套的脉冲最多 6 秒一次。同一目标 6 秒内再次被麻痹时，时长减少 70%。单看此项，3 秒缩至 0.9 秒。"],["萦怨之魂","每次标记持续 6 秒，同一敌人 20 秒内只生效一次。标记每 2 秒产生悲鸣。同一敌人 2 秒内承受多次悲鸣会衰减，不能按足额乘人数。"],["注意","特定技能或宝石的重复限制与连续硬控分开看。"]],"decay":"","summon":"","tags":"多段 伤害递减 麻痹","calc":"","cap":"","job":""},{"id":"guide5","name":"换装前后怎么测保留比例？","group":"进场折算","brief":"比较同一条新增属性在场内外分别增加多少。","rows":[["固定条件","只换一个变量，保持战斗等级、对手、技能与测量时段一致。先排除上限、临时增益和触发叠层变化。"],["示例","场外由 60% 到 66%，场内由 40% 到 42%，新增部分的保留比例约为 2 ÷ 6 = 33.3%。这是测法示例。"],["容易算错","不能拿场内总数除以场外总数。若一边已达到上限，差值也不再能代表折算比例。"]],"decay":"","summon":"","tags":"","calc":"decay","cap":"","job":""},{"id":"guide6","name":"属性没衰减，为什么加得越来越少？","group":"收益判断","brief":"相同的新增伤害，和不同基础值相比增幅不同。","rows":[["同类相加","假设基础伤害 10,000，已有 +20% 的同类加成。再加 10 个百分点，伤害从 12,000 到 13,000，相比原值提高 8.33%。"],["独立相乘","若机制确认是独立提高 10%，原伤害 12,000 变为 13,200。"],["判断方法","先查是否属于同一项，无法确认时做单项对照。结果增幅不到 10%，不能单据此判断进场衰减。"]],"decay":"","summon":"","tags":"叠加 递减 增伤","calc":"","cap":"","job":""},{"id":"guide7","name":"暴击伤害提高，平均多打多少？","group":"收益判断","brief":"先区分暴击与非暴击，再比较整段伤害。","rows":[["计算","只考虑普通命中与暴击两种结果时，用普通伤害乘未暴击概率，再加暴击伤害乘暴击概率。"],["示例","假设普通命中 10,000，暴击率 40%。暴击从 24,000 到 24,200，平均每次从 15,600 到 15,680，增幅约 0.51%。"],["实际测试","记录相同时长内的总伤害和触发次数，区分格挡、免疫和暴击。重复多轮，避免用一次高伤判定优劣。"]],"decay":"","summon":"","tags":"暴伤 均伤 暴击率","calc":"crit","cap":"","job":""},{"id":"guide8","name":"格挡率多 10 个百分点，少掉多少血？","group":"收益判断","brief":"先分离可格挡伤害，再乘成功概率与单次减伤。","rows":[["设定","假设总来伤 10 万，其中 6 万可格挡。单次挡掉 50%，格挡概率与伤害大小无关。"],["换装前","格挡率 40%，平均挡掉 60,000 × 40% × 50% = 12,000，平均承伤 88,000。"],["换装后","格挡率 50%，平均承伤 85,000。少承伤 3,000，相对原来减少约 3.41%。该例不代表固定减伤率。"]],"decay":"","summon":"","tags":"承伤 格档 护甲","calc":"","cap":"","job":""},{"id":"guide9","name":"四维应该和谁比？","group":"四维与养成","brief":"进攻看对手的护甲和控抗，防守看对手的破甲和控强。","rows":[["破甲","比较攻击者破甲与防守者护甲，影响暴击额外伤害。领先点数翻倍不代表伤害翻倍。"],["护甲","比较防守者护甲与攻击者破甲，影响格挡时挡掉的伤害。成功格挡的概率另算。"],["控制强度","对比我方控强和对方控抗，判断可变时长的负面状态能维持多久。"],["控制抗性","换成自己受控时，反过来看自己的控抗与对方控强。固定时长、硬控保护和技能免控需另算。"]],"decay":"","summon":"","tags":"控强 控抗 格挡","calc":"control","cap":"","job":""},{"id":"guide10","name":"普通宝石如何分配？","group":"四维与养成","brief":"20 个孔中，每种颜色有 6 个固定孔，双戒再选两个。","rows":[["固定孔","项链与左右护腕各有红、黄、蓝 1 孔。手套 3 黄、鞋 3 蓝、腰带 3 红。每个戒指再贡献一个孔。"],["蓝孔与黄孔","蓝孔选护甲或破甲，黄孔选控强或控抗，每个孔只能算一次。十级四维石每颗 1,256 点。"],["双戒示例","双蓝可有 8 蓝 6 黄，双黄相反。蓝黄各一则各有 7 孔，分别堆满一项可获得 8,792 点。"],["红孔","两个戒指都选红时，8 颗十级红孔石全选伤害可得 3,840，全选生命可得 38,400。"]],"decay":"","summon":"","tags":"小宝石 蓝水晶 四维孔位","calc":"","cap":"","job":""},{"id":"guide11","name":"赫拉迪姆遗志满级加多少？","group":"四维与养成","brief":"九颗均为 60 级时，四维各加 1,620 点。","rows":[["遗志","单属性每级 18 点，双属性每级各 9 点。每一维共计 60 × 18 + 60 × 9 = 1,620 点，另有 720 伤害和 7,200 生命。"],["配普通宝石","单项用 8 颗十级石，加满级遗志为 11,668 点。双戒一蓝一黄且两色各堆一项时，两项各 10,412 点。"],["适用边界","只计算普通宝石和遗志。装备、巅峰、等级等还会改变面板，不能把这里的点数视为全角色上限。"]],"decay":"","summon":"","tags":"下水道 普通宝石 蓝孔 黄孔","calc":"","cap":"","job":""},{"id":"guide12","name":"共鸣放大哪些属性？","group":"四维与养成","brief":"影响适用装备的基础属性，四维点数要单独查。","rows":[["版本上限","2026 年 12 月增加四条翅膀星轨，共鸣上限由 13,024 提至 13,464。翅膀洗炼评分另算。"],["计算示例","按每点提高适用装备基础属性 0.05% 算，13,464 共鸣对应 +673.2%。原基础值 1,000，对应放大后 7,732。"],["战歌","玩法对伤害和生命的压缩另算，不能直接把装备基础属性变化当作实战总伤害变化。"]],"decay":"","summon":"","tags":"星轨 翅膀 大宝石 共鸣度","calc":"","cap":"","job":""},{"id":"guide13","name":"同一场战歌为什么伤害会变？","group":"进场折算","brief":"先排除阵营规则、当局模式和劣势方悬赏。","rows":[["阵营","2025 年 7 月调整后，暗影会位阶或不朽者王冠提供的戴德萨增伤与减伤各统一为 16%。这次调整不涉及历史荣耀。"],["传说对决","常规战歌的生命和伤害有压缩规则。只有确认触发传说对决，才按该模式不压缩这两项的规则判断。"],["局内悬赏","大劣势方完成限时悬赏后，全队伤害与生命会上升。不要直接和完成悬赏之前的伤害比。"],["版本调整","2026 年 4 月 29 日的战场承伤调整，将更新前实受伤害乘 0.85。新版本已结算的掉血量不再扣一次。"]],"decay":"","summon":"","tags":"血伤压缩 免伤","calc":"","cap":"","job":""},{"id":"guide14","name":"维图能让增益全程覆盖吗？","group":"收益判断","brief":"把实际生效持续时间与下一次可用时间比较。","rows":[["延长","两件维图提高可延长的自身增益时长，已经计入增益延长率时不再乘一次 1.3。"],["上限","原时长 6 秒，已有 80% 延长时持续 10.8 秒。再增加有效 30 个百分点，封顶 100%，最终 12 秒，多 1.2 秒。"],["覆盖","先确认从施放还是从效果结束开始冷却。充能、固定减秒、刷新、触发内置间隔和延迟都可能影响衔接。"]],"decay":"","summon":"","tags":"buff CD 技能冷却","calc":"cover","cap":"buff","job":""},{"id":"guide15","name":"比较绿装，先看哪一轮？","group":"收益判断","brief":"相同的底装，按实际触发时段比较。","rows":[["霍尔加","受击的暴击率和怒气迸发的暴伤分别记录。二次迸发的急速与移速不能计入起手。"],["维图与引路鬼","位移后读增伤与暴击率，给自己加增益后读急速。检查两段 3 秒效果实际重合多久。"],["鲜血与男爵","索命期间的增伤和消失时的一击分开计算。未核实前，不能预设男爵可以延长索命。"]],"decay":"","summon":"","tags":"换装 搭配 套装","calc":"","cap":"","job":""}],"classes":["法师","野蛮人","武行者","猎魔人","圣教军","死灵法师","狂骑士","雾刃","德鲁伊","术士"],"morph":[{"names":["寒冰护甲","旋风击","金钟破","绳索射击","战马拖行","号令石魔","潜行怒袭","踏浪闪","变形术·狼","恶魔之门"],"slots":"主手、衣服、裤子"},{"names":["传送","不灭之怒","精神体","推射","天罚之剑","亡者战士","蚀灵狂魔","潮汐漩涡","变形术·熊","原初降临"],"slots":"主手、肩膀、裤子"},{"names":["奥术洪流","疾奔","七相拳","多重射击","奉献","邪矛","引渡吞噬","飞流幻刃","熔火漩涡","炼狱苦刑"],"slots":"主手、头盔、肩膀"},{"names":["奥术旋风","斗者之怒","幻身击","暗影飞刀","萨卡兰姆圣旗","亡者之墙","暗影长枪","碧波寒涛","裂地震击","地狱烈焰"],"slots":"主手、头盔、衣服"},{"names":["陨石术","跃击","禅护","扫射","天谴","亡魂","蝠声掠影","雾影步","荆棘铠甲","腐化虫群"],"slots":"副手、衣服、裤子"},{"names":["瓦解射线","先祖之锤","踢击","憎恨之雨","盾牌冲锋","尖硬地刺","如影随形","风怒","棘柱狂潮","暗影箭"],"slots":"副手、肩膀、裤子"},{"names":["冰棱水晶","狂暴冲锋","金轮阵","飞轮刃","回旋盾","亡者法师","无畏挑击","疾风链影","角鹿踏跃","暗影爆破"],"slots":"副手、头盔、肩膀"},{"names":["闪电新星","顺劈","爆裂掌","箭塔","圣光护体","鬼行术","横扫千军","暴风刃舞","渡鸦幻遁","黑暗仪式"],"slots":"副手、头盔、衣服"},{"names":["灼烧之球","锁链长矛","飓风破","狩猎之眼","横扫","镰刀切割","突刺连进","破浪袭","生命领域","毁灭之爪"],"slots":"主手、衣服、裤子"},{"names":["霜冻领域","挫志咆哮","波动拳","刀扇陷阱","盾闪","以命续命","怒涛狂澜","多重风刃","野蛮生长","深渊裂隙"],"slots":"主手、头盔、衣服"},{"names":["冰霜射线","大地践踏","翔龙","烟雾弹","神圣之链","精魂引爆","索魂链","狂风斩","自然契约·狼群","魔影掠空"],"slots":"主手、肩膀、裤子"},{"names":["黑洞","抓取","禁锢之拳","逃脱","天堂之拳","亡者之甲","暗影雾","移形换影","自然契约·暴熊","血之契约"],"slots":"副手、头盔、肩膀"},{"names":["时间延缓","裂地破","回天息","憎恨","审判","黑暗诅咒","暗影注能","海潮吞噬","自然契约·树精","魔血殉爆"],"slots":"副手、衣服、裤子"}]}</script>
 <script>(()=>{
 'use strict';
 const keys=['cr','pen','armor','pot','res','rate'];
@@ -1231,6 +1711,76 @@ function need(k){
   if(k==='cr'||k==='inc')return s.cfg.crMode==='off'?'战等计算已关闭。':'请填双方战等，并检查校准范围。';
   return {pen:'需要我的破甲、暴击率和对手护甲。',armor:'需要我的护甲、对手破甲和暴击率。',pot:'需要我的控强和对手控抗。',res:'需要我的控抗和对手控强。'}[k];
 }
+/* 复用原始结果与数值格式，摘要只展示计算得出的项目。 */
+function updateQuick(){
+  const board=$('board'), bar=$('quick');
+  bar.hidden=!board.dataset.ready||board.hidden||$('vBattle').hidden||$('home').hidden||
+    board.getBoundingClientRect().bottom>0||!board.getClientRects().length;
+}
+function revealRows(open){
+  $('sDetail').hidden=!open;
+  $('sToggle').setAttribute('aria-expanded',String(open));
+  $('sToggle').querySelector('span').textContent=open?'收起':'明细';
+  $('sCore').hidden=open;
+}
+function simplifyBoard(rows,advice){
+  const board=$('board'), r=ctx.r, mode=s.mode;
+  const active=document.activeElement, typing=active?.tagName==='INPUT'&&$('entry').contains(active);
+  const oldY=typing&&active.getBoundingClientRect().top;
+  const any=keys.some(k=>s.me[k]!==''||s.foe[k]!==''), changed=mode==='gear'&&keys.some(k=>s.edit[k]!=='');
+  const wait=mode==='gear'&&!changed;
+  const missing=['超出范围','检查输入','检查调整值','缺少战等'].includes(advice[0]);
+  const pairs=[];
+  function pick(label,i){if(r[overviewKeys[i]]!=null)pairs.push({label,value:rows[i].value,effect:rows[i].effect})}
+  if(r.out!=null)pick('综合输出',3);
+  else if(r.cr!=null)pick('战等增伤',1);
+  else if(r.pen!=null)pick('破甲收益',0);
+  if(r.inc!=null)pick('综合承伤',4);
+  else if(ctx.c.crMode!=='off')pick('战等承伤',2);
+  const held={label:'受控时长',value:pct(r.held),effect:effect(r.held,false)};
+  if(r.held!=null&&r.held!==0&&(r.time==null||r.time===0))pairs.push(held);
+  else if(r.time!=null)pick('控制时长',5);
+  else if(r.held!=null)pairs.push(held);
+  const available=!wait&&!missing&&pairs.length>0;
+  const show=missing||changed||(any&&(available||mode==='up'));
+  if(r.held!=null&&(r.held!==0||pairs.includes(held))){
+    const row=document.createElement('div'),title=document.createElement('span'),value=document.createElement('b');
+    row.className='score';title.textContent=mode==='duel'?'受控时长修正':'受控时长变化';
+    value.textContent=held.value;value.className=held.effect;row.append(title,value);$('summary').append(row);
+  }
+  if(board.dataset.mode!==mode||!available)revealRows(false);
+  board.dataset.mode=mode;
+  board.hidden=!show;
+  board.dataset.ready=available?'yes':'';
+  const brief=pairs.map(x=>'<span>'+x.label+'<b class="'+x.effect+'">'+x.value+'</b></span>').join('');
+  $('sCore').innerHTML=available?brief:'';
+  $('quick').innerHTML=(available?brief:'')+icon('down');
+  $('sToggle').hidden=!available;
+  const plainTitle=mode==='duel'?'属性对战':mode==='gear'?'换装试算':'提升试算';
+  $('sContext').textContent=(isExample?'示例 · ':'')+plainTitle;
+  $('sAdvice').textContent=mode==='duel'&&!missing?'相对零差值':advice[0];
+  $('sAdvice').className=advice[2];
+  $('sNote').hidden=available;
+  $('sNote').textContent=!any&&changed?'先填写双方当前属性。':advice[1];
+  $('sCr').hidden=!available||!(r.omitted||s.cfg.crMode==='off')||(r.out==null&&r.inc==null);
+  $('sCr').textContent=s.cfg.crMode==='off'?'战等计算已关闭':'未填完整战等，仅计已填属性';
+  $('backBoard').hidden=!show;
+  $('sGuide').textContent=any?'收益解读':'填写提示';
+  if(mode==='duel')$('scanDuel').hidden=true;
+  if(typing&&matchMedia('(max-width:880px)').matches){
+    const now=active.getBoundingClientRect().top;
+    if(Math.abs(now-oldY)>1&&(scrollY>0||now+65>(window.visualViewport?.height||innerHeight)))window.scrollBy(0,now-oldY);
+  }
+  updateQuick();
+}
+function bindCompact(){
+  $('sToggle').onclick=()=>revealRows($('sDetail').hidden);
+  window.addEventListener('resize',updateQuick,{passive:true});
+  if(window.IntersectionObserver)new IntersectionObserver(updateQuick).observe($('board'));
+  else window.addEventListener('scroll',updateQuick,{passive:true});
+}
+
+
 function renderSummary(){
   const duelMode=s.mode==='duel',r=ctx.r;
   const titles=duelMode?['破甲带来的伤害','战等对输出的影响','战等对承伤的影响','综合输出修正','综合承伤修正','控制时长修正']:['破甲伤害变化','战等输出变化','战等承伤变化','综合输出变化','综合承伤变化','控制时长变化'];
@@ -1247,6 +1797,7 @@ function renderSummary(){
   const title=duelMode?'对战解读':s.mode==='up'?'本次提升':'装备建议';
   $('adviceTitle').textContent=title;
   $('quick').innerHTML=rows.slice(-3).map((x,i)=>'<span>'+['输出','承伤','控制'][i]+'<b class="'+x.effect+'">'+x.value+'</b></span>').join('')+icon('down');
+  simplifyBoard(rows,advice);
   return rows.concat([{label:title,value:advice[0],effect:advice[2]}]);
 }
 function renderNotes(){
@@ -1481,13 +2032,13 @@ function library(){
   openDialog('我的方案','<div class="actions"><button id="newRole">保存角色</button><button class="primary" id="newPlan">保存整套</button></div>'+(items||'<p class="empty">暂无保存的角色或方案</p>')+'<details><summary>导入方案码或旧版链接'+icon('down')+'</summary><textarea id="paste" placeholder="粘贴 BG3 方案码或旧版配装链接"></textarea><p class="warn" id="pasteError"></p><button class="primary wide" id="import">导入为当前方案</button></details>');
   $('newRole').onclick=()=>saveDialog('me');$('newPlan').onclick=()=>saveDialog('all');
   $('import').onclick=()=>{
-    try{const v=readCode($('paste').value);edit(()=>{s=v;isExample=!!s.demo});closeDialog();toast('已载入，可撤销')}
+    try{const v=readCode($('paste').value);edit(()=>{s=v;isExample=!!s.demo});closeDialog();document.dispatchEvent(new Event('toolbox-loaded'));toast('已载入，可撤销')}
     catch(e){$('pasteError').textContent=e.message.startsWith('旧方案')?e.message:'无法识别，请检查是否复制完整。'}
   };
   for(const button of document.querySelectorAll('[data-load]'))button.onclick=()=>{
     const p=profiles[+button.dataset.load],side=button.dataset.side;
     edit(()=>{if(side==='all'){s=clone(p.data);isExample=!!p.demo}else{isExample=isExample||!!p.demo;s[side]=clone(p.data[p.kind]);if(side==='me')s.edit=fields()}});
-    closeDialog();toast(side==='me'?'已切换角色并清空调整值':'已载入，可撤销');
+    closeDialog();document.dispatchEvent(new Event("toolbox-loaded"));toast(side==='me'?'已切换角色并清空调整值':'已载入，可撤销');
   };
   for(const button of document.querySelectorAll('[data-del]'))button.onclick=()=>{
     if(button.textContent==='删除'){button.textContent='确认删除';return}
@@ -1618,7 +2169,7 @@ function bindRating(){
     home.hidden=true;panel.hidden=false;$('toast').hidden=true;
     if(source!==key){copyHome();source=key}else render();
     $('ratingReferenceTable').innerHTML=$('ratingTable').innerHTML;
-    put('ratingReferenceNote',ctx.c.crMode==='custom'?'按当前校准数据插值，超出样本范围不计算。落后时交换输出、承伤两列。':'表内为我方领先时的结果。落后时交换输出、承伤两列。相邻点之间线性插值，超过 1,000 点的减伤按末段趋势延伸，1,100 点起按 10% 封顶。');
+    put('ratingReferenceNote',ctx.c.crMode==='custom'?'按当前校准数据插值，超出样本范围不计算。落后时交换输出、承伤两列。':'表内为我方领先时的模型试算。落后时交换输出、承伤两列。相邻点之间线性插值，超过 1,000 点的减伤按末段趋势延伸，1,100 点起按 10% 封顶。');
     $('ratingTitle').focus({preventScroll:true});window.scrollTo(0,0);
   }
   function leave(){
@@ -1673,7 +2224,7 @@ function buildFields(){
   $('edits').innerHTML=keys.map(k=>'<tr><th>'+labels[k]+'</th><td id="now-'+k+'"></td><td><div class="amount"><button id="sign-'+k+'" class="sign" data-sign="'+k+'" aria-label="切换'+labels[k]+'增减方向">±</button>'+input('edit-'+k,'调整'+labels[k],'',k==='rate')+'</div></td><td id="after-'+k+'"></td></tr>').join('');
   $('advancedFields').innerHTML=[['base','enemyBase','暴击倍率'],['secs','enemySecs','时长 / 秒'],['hit','taken','均伤示例']].map(([a,b,t])=>'<tr><th>'+t+info(a)+'</th><td>'+input(a,labels[a],'',true)+'</td><td>'+input(b,labels[b],'',true)+'</td></tr>').join('');
   $('rangeCount').innerHTML=Array.from({length:9},(_,i)=>'<option>'+(i+2)+'</option>').join('');
-  document.querySelectorAll('#home input').forEach(box=>{
+  document.querySelectorAll('#vBattle input').forEach(box=>{
     box.autocomplete='off';box.maxLength=14;
     box.addEventListener('focus',()=>{lastInput='';box.select()});
     box.addEventListener('keydown',e=>{if(e.key==='Enter')box.blur()});
@@ -1707,8 +2258,8 @@ function sync(){
   pressed('asFinal',!delta);pressed('asDelta',delta);
   $('editHead').textContent=delta?'增减值':'调整后';$('readHead').textContent=delta?'调整后':'增减';
   $('howEdit').textContent=delta?'增加 300 填 300，减少 300 填 −300。点 ± 切换正负。':'只填换装后变动的项，留空沿用当前值。';
-  $('intro').textContent={gear:'先填双方属性，再填换装变化。只算输出可先填我的破甲、暴击率和对手护甲。',duel:'对照双方角色面板填写，未知项可以留空。',up:'填写当前属性，再选择要提升的属性和点数。'}[s.mode];
-  if(isExample)$('intro').textContent='当前含示例数据。导入前可核对将更新的项目。';
+  $('intro').textContent={gear:'先填双方属性，再填下方换装后的数值。',duel:'对照战歌面板填写，未知项留空。',up:'填入当前属性，再选要提升的项目。'}[s.mode];
+  if(isExample)$('intro').textContent='当前含示例数据，导入时请核对。';
   renderList();
 }
 let extra=[];
@@ -1753,7 +2304,7 @@ function switchEntry(to){
     s.entry=to;
   });
 }
-function goBoard(){window.scrollTo(0,0);$('board').focus({preventScroll:true})}
+function goBoard(){window.scrollTo(0,0);if(!$('board').hidden)$('board').focus({preventScroll:true})}
 function showShare(){
   const model={title:names[s.mode]+(isExample?' · 示例试算':''),rows:shareRows,notes:[$('reason').textContent,...shareNotes],columns:['属性','我的','对手',s.mode==='duel'?'差值':'调整后'],
     stats:keys.map(k=>[labels[k],statVal(k,ctx.me[k]),statVal(k,ctx.foe[k]),s.mode==='duel'?(ctx.me[k]==null||ctx.foe[k]==null?'—':plus(ctx.me[k]-ctx.foe[k],2)):statVal(k,ctx.next[k])]),
@@ -1839,7 +2390,7 @@ function bind(){
       box.dispatchEvent(new Event('input'));box.focus();box.setSelectionRange(box.value.length,box.value.length);
     }
   });
-  if(window.IntersectionObserver)new IntersectionObserver(([row])=>{$('quick').hidden=row.isIntersecting||row.boundingClientRect.bottom>0}).observe($('board'));
+  bindCompact();
 }
 const siteRoot='https://shenpantianshi999.github.io/pvp-four-stats/';
 const offlineBuild=false;
@@ -1874,7 +2425,7 @@ function readOldLocal(){
 function showShared(){
   const hash=location.hash;
   if(!/^#v[123]=/.test(hash))return;
-  isolated=true;
+  isolated=true;profiles=[];
   try{
     s=readCode(hash);isExample=!!s.demo;
     displayReturn('正在查看分享方案，修改不会覆盖本机。');
@@ -2688,6 +3239,601 @@ function bindOcr(){
 }
 buildFields();restore();bind();sync();draw();bindRating();setupRelease();bindOcr();
 $('boot').hidden=true;document.querySelector('main').hidden=false;
+
+
+;/* Five independent, offline calculators; no edits to the duel. */
+(() => {
+  'use strict';
+  const str=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const fmt=(x,n=2)=>{
+    if(!Number.isFinite(x))return '—';
+    if(Math.abs(x)<1e-10)return '0';
+    if(Math.abs(x)<0.5/10**n)return (x<0?'−':'')+'＜'+(0.5/10**n);
+    return x.toLocaleString('zh-CN',{maximumFractionDigits:n});
+  };
+  const pct=x=>fmt(x)+'%', pp=x=>fmt(x)+' 个百分点', sec=x=>fmt(x,3)+' 秒';
+  const delta=x=>(x>1e-10?'+':'')+fmt(x);
+  const mean=(n,c,r)=>n+(c-n)*r/100;
+  const penBonus=(p,a)=>{const d=Math.max(0,p-a);return .6*d/(d+160)};
+  const durationBonus=d=>d>=0 ? .5*d/(d+800) : .35*d/(600-d);
+  const tone=d=>d>1e-10?'better':d< -1e-10?'less':'';
+  const escapeInput=raw=>raw.trim().replace(/[０-９]/g,x=>String.fromCharCode(x.charCodeAt(0)-0xfee0)).replace(/[。．]/g,'.').replace(/，/g,',').replace(/[%％]$/,'');
+  const isNum=x=>Number.isFinite(x)&&x>=0;
+  window.mountExtraCalc=function(el,type,ctx={}) {
+    const item=ctx.item,duel=ctx.duel||{},pvp=ctx.mode!=='pve',where=pvp?'战歌':'非纷争';
+    const defaultCap=ctx.cap==='cdmg'||item?.cap==='cdmg'?'cdmg':'buff';
+    const classed=['reforge','magic'].includes(item?.kind);
+    const reforgeText=item?.kind==='reforge'?item.rows?.find(([name])=>name==='场外单条')?.[1]:null;
+    const example=item&&isNum(item.value)?String(item.value):reforgeText?.match(/^([0-9.]+)%/)?.[1]||'';
+    const keeps=classed&&item.decay==='no';
+    const capLimit=what=>what==='cdmg'&&!pvp?120:100;
+    const init={
+      cap:{what:defaultCap,source:pvp&&classed?'raw':'actual',now:defaultCap==='buff'?'80':'85',gain:classed?(pvp?'':example):defaultCap==='buff'?'30':'24',raw:example,keep:keeps?'100':'',base:'6'},
+      decay:{tab:pvp?'ratio':'direct',raw:example,keep:keeps?'100':'',direct:pvp?'':example,out1:'60',out2:'66',in1:'40',in2:'42',special:'shield',pool:'1000000'},
+      crit:{tab:'observed',n0:'10000',n1:'10000',c0:'24000',c1:'24200',r0:'40',r1:'40',p0:'10000',p1:'11000',armor:'10000',mult:'2'},
+      control:{tab:'observed',duration:'2',base:'2',before:'0',after:'30',ext:'0',pot:'10000',res:'10000',repeat:'first',retain:''},
+      cover:{start:'cast',tab:'effective',base:'6',ext:'80',interval:'10',cd:'12',cdr:'15'}
+    }[type];
+    if(!init)throw new Error('未知的专项计算器');
+    let state={...init}, changed=false, transferred=false;
+    const root=document.createElement('div');
+    root.className='excalc';root.dataset.tool=type;el.replaceChildren(root);
+    const one=s=>root.querySelector(s);
+    const hint=(s,w=false)=>'<div class="ex-guide'+(w?' ex-attn':'')+'">'+s+'</div>';
+    const fields=(...parts)=>'<div class="ex-fields">'+parts.join('')+'</div>';
+    const choice=(key,title,options)=>'<div class="ex-switch" role="group" aria-label="'+title+'">'+options.map(([k,label])=>'<button type="button" data-ex-set="'+key+'" data-ex-val="'+k+'" aria-pressed="'+(state[key]===k)+'">'+label+'</button>').join('')+'</div>';
+    const select=(key,title,options)=>'<label class="ex-sel">'+title+'<select data-ex-select="'+key+'">'+options.map(([k,label])=>'<option value="'+k+'"'+(state[key]===k?' selected':'')+'>'+label+'</option>').join('')+'</select></label>';
+    const field=(key,label,unit='%',max=1000,min=0,ph='请输入')=>'<label class="ex-field">'+label+'<span><input type="text" aria-label="'+label+(unit?'（'+unit+'）':'')+'" autocomplete="off" inputmode="decimal" data-ex-key="'+key+'" data-ex-title="'+label+'" data-ex-max="'+max+'" data-ex-min="'+min+'" maxlength="18" value="'+str(state[key])+'" placeholder="'+ph+'">'+(unit?'<i>'+unit+'</i>':'')+'</span></label>';
+    const rate=(k,l)=>field(k,l,'%',100),hits=(k,l)=>field(k,l,'',1e12),points=(k,l)=>field(k,l,'',99999999),seconds=(k,l,positive=true)=>field(k,l,'秒',99999,positive ? .001 : 0);
+    const condense=(title,value,rows,brief='',color='')=>'<div class="ex-primary"><span>'+title+'</span><strong class="'+color+'">'+value+'</strong></div>'+rows.map(([k,v,c=''])=>'<div class="ex-line"><span>'+k+'</span><b class="'+c+'">'+v+'</b></div>').join('')+(brief?'<div class="ex-bottom">'+brief+'</div>':'');
+    const explain=s=>'<details class="ex-help"><summary>计算说明与适用范围</summary><div>'+s+'</div></details>';
+    const useDuel=pvp&&(type==='crit'?isNum(duel.penetration)&&isNum(duel.armor):type==='control'&&isNum(duel.potency)&&isNum(duel.resistance));
+    const dueler=()=>useDuel?'<button type="button" class="ex-inline" data-ex-act="duel">带入对战</button>':'';
+    const capRaw=()=>fields(field('raw','词条原值'),field('keep','保留比例','%',100,0,'实测后填'));
+    const config={
+      cap() {
+        const buff=state.what==='buff',raw=state.source==='raw';
+        return choice('what','选择属性',[['buff','增益延长'],['cdmg','暴伤加成']])+
+          hint(where+'下，'+(buff?'可延长的增益时长加成':'高级属性中的暴击伤害加成率')+'最多生效 <b>'+capLimit(state.what)+'%</b>。')+
+          (pvp?choice('source','新增值类型',[['actual','已折算新增值'],['raw','场外词条原值']]):'')+
+          fields(field('now','当前'+where+'有效值','%',capLimit(state.what)),!raw?field('gain','新增有效值'):'',buff?seconds('base','基础时长'):'')+
+          (raw?capRaw()+hint('只折算新词条。保留比例未知时，请改填场内有效值。',true):'');
+      },
+      decay() {
+        const tab=state.tab;
+        if(!pvp)return hint('非纷争模式只显示原值，不做战歌折算。生效上限和触发条件需另查。')+fields(field('direct','单项原值'));
+        const menu=choice('tab','折算方法',[['ratio','场外原值'],['direct','场内值'],['test','测保留率'],['fixed','抵抗词条']]);
+        if(tab==='direct')return menu+hint('场内高级属性已经折算，直接使用。')+fields(field('direct','战歌内有效值'));
+        if(tab==='test')return menu+hint('固定其他条件，只换一项。四个数填同一属性，且应未达到上限。')+
+          fields(field('out1','场外 · 换前'),field('out2','场外 · 换后'),field('in1','场内 · 换前'),field('in2','场内 · 换后'));
+        if(tab==='fixed')return menu+select('special','仅适用于指定魔狱词条',[['shield','抵抗 · 闪避时获得护盾'],['limit','抵抗 · 获盾后抵挡两次伤害']])+
+          fields(field('pool',state.special==='shield'?'场内最大生命':'场内自身伤害','',1e12,1));
+        const note=keeps?'玩家表将这条标为不衰减，已填 100%。这里只算该项数值。':
+          classed&&item.decay==='yes'?'玩家表标为衰减，未给具体比例。可用「测保留率」比较场内外变化。':'每条属性的保留比例需单独确认。可切换到「测保留率」用实测差值反推。';
+        return menu+hint(note,!keeps)+capRaw();
+      },
+      crit() {
+        const modeled=pvp&&state.tab==='model';
+        return (pvp?choice('tab','比较方式',[['observed','按命中记录'],['model','按破甲估算']]):'')+
+          hint(modeled?(transferred?'已同步换前与换后的起点，请修改换后数据。':'')+'沿用战歌对战的破甲差模型。基础倍率不含破甲额外暴伤。':'用同一目标、同一招的平均命中值，已包含破甲、抗性等实际影响。')+
+          (modeled?fields(points('armor','对方护甲'),field('mult','基础暴击倍率','倍',100,1),points('p0','换前破甲'),points('p1','换后破甲')):'')+
+          fields(hits('n0','换前普通命中'),hits('n1','换后普通命中'),
+            ...(!modeled?[hits('c0','换前暴击命中'),hits('c1','换后暴击命中')]:[]),
+            rate('r0','换前有效暴击率'),rate('r1','换后有效暴击率'));
+      },
+      control() {
+        const model=pvp&&state.tab==='model';
+        if (!pvp) return hint('只计可延长的负面状态。固定怪物与技能，输入更换装备前后的实际延长率。')+
+          fields(seconds('base','未计延长时的基础时长'),field('before','换前延长率'),field('after','换后延长率'));
+        return (pvp?choice('tab','时长类型',[['observed','已知首控时长'],['model','按控强估算']]):'')+
+          (model?hint('战歌四维模型仅用于可改变时长的效果。套装延长填已生效的总值，已含男爵时别再加。')+
+            fields(seconds('base','基础时长'),field('ext','负面延长'),points('pot','我方控强'),points('res','对方控抗')):
+            hint('填写相同目标首次实际受控时间，已含控强、控抗与套装影响。')+
+            fields(seconds('duration','实测首控时长',false)))+
+          (pvp?select('repeat','本次控制情况',[['first','首次控制'],['again','新模式 · 6 秒内再次硬控'],['protect','新模式 · 对方处于控制保护'],['pulse','破空霹雳 · 6 秒内重复麻痹'],['history','早期规则 · 同一人连续硬控']])+
+            (state.repeat==='again'?fields(field('retain','本次保留比例','%',100,0,'实测后填'))+hint('新模式会累计任意玩家的硬控。具体比例未列明，请填写相对首控的实测保留比例。',true):''):'');
+      },
+      cover() {
+        return choice('tab','冷却类型',[['effective','已知实际冷却'],['raw','按冷却缩减试算']])+
+          hint('仅适用于可延长的自身增益。输入'+where+'有效加成，若面板已含维图，不再额外叠加。')+
+          fields(seconds('base','基础持续时间'),field('ext','增益延长'),...(state.tab==='effective'?[seconds('interval','实际冷却时间',false)]:[seconds('cd','基础冷却时间'),rate('cdr','有效冷却缩减')]))+
+          choice('start','冷却起点',[['cast','施放时开始冷却'],['end','效果结束后冷却']]);
+      }
+    };
+
+    const help={
+      cap:'仅比较同一属性中确定可以相加的有效值。可新增空间 = 上限 − 当前有效值。实际增加取可新增空间与新增有效值中较小的一项。装备写 6% 时，填 6。暴伤加成只作用于暴击，不能直接当总增伤。',
+      decay:'单项折算值 = 原值 × 保留比例。保留比例可用同一属性的场内变化量 ÷ 场外变化量反推。若达到上限、有其他加成触发或受面板取整影响，该比值不能代表真实系数。切勿将单个词条的比例套用到其他词条。',
+      crit:'平均每次命中 = 普通命中 ×（1 − 暴击率）+ 暴击命中 × 暴击率。请输入实际暴击率。仅比较相同攻击的均值，攻速、额外触发次数与免疫等需另算。'+(pvp?'破甲模型取 D = 我方破甲减对方护甲，最低取 0。暴击倍率 = 基础倍率 + 0.6 × D ÷（D + 160）。该模型未处理暴伤封顶及其他特殊判定，接近上限请用实测命中。':''),
+      control:'仅适用于受持续时间影响的负面效果。免疫、解除、抵抗等条件要先判断。'+(pvp?'估算时以 D = 控强 − 控抗。D 非负时，四维修正为 0.5 × D ÷（D + 800），负值时为 0.35 × D ÷（600 − D）。假设基础时长先计入已生效的负面延长，再乘以 1 加四维修正。此处为试算，实际连控优先按实测数据。新模式 8 秒内的击退、击飞、硬控累计保护进度，条满解除并提供 2.5 秒控制保护，保护不能延长。':''),
+      cover:'持续时间 = 基础时长 ×（1 + 生效延长率）。延长率最多计 100%。按百分比试算时，冷却 = 基础冷却 ×（1 − 有效缩减率）。只有已确认适用该算法的技能才可这样算。假设冷却结束立即重放，效果不会叠层。固定减秒、充能、动作耗时、冷却刷新和触发间隔需另核对。'
+    };
+    const evaluate = {
+      cap(v) {
+        const lim=capLimit(state.what), gain=state.source==='raw'?v.raw*v.keep/100:v.gain,
+        actual=Math.min(lim-v.now,gain), rest=Math.max(0,lim-v.now-actual), extra=gain-actual;
+        const rows=[['实际增加',pp(actual),tone(actual)],['新增溢出',pp(extra),extra>1e-10?'less':''],['还可增加',pp(rest)]];
+        if(state.what==='buff')rows.push(['持续时间',sec(v.base*(1+v.now/100))+' → '+sec(v.base*(1+(v.now+actual)/100))]);
+        return condense('换后有效'+(state.what==='buff'?'增益延长':'暴伤加成'),pct(v.now+actual),rows,
+          extra>1e-10?'新增部分已有溢出，可比较其他词条。':rest<1e-10?'已达到该项生效上限。':'距离生效上限还有 '+pp(rest)+'。');
+      },
+      decay(v) {
+        if(state.tab==='direct')return condense(pvp?'战歌内有效值':'非纷争原值',pct(v.direct),[],pvp?'直接计入，无需再次折算。':'仅列输入值，未套用战歌规则。');
+        if(state.tab==='fixed') {
+          const shield=state.special==='shield', factor=shield?1.67:16.7;
+          return condense(shield?'单次护盾约':'每次抵挡上限约',fmt(v.pool*factor/100),[['常规单条',shield?'最大生命的 5%':'自身伤害的 50%'],['纷争单条',pct(factor)],['触发间隔','12 秒']],shield?'多条叠护盾值，不叠触发概率。':'多条叠每次抵挡的上限，次数仍为两次。');
+        }
+        if(state.tab==='test'){
+          const a=v.out2-v.out1,b=v.in2-v.in1,res=b/a;
+          const rows=[['场外变化',delta(a)+' 个百分点'],['场内变化',delta(b)+' 个百分点']];
+          if(Math.abs(a)<1e-10||res< -1e-10||res>1+1e-10)return condense('单项保留比例','无法判断',rows,Math.abs(a)<1e-10?'场外没有发生变化，请换一条不同数值的词条。':'变化方向或幅度不符，请核对是否触发其他效果。','less');
+          return condense('新增部分保留约',pct(Math.max(0,res)*100),rows,'限此次对照。若有溢出或取整，请重新测试。');
+        }
+        const eff=v.raw*v.keep/100;
+        return condense('战歌单项折算值',pct(eff),[['保留比例',pct(v.keep)],['折损',pp(v.raw-eff)]],'仅计此项，未计入上限、触发条件或总伤害。');
+      },
+      crit(v){
+        const modeled=state.tab==='model', pa=modeled?penBonus(v.p0,v.armor):0,pb=modeled?penBonus(v.p1,v.armor):0;
+        const a=mean(v.n0,modeled?v.n0*(v.mult+pa):v.c0,v.r0),b=mean(v.n1,modeled?v.n1*(v.mult+pb):v.c1,v.r1),d=b-a;
+        const rows=[['换前均伤',fmt(a)],['换后均伤',fmt(b)],['每次命中变化',delta(d),tone(d)]];
+        if(modeled) rows.push(['估算暴击倍率',fmt(v.mult+pa,4)+' → '+fmt(v.mult+pb,4)]);
+        return condense(modeled?'均伤变化估算':'平均每次命中变化',a?delta(d/a*100)+'%':'无法比较',rows,
+          !a?'换前均伤为零，无法计算相对变化。':modeled?'按破甲差模型估算，未处理暴伤封顶。':'只比较单次命中均值。每秒伤害还与攻速、命中次数有关。',a?tone(d):'');
+      },
+      control(v){
+        if (!pvp) {
+          const a=v.base*(1+v.before/100),b=v.base*(1+v.after/100);
+          return condense('换后时长估算',sec(b),[['换前时长',sec(a)],['实际变化',delta(b-a)+' 秒',tone(b-a)],['相对变化',delta((b-a)/a*100)+'%',tone(b-a)]],'仅按基础时长乘以 1 加有效延长率。副本首领免控、固定时长等另看技能规则。');
+        }
+        const modeled=state.tab==='model', d=v.pot-v.res,k=modeled?durationBonus(d):0,
+          base=modeled?v.base*(1+v.ext/100)*(1+k):v.duration;
+        const rows=modeled?[['控强减对方控抗',delta(d)],['四维时长修正',delta(k*100)+'%']]:[];
+        const label=modeled?'预计首控时长':'实测首控时长';
+        if(!pvp || state.repeat==='first')return condense(label,sec(base),rows,pvp?'仅计算首次生效且未被提前解除的状态。':'仅显示首控，不套用战歌递减规则。');
+        rows.unshift([label,sec(base)]);
+        if(state.repeat==='history')return condense('早期同人连控示例',sec(base),[1,.7,.49,.343].map((x,i)=>['第 '+(i+1)+' 次 · '+pct(x*100),sec(x*base)]),'仅展示早期 6 秒内同一人硬控的历史计算，不能代入新模式。');
+        if(state.repeat==='protect')return condense('本次硬控时长','0 秒',rows,'处于保护期间，免疫击退、击飞和控制。');
+        const pulse=state.repeat==='pulse',r=pulse?30:v.retain;
+        return condense('本次时长估算',sec(base*r/100),[...rows,['保留比例',pct(r)]],pulse?'仅计算破空霹雳的重复麻痹，时长缩短 70%，未叠加其他硬控规则。':'按所填比例试算。保护条已满时应改选控制保护。');
+      },
+      cover(v) {
+        const dur=v.base*(1+Math.min(100,v.ext)/100), cd=state.tab==='effective'?v.interval:v.cd*(1-v.cdr/100),
+          cycle=state.start==='cast'?Math.max(cd,dur):dur+cd, gap=cycle-dur;
+        const rows=[['实际持续',sec(dur)],['实际冷却',sec(cd)],['每轮空档',sec(gap),gap>1e-10?'less':'better']];
+        if(v.ext>100) rows.push(['增益延长溢出',pp(v.ext-100),'less']);
+        const msg=gap>1e-10?'下一轮施放前仍有空档。':(dur>cd&&state.start==='cast'?'冷却提前 '+sec(dur-cd)+' 结束。理论上可以持续覆盖。':'恰好衔接，请预留操作时间。');
+        return condense('理论覆盖率',gap>1e-10 && dur/cycle>=0.99995?'＜100%':pct(dur/cycle*100),rows,msg,gap>1e-10?'':'better');
+      }
+    };
+
+
+    function update() {
+      const v={}, status=one('.ex-results');
+      let err='';
+      for (const input of root.querySelectorAll('input[data-ex-key]')) {
+        const {exKey:key,exTitle:title,exMax,exMin}=input.dataset;
+        const raw=escapeInput(input.value),n=Number(raw.replace(/,/g,''));
+        const valid=/^(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d*)?|\.\d+)$/.test(raw)&&Number.isFinite(n)&&n>=+exMin&&n<=+exMax;
+        input.setAttribute('aria-invalid',String(!!raw&&!valid));
+        if(!valid&&!err)err=!raw?'请填写'+title+'。':title+'应在 '+fmt(+exMin,3)+' 至 '+fmt(+exMax)+' 之间。';
+        v[key]=n;
+      }
+      status.innerHTML=err?'<div class="ex-needed">'+err+' 数据不完整时不计算。</div>':evaluate[type](v);
+      one('.ex-mark').textContent=(transferred?(duel.example?'带入对战示例':'已带入 · 其余可改'):changed?'实时试算':type==='decay'&&state.tab!=='test'&&state.tab!=='fixed'?'填写实测值':'示例数据')+' · '+where;
+    }
+    function paint() {
+      const currentItem=item && !(type==='decay'&&['fixed','test'].includes(state.tab)) && !(type==='cap'&&state.what!==defaultCap);
+      root.innerHTML='<div class="ex-top"><span class="ex-mark"></span>'+dueler()+'<button type="button" class="ex-inline" data-ex-act="reset">重置</button></div>'+
+        (currentItem?'<div class="ex-current">'+str(item.name)+(item.brief?'<small>'+str(item.brief)+'</small>':'')+'</div>':'')+
+        config[type]()+'<div class="ex-results" role="status" aria-live="polite"></div>'+explain(help[type]);
+      update();
+    }
+    root.addEventListener('input',e=>{
+      const input=e.target;
+      if(!input.dataset.exKey)return;
+      changed=true;state[input.dataset.exKey]=input.value;update();
+    });
+    root.addEventListener('change',e=>{
+      const s=e.target;
+      if(!s.dataset.exSelect)return;
+      state[s.dataset.exSelect]=s.value;
+      if(type==='decay'&&state.tab==='fixed') {
+        changed=false;
+        state.pool=s.value==='shield'?'1000000':'100000';
+      }
+      if(type==='control'&&state.repeat==='pulse'&&!changed&&!transferred&&state.tab==='observed')state.duration='3';
+      paint();
+    });
+    root.addEventListener('click',e=>{
+      const button=e.target.closest('button[data-ex-set],button[data-ex-act]');
+      if(!button)return;
+      const {exAct:action,exSet:key,exVal:value}=button.dataset;
+      if(action==='reset') {state={...init};changed=transferred=false;}
+      if(action==='duel'&&useDuel){
+        state.tab='model';
+        changed=transferred=true;
+        if(type==='crit'){
+          state.p0=state.p1=String(duel.penetration);state.armor=String(duel.armor);
+          if(isNum(duel.crit))state.r0=state.r1=String(duel.crit);
+          if(isNum(duel.base)&&duel.base>=1)state.mult=String(duel.base);
+        } else {
+          state.pot=String(duel.potency);state.res=String(duel.resistance);
+          if(isNum(duel.secs)&&duel.secs>0)state.base=String(duel.secs);
+        }
+      }
+      if(key){
+        if(state[key]===value)return;
+        state[key]=value;
+        if(key==='what'){
+          Object.assign(state,{now:value==='buff'?'80':'85',gain:value===defaultCap?init.gain:value==='buff'?'30':'24',raw:value===defaultCap?init.raw:'',keep:value===defaultCap?init.keep:''});
+          changed=false;
+        }
+        if(key==='tab'&&type==='decay')changed=false;
+        if(key==='tab'&&value==='observed')transferred=false;
+      }
+      paint();
+    });
+    paint();
+  };
+})();
+
+
+
+;/* 本地百科、图鉴及五项试算。原战歌计算保留单独的存储与分享格式。 */
+(()=>{
+'use strict';
+const db=JSON.parse($('vDB').textContent), hub=$('vHub'), sheet=$('vSheet'), box=$('vBody');
+const types={stats:'属性上限',guides:'战歌机制',reforge:'重铸词条',magic:'魔法属性',sets:'绿色套装',gems:'传奇宝石',runes:'符文',skills:'职业词条',morph:'转职查询'};
+const extraTools={
+ cap:['属性溢出','还差多少到上限，换装会浪费多少','i-trend'],
+ decay:['战歌衰减','对照场内外数值，算保留比例','i-sliders'],
+ crit:['暴击收益','比较普通与暴击命中的平均伤害','i-pierce'],
+ control:['控制时长','对照控强、控抗与重复控制','clock'],
+ cover:['技能覆盖','比较增益持续时间、冷却与空档','v-star4']
+};
+const options={stats:['stats','guides','reforge','magic'],gear:['sets','gems','runes','skills']};
+const vaultKey=storeId+'.v2.reader';
+const all=Object.keys(types).filter(k=>k!=='morph').flatMap(kind=>(db[kind]||[]).map(r=>({...r,kind})));
+const byId=new Map(all.map(r=>[r.id,r]));
+function ids(ls){return Array.isArray(ls)?[...new Set(ls.filter(x=>byId.has(x)))]:[]}
+let prefs={fav:[],recent:[],mode:'pvp',from:3,to:0};
+try{
+ const p=isolated?{}:JSON.parse(localStorage.getItem(vaultKey)||'{}');
+ prefs.fav=ids(p.fav);prefs.recent=ids(p.recent).slice(0,30);
+ if(p.mode==='pve')prefs.mode='pve';
+ if([p.from,p.to].every(n=>Number.isInteger(n)&&db.classes[n])&&p.from!==p.to){prefs.from=p.from;prefs.to=p.to}
+}catch{}
+let storageOK=true;
+try{if(!isolated)localStorage.getItem(vaultKey)}catch{storageOK=false}
+function persist(){
+ if(isolated)return;
+ try{localStorage.setItem(vaultKey,JSON.stringify(prefs));storageOK=true}
+ catch{storageOK=false}
+}
+const state=(kind)=>({kind,q:'',decay:'',summon:'',group:'',slot:'',page:16,expanded:false});
+let tab='battle',filters={stats:state('stats'),gear:state('sets')}, lastMine='fav', offset={battle:0,gear:0,stats:0,mine:0};
+let view,stack=[],previousFocus;
+const selector=(id,title,arr,val)=>`<select id="${id}" aria-label="${esc(title)}">${arr.map(([k,t])=>`<option value="${esc(k)}" ${String(k)===String(val)?'selected':''}>${esc(t)}</option>`).join('')}</select>`;
+const link=(act,title,desc,ic)=>`<button class="v-line" data-vact="${act}"><span class="v-icon">${icon(ic)}</span><span class="v-copy"><b>${esc(title)}</b>${desc?`<small>${esc(desc)}</small>`:''}</span>${icon('v-right')}</button>`;
+const capFor=r=>r.cap==='buff'?100:r.cap==='cdmg'?(prefs.mode==='pvp'?100:120):null;
+function tags(r,more=false){
+ let html='';
+ if(capFor(r)&&r.kind==='stats')html+=`<span class="v-tag cap">上限 ${capFor(r)}%</span>`;
+ if(prefs.mode==='pvp'&&['yes','no'].includes(r.decay)){
+  const af=r.kind==='stats'?'词条':'';
+  html+=`<span class="v-tag ${r.decay==='yes'?'less':'full'}">${af}${r.decay==='yes'?'衰减':'不衰减'}</span>`;
+ }
+ if((more||['reforge','magic'].includes(r.kind))&&['yes','no'].includes(r.summon))html+=`<span class="v-tag ${r.summon==='yes'?'blue':''}">召唤${r.summon==='yes'?'生效':'无效'}</span>`;
+ return html;
+}
+function itemHTML(r,mixed=false){
+ const badges=tags(r);
+ const brief=r.kind==='sets'?'2 件 · '+r.brief:r.kind==='gems'?'满级 · '+r.brief:r.id==='stat1'?'只影响可延长的增益':r.id==='stat2'?'仅影响暴击时的伤害':r.brief;
+ const source=r.kind==='skills'?r.job:types[r.kind];
+ return `<button class="v-entry" data-vitem="${r.id}"><span class="v-name">${mixed||r.kind==='skills'&&filters.gear.group!==r.job?`<small>${esc(source)}</small>`:''}<b>${esc(r.name)}</b>${prefs.fav.includes(r.id)?icon('v-star'):''}</span><span class="v-tags">${badges}</span><span class="v-desc">${esc(brief)}</span>${icon('v-right')}</button>`;
+}
+function markFav(){
+ const r=view.r, on=r&&prefs.fav.includes(r.id);
+ $('vFav').hidden=!r;
+ $('vFav').setAttribute('aria-pressed',String(!!on));
+ $('vFav').setAttribute('aria-label',on?'取消收藏':'收藏');
+}
+function pop(next, push=true){
+ if(!sheet.hasAttribute('open')){
+  stack=[];previousFocus=document.activeElement;
+  if(sheet.showModal)sheet.showModal();else sheet.setAttribute('open','');
+  document.body.classList.add('v-freeze');
+ }else if(push&&view)stack.push({...view,y:sheet.scrollTop});
+ view=next;
+ $('vPrev').hidden=!stack.length;
+ $('vTitle').textContent=next.title;markFav();
+ box.replaceChildren();
+ if(typeof next.content==='function')next.content();else box.innerHTML=next.content;
+ sheet.scrollTop=next.y||0;
+}
+function close(){
+ if(sheet.close)sheet.close();else{sheet.removeAttribute('open');afterClose()}
+}
+function afterClose(){
+ if(sheet.hasAttribute('open'))return;
+ box.replaceChildren();view=null;stack=[];document.body.classList.remove('v-freeze');
+ if(tab==='mine')showMine();else if(tab!=='battle')results();
+ if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});
+}
+sheet.addEventListener('close',afterClose);
+$('vPrev').onclick=()=>stack.length?pop(stack.pop(),false):close();
+$('vClose').onclick=close;
+sheet.addEventListener('click',e=>{if(e.target===sheet){const a=sheet.getBoundingClientRect();if(e.clientX<a.left||e.clientX>a.right||e.clientY<a.top||e.clientY>a.bottom)close()}});
+$('vFav').onclick=()=>{
+ const key=view.r.id;
+ prefs.fav=prefs.fav.includes(key)?prefs.fav.filter(k=>k!==key):[key,...prefs.fav];
+ persist();markFav();
+ const flag=$('vSaved');
+ if(flag)flag.textContent=prefs.fav.includes(key)?(storageOK&&!isolated?'已收藏':'当前页已收藏'):'已取消收藏';
+};
+function tool(t,r=null){
+ if(!extraTools[t])return;
+ pop({title:extraTools[t][0],content(){
+  const mount=document.createElement('div');box.append(mount);
+  window.mountExtraCalc(mount,t,{mode:prefs.mode,cap:r?.cap||'',item:r,back:()=>$('vPrev').click(),
+  duel:{penetration:ctx.me.pen,armor:ctx.foe.armor,potency:ctx.me.pot,resistance:ctx.foe.res,crit:ctx.me.rate,base:ctx.c.base,secs:ctx.c.secs,example:isExample}});
+ }});
+}
+const modes=()=>`<div class="v-mode" aria-label="玩法">${[['pvp','战歌'],['pve','副本']].map(([k,v])=>`<button data-vmode="${k}" aria-pressed="${prefs.mode===k}">${v}</button>`).join('')}</div>`;
+function more(push=true){
+ pop({title:'专项计算器',content:`<div class="v-pick">${modes()}</div><div class="v-list">${Object.entries(extraTools).filter(([k])=>prefs.mode==='pvp'||k!=='decay').map(([k,props])=>link('calc-'+k,...props)).join('')}</div><p class="v-small">${prefs.mode==='pvp'?'战歌内的高级属性已折算，直接填场内值。':'请使用副本中实际生效的数值。'}试算不会修改战歌计算里的方案。</p>`},push)
+}
+function detail(id){
+ const r=byId.get(id);if(!r)return;
+ prefs.recent=[id,...prefs.recent.filter(x=>x!==id)].slice(0,30);persist();
+ const related=r.id.match(/^(?:stat|reforge|magic)(\d+)$/);
+ const siblings=related?['stat','reforge','magic'].map(k=>byId.get(k+related[1])).filter(t=>t&&t!==r):[];
+ let tools=[r.calc,r.cap?'cap':'',r.decay==='yes'?'decay':''].filter((t,i,a)=>t&&extraTools[t]&&a.indexOf(t)===i&&(t!=='decay'||prefs.mode==='pvp'));
+ const mode=prefs.mode==='pvp'?'战歌':'副本';
+ const warning=['stats','reforge','magic'].includes(r.kind)?(prefs.mode==='pvp'?'标签仅适用于对应词条。套装、宝石和技能另算。':'当前查看副本，不套用战歌衰减。'):'';
+ const header=()=>`<div class="v-meta">${esc([types[r.kind],r.group,...(r.kind==='guides'||r.kind==='skills'||r.cap?[]:[mode])].filter(Boolean).join(' · '))}<span id="vSaved" aria-live="polite">${prefs.fav.includes(id)?'已收藏':''}</span></div>`;
+ const cap=capFor(r)?`<div class="v-limit"><span>${mode}${r.kind==='stats'?'生效上限':'对应属性总上限'}</span><strong>${capFor(r)}%</strong></div>`:'';
+ const useLabel=['sets','gems','runes'].includes(r.kind);
+ const omitBrief=useLabel||r.kind==='reforge'||r.kind==='stats'&&!!r.cap;
+ const line=omitBrief?'':`<p class="v-brief">${esc(r.brief)}</p>`;
+ pop({title:r.name,r,content:()=>{box.innerHTML=header()+cap+line+`<div class="v-dtags">${tags({...r,cap:''},true)}</div>`+
+ (tools.length?`<div class="v-ctas">${tools.map((t,i)=>`<button class="${i?'':'primary'}" data-vtool="${t}">${extraTools[t][0]}试算</button>`).join('')}</div>`:'')+
+ `<dl class="v-dl">${r.rows.filter(([k,v])=>(prefs.mode==='pvp'||k!=='战歌判定')&&(useLabel||v!==r.brief)&&!(k==='生效上限'&&r.cap)&&!(k==='词条效果'&&v===r.name)).map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`+
+ (warning?`<div class="v-callout">${warning}</div>`:'')+
+ (siblings.length?`<div class="v-related"><b>相关条目</b>${siblings.map(t=>`<button data-vitem="${t.id}">${types[t.kind]} · ${esc(t.name)} ${icon('v-right')}</button>`).join('')}</div>`:'')+
+ (r.kind==='skills'?`<button class="v-wide" data-vact="morph">${icon('i-swap')}对照转职技能</button>`:'');
+ }});
+}
+
+const fold=x=>String(x||'').toLowerCase().replace(/\s+|[·、]/g,'').replace(/爆击/g,'暴击').replace(/爆伤/g,'暴伤').replace(/格档/g,'格挡').replace(/豆角/g,'圣教军').replace(/蛮子/g,'野蛮人').replace(/和尚/g,'武行者');
+function browsing(){
+ const st=filters[tab];
+ const choices=options[tab].map(k=>`<button data-vcat="${k}" aria-pressed="${st.kind===k}">${types[k]}</button>`).join('');
+ const toggle=tab==='stats'?modes():`<button class="v-morph" data-vcat="morph" aria-pressed="${st.kind==='morph'}">${icon('i-swap')}转职查询</button>`;
+ hub.innerHTML=`<div class="v-section"><div class="v-intro"><h2>${tab==='stats'?'属性百科':'配装图鉴'}</h2>${toggle}</div>
+ <div class="s-find"><div class="v-search">${icon('v-find')}<input aria-label="搜索工具箱" type="search" autocomplete="off" maxlength="48" id="vSearch" placeholder="${st.kind==='morph'?'找两边的技能或部位':'搜属性、技能、套装…'}" value="${esc(st.q)}"><button class="iconbtn" aria-label="清除搜索" id="vClear" ${st.q?'':'hidden'}>${icon('close')}</button></div>
+ <button id="sFilter" aria-expanded="false" aria-controls="vConditions" data-vact="filter">${icon('i-sliders')}<span>筛选</span></button></div>
+ <div class="v-chips">${choices}</div><div id="vConditions"></div></div><div id="vResults"></div>`;
+ refine();results();
+}
+function refine(){
+ const st=filters[tab], k=st.kind, root=$('vConditions');
+ const showAlways=k==='morph'||k==='skills';
+ const filter=$('sFilter');
+ filter.hidden=!!st.q.trim()||showAlways;
+ filter.setAttribute('aria-expanded',String(st.expanded));
+ const active=[st.group,st.summon,prefs.mode==='pvp'&&st.decay].filter(Boolean).length;
+ filter.querySelector('span').textContent=active?'筛选 '+active:'筛选';
+ root.hidden=!(showAlways||st.expanded)||k!=='morph'&&!!st.q.trim();
+ if(k==='morph'){
+  const selectClass=(id,which)=>selector(id,which,db.classes.map((t,i)=>[i,t]),prefs[id==='vFrom'?'from':'to']);
+  root.innerHTML=`<div class="v-pair"><label>当前职业${selectClass('vFrom','当前职业')}</label><button class="iconbtn" data-vact="swap" aria-label="交换职业">${icon('i-swap')}</button><label>目标职业${selectClass('vTo','目标职业')}</label></div>`;
+  return;
+ }
+ if(st.q.trim()){
+  root.replaceChildren();return;
+ }
+ const grps=[...new Set(db[k].map(r=>r.group).filter(Boolean))];
+ const a=[['',k==='skills'?'全部职业':'全部分类'],...grps.map(t=>[t,t])];
+ const slots=k==='skills'?selector('vSlot','装备部位',[['','全部部位'],...['头盔','肩膀','衣服','裤子','主手','副手'].map(n=>[n,n])],st.slot):'';
+ const by=['stats','reforge','magic'].includes(k);
+ root.innerHTML=`<div class="v-filter">${grps.length>1?selector('vGroup','分类',a,st.group):''}${slots}${by&&prefs.mode==='pvp'?selector('vDecay','战歌衰减',[['','战歌衰减'],['yes','会衰减'],['no','不衰减']],st.decay):''}${by?selector('vSummon','召唤物',[['','召唤物'],['yes','召唤生效'],['no','召唤无效']],st.summon):''}</div>`;
+}
+const none=`<div class="v-none">${icon('v-find')}<b>没有匹配的条目</b><small>试试简称，或者清除筛选条件再查。</small><button data-vact="reset-filter">清除筛选</button></div>`;
+function results(){
+ if(!filters[tab])return;
+ const st=filters[tab],root=$('vResults'), k=st.kind;
+ const q=fold(st.q);
+ if(k==='morph'){
+  const keys=r=>[r.names[prefs.from],r.names[prefs.to]].map(fold);
+  const exact=q&&db.morph.some(r=>keys(r).includes(q));
+  const m=db.morph.filter(r=>exact?keys(r).includes(q):fold([...keys(r),r.slots].join(' ')).includes(q));
+  root.innerHTML=`<div class="v-resultshead"><b>恐惧类技能对应</b><small>${m.length} 组</small></div>`+(m.length?`<div class="v-mtable"><div><b>${db.classes[prefs.from]}</b><b>${db.classes[prefs.to]}</b><b>装备部位</b></div>${m.map(r=>`<div>${[prefs.from,prefs.to].map(idx=>{
+   const word=r.names[idx],job=db.classes[idx],item=db.skills.find(a=>a.job===job&&a.name===word);
+   return item?`<button data-vitem="${item.id}">${esc(word)}${icon('v-right')}</button>`:`<span>${esc(word)}</span>`;
+  }).join('')}<span>${esc(r.slots)}</span></div>`).join('')}</div>
+  <p class="v-small">点技能查看效果。对应关系参考 2026 年 6 月玩家转职表。</p>`:none);return
+ }
+ const search=r=>fold([(r.job||'')+r.name,r.group,types[r.kind],r.tags,r.brief,r.job,...r.rows.flat()].join(' '));
+ const score=r=>fold(r.name)===q?0:fold(r.name).includes(q)?1:fold(r.tags).includes(q)?2:fold(r.brief).includes(q)?3:4;
+ const terms=st.q.trim().split(/\s+/).map(fold).filter(Boolean);
+ const list=q?all.filter(r=>{const line=search(r);return terms.every(t=>line.includes(t))||(r.job==='猎魔人'&&fold('猎魔'+r.name).includes(q))}).sort((x,y)=>score(x)-score(y)||Number(y.kind===k)-Number(x.kind===k)):all.filter(r=>r.kind===k&&(!st.group||st.group===r.group)&&(!st.slot||r.slots?.includes(st.slot))&&(!st.decay||prefs.mode!=='pvp'||st.decay===r.decay)&&(!st.summon||st.summon===r.summon));
+ const limited=!!(st.group||st.slot||st.decay&&prefs.mode==='pvp'||st.summon);
+ const label=q?'全部搜索结果':limited?[st.group||types[k],st.slot].filter(Boolean).join(' · '):({stats:'项属性',skills:'条职业词条',reforge:'条重铸词条',guides:'篇说明',magic:'条魔法属性',sets:'套绿装',gems:'颗宝石',runes:'枚符文'})[k];
+ const count=(!q&&!limited)?list.length+' '+label:label+' · '+list.length+' 条';
+ root.innerHTML=`<div class="v-resultshead"><small aria-live="polite">${esc(count)}</small>
+  ${!q&&limited?'<button class="text" data-vact="reset-filter">重置</button>':!q&&k==='stats'?'<button class="text" data-vact="calc-cap">算溢出 '+icon('v-right')+'</button>':''}
+  </div>`+
+ (list.length?`<div class="v-list v-tiles">${list.slice(0,st.page).map(r=>itemHTML(r,!!q)).join('')}</div>`:none)+
+ (list.length>st.page?`<button class="v-wide" data-vact="next">继续查看 · 还有 ${list.length-st.page} 条 ${icon('down')}</button>`:'');
+}
+function selectPage(key,forceTop=false){
+ if(sheet.hasAttribute('open'))close();
+ if(key!==tab)offset[tab]=window.scrollY;
+ const y=key===tab||forceTop?0:offset[key];
+ tab=key;$('vBattle').hidden=key!=='battle';hub.hidden=!$('vBattle').hidden;
+ $('home').dataset.vpage=key;
+ $('vNav').querySelectorAll('button').forEach(b=>{if(b.dataset.vtab===key)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ if(key==='mine')showMine();else if(key!=='battle')browsing();else{hub.replaceChildren();draw()}
+ window.scrollTo(0,y);
+}
+function setMode(k){
+ prefs.mode=k;persist();
+ filters.stats.decay='';
+ if(sheet.hasAttribute('open'))more(false);else browsing()
+}
+function changeKind(kind){
+ const st=filters[tab];Object.assign(st,state(kind));browsing();
+}
+hub.addEventListener('input',ev=>{
+ if(ev.target.id!=='vSearch')return;
+ const st=filters[tab];st.q=ev.target.value; st.page=16;
+ $('vClear').hidden=!st.q;if(st.kind!=='morph')refine();results();
+});
+hub.addEventListener('change',e=>{
+ const k=e.target.id,t=e.target.value;
+ if(k==='vFrom'||k==='vTo'){
+  const a=k==='vFrom'?'from':'to',b=k==='vFrom'?'to':'from';
+  if(+t===prefs[b])prefs[b]=prefs[a];prefs[a]=+t;
+  persist();refine();results();return;
+ }
+ const prop=({vGroup:'group',vSlot:'slot',vDecay:'decay',vSummon:'summon'})[k];
+ if(prop){
+  const st=filters[tab];st[prop]=t;st.page=16;
+  const num=[st.group,st.summon,prefs.mode==='pvp'&&st.decay].filter(Boolean).length;
+  $('sFilter').querySelector('span').textContent=num?'筛选 '+num:'筛选';
+  results();
+ }
+});
+function showMine(){
+ const list=prefs[lastMine].map(id=>byId.get(id)).filter(Boolean);
+ const count=profiles.filter(p=>p.kind==='all').length;
+ hub.innerHTML=`<div class="v-intro"><h2>我的工具箱</h2><span class="v-text">${isolated?'分享预览':storageOK?'仅在本机保存':'当前页面临时保存'}</span></div>
+ <div class="v-mine"><div>
+ <div class="v-list">${link('library','角色与方案',`${profiles.length-count} 个角色 · ${count} 套方案 · 支持旧方案码`,'i-users')}</div>
+ <details id="sBackup"><summary>数据备份<small>导入与导出</small>${icon('down')}</summary><div class="v-ctas"><button data-vact="export" ${isolated?'disabled':''}>导出本机备份</button><button data-vact="import" ${isolated?'disabled':''}>导入备份</button></div>
+ <p class="v-small">${isolated?'当前是分享预览，返回本机后可导入备份。':'换设备或浏览器前，可导出角色、方案和收藏。'}</p></details>
+ <div class="v-favtitle"><button data-vmine="fav" aria-pressed="${lastMine==='fav'}">我的收藏 ${prefs.fav.length}</button><button data-vmine="recent" aria-pressed="${lastMine==='recent'}">最近查看 ${prefs.recent.length}</button>${lastMine==='recent'&&list.length?'<button class="text" data-vact="clear-history">清空</button>':''}</div>
+ <div class="v-list">${list.length?list.map(r=>itemHTML(r,true)).join(''):`<div class="v-none">${icon(lastMine==='fav'?'v-star':'clock')}<b>${lastMine==='fav'?'还没有收藏':'还没有查看记录'}</b><small>点详情页右上角的星标即可收藏。</small><button data-vact="browse">去查属性</button></div>`}</div></div>
+ <div><h3 class="v-subtitle">攻略与分享</h3><div class="v-list">
+ ${link('pdf','属性攻略 PDF','31 页','v-file')}
+ ${link('offline','保存离线工具箱','含全部资料','v-grid')}
+ ${link('toolshare','分享工具箱','不含个人数据','out')}
+ ${link('version','版本与版权','简约版','info')}
+ </div><div class="v-sign">© 小恶魔出品</div></div></div>`;
+}
+function saveFile(blob,name){
+ const a=document.createElement('a'),url=URL.createObjectURL(blob);
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),90000)
+}
+function guide(){
+ if(!offlineBuild){
+  const a=document.createElement('a');a.href='guide.pdf';a.download='小恶魔不朽工具箱-属性上限与配装.pdf';document.body.append(a);a.click();a.remove();return
+ }
+ const bytes=atob($('vDoc').textContent.trim()), data=new Uint8Array(bytes.length);
+ for(let i=0;i<bytes.length;i++)data[i]=bytes.charCodeAt(i);
+ saveFile(new Blob([data],{type:'application/pdf'}),'小恶魔不朽工具箱-属性上限与配装.pdf');
+}
+function backup(){
+ if(isolated)return;
+ const data={type:'xiaomo.toolbox.v2',profiles,favorites:prefs.fav};
+ saveFile(new Blob([JSON.stringify(data)],{type:'application/json;charset=utf-8'}),'小恶魔-本机备份.json');
+ toast('备份仅含已保存的角色、方案和收藏，请妥善保管');
+}
+let pending=null;
+$('vImport').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file||isolated)return;
+ try{
+  if(file.size>8*1024*1024)throw Error();
+  const source=JSON.parse(await file.text(),(k,v)=>{if(['__proto__','prototype','constructor'].includes(k))throw Error();return v});
+  if(source.type!=='xiaomo.toolbox.v2'||!Array.isArray(source.profiles)||!Array.isArray(source.favorites))throw Error();
+  const set=new Set(profiles.map(r=>r.kind+'|'+r.name));
+  const fresh=[];
+  for(const r of source.profiles){
+   if(!r||typeof r.name!=='string'||!cleanText(r.name)||!['me','foe','all'].includes(r.kind)||!validState(r.data))throw Error();
+   const name=cleanText(r.name), token=r.kind+'|'+name;
+   if(set.has(token))continue;
+   set.add(token);fresh.push({kind:r.kind,name,data:r.data,demo:!!r.demo});
+  }
+  const fav=ids(source.favorites).filter(id=>!prefs.fav.includes(id));
+  pending={fresh,fav};
+  pop({title:'确认导入',content:`<p class="v-brief">新增 ${fresh.length} 份角色或方案、${fav.length} 条收藏。</p><p class="v-small">跳过 ${source.profiles.length-fresh.length} 份同名记录。不会替换当前计算面板或覆盖本机方案。</p><button class="primary v-wide" data-vact="merge" ${!fresh.length&&!fav.length?'disabled':''}>合并至本机</button>`});
+ }catch{toast('未导入，请选择工具箱导出的 JSON 备份。')}
+};
+function merge(){
+ if(!pending||isolated)return;
+ const before=profiles,existing=prefs.fav;
+ try{
+  const joined=profiles.concat(pending.fresh);
+
+  localStorage.setItem(storeId,JSON.stringify({s,profiles:joined,isExample}));
+  profiles=joined;prefs.fav=prefs.fav.concat(pending.fav);persist();
+  if(!storageOK){profiles=before;prefs.fav=existing;save();throw Error()}
+  pending=null;close();toast('已合并到本机');
+ }catch{close();toast('无法保存，请检查浏览器的可用存储空间。')}
+}
+function shareClean(){
+ pop({title:'分享小恶魔不朽工具箱',content:`<p class="v-brief">复制网址分享给朋友，或保存离线版后发送文件。</p><div class="v-list">${link('offline','保存离线版 HTML','不含角色、截图、收藏或浏览记录','v-file')}${link('copy','复制工具箱网址','在浏览器中打开即可使用','out')}</div><p id="vLinkMsg" class="v-small"></p>`});
+}
+function about(){
+ pop({title:'战歌试算范围',content:`<p class="v-brief">综合评估比较双方四维与战等。场内面板已经折算过，按当前生效数值填写。</p>
+ <dl class="v-dl"><div><dt>暴击</dt><dd>填有效暴击率。破甲差按原模型试算额外暴伤，不把单项暴伤上限直接套到整次命中。</dd></div>
+ <div><dt>控制</dt><dd>只估计控强与控抗对可变时长的影响。连续硬控、控制保护和免控另看。</dd></div>
+ <div><dt>战等</dt><dd>默认按差值表插值。可在高级设置关闭或用实测样本校准。</dd></div></dl><div class="v-callout">以上为对比模型，未计入所有技能、格挡、触发间隔、暴伤上限交互与对局增益。</div><button class="primary v-wide" data-vact="more">打开专项计算器</button>`});
+}
+function act(k){
+ if(k.startsWith('calc-')){tool(k.slice(5));return}
+ switch(k){
+ case 'more':more();break;
+ case 'swap':[prefs.from,prefs.to]=[prefs.to,prefs.from];persist();refine();results();break;
+ case 'browse':selectPage('stats',true);changeKind('stats');break;
+ case 'library':library();break;
+ case 'export':backup();break;
+ case 'import':$('vImport').click();break;
+ case 'merge':merge();break;
+ case 'clear-history':prefs.recent=[];persist();showMine();break;
+ case 'toolshare':shareClean();break;
+ case 'offline':$('saveOffline').click();break;
+ case 'pdf':guide();break;
+ case 'copy':{
+  const text='点击进入小恶魔不朽工具箱 '+siteRoot;
+  const label=$('vLinkMsg');label.textContent=text;
+  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>{label.textContent='已复制工具箱网址。'}).catch(()=>{});break
+ }
+ case 'version':pop({title:'小恶魔不朽工具箱',content:`<p class="v-brief">战歌百科 · 简约版</p><div class="v-callout">本次新增属性百科、配装图鉴、转职对照和五项计算器。资料包含不同版本，旧图数据标为参考。</div><p class="v-small">本工具为玩家自制，未与游戏官方合作。游戏相关名称与素材权利归原权利人。请保留小恶魔出品署名，勿冒名发布。</p><div class="v-sign">© 2026 小恶魔出品</div>`});break;
+ case 'filter':{
+  const st=filters[tab];st.expanded=!st.expanded;refine();break;
+ }
+ case 'reset-filter':changeKind(filters[tab].kind);break;
+ case 'next':filters[tab].page+=20;results();break;
+ case 'morph':{
+  const skill=view?.r?.name||'',job=db.classes.indexOf(view?.r?.job);if(job>=0){if(job===prefs.to)prefs.to=prefs.from;prefs.from=job;persist()}
+  filters.gear={...state('morph'),q:skill};selectPage('gear',true);break;
+ }
+ }
+}
+$('vNav').onclick=e=>{const a=e.target.closest('[data-vtab]');if(a)selectPage(a.dataset.vtab)};
+$('vMore').onclick=()=>more();
+$('vScope').onclick=about;
+$('modal').addEventListener('close',()=>{if(tab==='mine')showMine()});
+document.addEventListener('toolbox-loaded',()=>{if(tab!=='battle')selectPage('battle',true)});
+$('share').addEventListener('click',e=>{if(tab!=='battle'){e.stopImmediatePropagation();shareClean()}},true);
+function respond(e){
+ const button=e.target.closest('button');
+ if(!button)return;
+ const d=button.dataset;
+ if(d.vitem)detail(d.vitem);
+ else if(d.vtool)tool(d.vtool,view?.r);
+ else if(d.vact)act(d.vact);
+ else if(d.vmode)setMode(d.vmode);
+ else if(d.vcat)changeKind(d.vcat);
+ else if(d.vmine){lastMine=d.vmine;showMine()}
+ else if(button.id==='vClear'){
+  $('vSearch').value='';$('vSearch').dispatchEvent(new Event('input',{bubbles:true}));$('vSearch').focus()
+ }
+}
+hub.addEventListener('click',respond);box.addEventListener('click',respond);
+})();
 
 })();</script>
 </body></html>
